@@ -217,11 +217,18 @@ export default function PublicHome({
                 ones to share.
               </p>
             </div>
-            <img
-              className="about-story-photo"
-              src={hero?.recipe.image ?? "/media/samples/butter-chicken.jpg"}
-              alt={hero?.recipe.title ?? "Butter chicken"}
-            />
+            {hero?.recipe.image ? (
+              <img
+                className="about-story-photo"
+                src={hero.recipe.image}
+                alt={hero.recipe.title}
+              />
+            ) : (
+              <div
+                className="about-story-photo about-photo-placeholder"
+                aria-hidden="true"
+              />
+            )}
           </div>
           <div className="public-how">
             <div>

@@ -1186,3 +1186,7 @@
     box-shadow: none;
   }
 }
+
+.about-photo-placeholder {
+  background: #e9ecdf;
+}
