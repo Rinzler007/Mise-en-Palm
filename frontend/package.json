@@ -1,0 +1,35 @@
+{
+  "name": "mise-en-palm",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "tsx --test src/*.test.ts",
+    "dev:frontend": "vite --host 127.0.0.1",
+    "dev": "node scripts/dev.mjs",
+    "setup:backend": "node scripts/setup-backend.mjs",
+    "test:backend": "../backend/.venv/bin/python ../backend/manage.py test kitchen",
+    "format:check": "prettier --check src scripts vite.config.ts tsconfig.json package.json ../README.md ../docs/development ../.github/workflows/deploy.yml",
+    "format": "prettier --write src scripts vite.config.ts tsconfig.json package.json ../README.md ../docs/development ../.github/workflows/deploy.yml",
+    "format:python:check": "../backend/.venv/bin/black --check ../backend --exclude '/(\\.venv|staticfiles)/'",
+    "format:python": "../backend/.venv/bin/black ../backend --exclude '/(\\.venv|staticfiles)/'"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "1.2.2",
+    "lucide-react": "^0.468.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "prettier": "3.9.10",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vite": "^8.3.7"
+  }
+}

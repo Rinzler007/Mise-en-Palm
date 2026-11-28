@@ -1,0 +1,166 @@
+{
+  "id": "harsh-rajma",
+  "title": "Rajma",
+  "servings": 3,
+  "minutes": 75,
+  "category": "Weeknight favorites",
+  "description": "Instant Pot Settings\nPreheating: Approximately 10-15 minutes\nCooking (High Pressure): 35 minutes\nNatural Pressure Release: Approximately 15-25 minutes\nTotal: Approximately 60-75 minutes",
+  "image": "",
+  "photos": [],
+  "photoCredits": [],
+  "color": "#e2d8c9",
+  "favorite": false,
+  "ingredients": [
+    {
+      "name": "Rajma",
+      "amount": 0,
+      "unit": "",
+      "quantityText": "1.5 bowl"
+    },
+    {
+      "name": "Onions",
+      "amount": 0,
+      "unit": "",
+      "quantityText": "3 (big) to 4 (medium)"
+    },
+    {
+      "name": "Tomatoes",
+      "amount": 0,
+      "unit": "",
+      "quantityText": "2 (big) to 3 (medium)"
+    },
+    {
+      "name": "Garlic",
+      "amount": 0,
+      "unit": "",
+      "quantityText": "4 to 5 cloves"
+    },
+    {
+      "name": "Green Chillies",
+      "amount": 0,
+      "unit": "",
+      "quantityText": "4 to 5"
+    },
+    {
+      "name": "Dhaniya Powder",
+      "amount": 0,
+      "unit": "",
+      "quantityText": "1 teaspoon"
+    },
+    {
+      "name": "Salt",
+      "amount": 0,
+      "unit": "",
+      "quantityText": "0.75 teaspoon (adjust later if required)"
+    },
+    {
+      "name": "Red Chilli Powder",
+      "amount": 0,
+      "unit": "",
+      "quantityText": "1 teaspoon"
+    },
+    {
+      "name": "Mustard Oil",
+      "amount": 0,
+      "unit": "",
+      "quantityText": "2 tablespoon"
+    },
+    {
+      "name": "Jeera",
+      "amount": 0,
+      "unit": "",
+      "quantityText": "1 teaspoon"
+    },
+    {
+      "name": "Ginger",
+      "amount": 0,
+      "unit": "",
+      "quantityText": "0.5 inch sized"
+    },
+    {
+      "name": "Garam Masala",
+      "amount": 0,
+      "unit": "",
+      "quantityText": "1 tablespoon"
+    },
+    {
+      "name": "Water",
+      "amount": 0,
+      "unit": "",
+      "quantityText": "As required for gravy"
+    }
+  ],
+  "steps": [
+    {
+      "text": "Pour some water in a bowl."
+    },
+    {
+      "text": "Put rajma in the bowl and keep it soaked for 8-12 hours, preferably overnight."
+    },
+    {
+      "text": "Drain the water and rinse the rajma."
+    },
+    {
+      "text": "Set the Instant Pot to Sauté mode."
+    },
+    {
+      "text": "Put mustard oil in the Instant Pot and let it heat."
+    },
+    {
+      "text": "Add jeera."
+    },
+    {
+      "text": "Once the jeera starts spluttering, add the chopped onions."
+    },
+    {
+      "text": "Cook the onions till they become golden brown."
+    },
+    {
+      "text": "Put the tomatoes, ginger, garlic cloves and green chillies in the mixer and grind them into a smooth puree."
+    },
+    {
+      "text": "Once the onions are cooked, add the mixture to the Instant Pot."
+    },
+    {
+      "text": "Add dhaniya powder, salt, red chilli powder and garam masala."
+    },
+    {
+      "text": "Keep stirring the mixture till it thickens and starts releasing oil."
+    },
+    {
+      "text": "Put the soaked rajma in the Instant Pot and keep stirring for at least 2 minutes.",
+      "minutes": 2
+    },
+    {
+      "text": "Add fresh water until it covers the rajma by approximately 1 inch. Scrape the bottom properly to ensure nothing is sticking. Do not exceed the half-full mark."
+    },
+    {
+      "text": "Turn off Sauté mode and close the lid of the Instant Pot."
+    },
+    {
+      "text": "Set the valve to Sealing."
+    },
+    {
+      "text": "Set the Instant Pot to Pressure Cook mode on High Pressure for 35 minutes.",
+      "minutes": 35
+    },
+    {
+      "text": "Once the cooking is completed, allow the pressure to release naturally."
+    },
+    {
+      "text": "Open the lid and check whether the rajma is completely soft. If it is still firm, pressure cook for another 5-10 minutes."
+    },
+    {
+      "text": "Mash a few rajma with the back of a spoon to make the gravy thicker."
+    },
+    {
+      "text": "If required, turn on Sauté mode and let the gravy cook for another 5-10 minutes."
+    },
+    {
+      "text": "Taste the gravy and adjust the salt if required."
+    },
+    {
+      "text": "Serve hot with rice."
+    }
+  ]
+}

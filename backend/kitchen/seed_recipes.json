@@ -1,0 +1,2397 @@
+[
+  {
+    "id": "harsh-butter-chicken",
+    "title": "Butter chicken",
+    "description": "From Harsh’s recipe collection.  Time is an estimate. Text quantities stay as written when servings change.",
+    "category": "Weeknight favorites",
+    "servings": 4,
+    "minutes": 60,
+    "image": "/media/samples/butter-chicken.jpg",
+    "photos": [
+      "/media/samples/butter-chicken.jpg"
+    ],
+    "color": "#e2d8c9",
+    "favorite": false,
+    "ingredients": [
+      {
+        "name": "Chicken Breast",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "3 (cut into medium-sized pieces)"
+      },
+      {
+        "name": "Onions",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "3 (medium)"
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "5 (medium)"
+      },
+      {
+        "name": "Cashews",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1/3 to 1/2 cup"
+      },
+      {
+        "name": "Green Chillies",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1-2"
+      },
+      {
+        "name": "Ginger Garlic Paste",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1.5 tablespoon"
+      },
+      {
+        "name": "Butter",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "50-60 gms"
+      },
+      {
+        "name": "Fresh Cream",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1/3 to 1/2 cup"
+      },
+      {
+        "name": "Cinnamon",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 small piece (1.5-2 inch)"
+      },
+      {
+        "name": "Green Cardamom",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "3-4"
+      },
+      {
+        "name": "Kashmiri Red Chilli Powder",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1.5-2 teaspoon"
+      },
+      {
+        "name": "Garam Masala",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1.5 teaspoon"
+      },
+      {
+        "name": "Dhaniya Powder",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1.5 teaspoon"
+      },
+      {
+        "name": "Jeera Powder",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "3/4 teaspoon"
+      },
+      {
+        "name": "Haldi",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1/4 teaspoon"
+      },
+      {
+        "name": "Salt",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1.5 teaspoon (adjust later if required)"
+      },
+      {
+        "name": "Sugar",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1.5 teaspoon"
+      },
+      {
+        "name": "Kasuri Methi",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2 teaspoon"
+      },
+      {
+        "name": "Coriander",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 small handful"
+      },
+      {
+        "name": "Oil",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 tablespoon"
+      },
+      {
+        "name": "Water",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "3/4 cup (for blending)"
+      },
+      {
+        "name": "Hot Water",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1.5-2 cups (for gravy)"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Chop the onions."
+      },
+      {
+        "text": "Cut each tomato into 4 pieces."
+      },
+      {
+        "text": "Cut the chicken breasts into medium-sized pieces."
+      },
+      {
+        "text": "Soak the cashews in hot water for 15-20 minutes."
+      },
+      {
+        "text": "Take a pan and add 1 tablespoon oil."
+      },
+      {
+        "text": "Add the chopped onions and cook till they become light golden."
+      },
+      {
+        "text": "Let the onions cool down."
+      },
+      {
+        "text": "Take a blender and add:\n- Tomatoes\n- Cooked onions\n- Cashews\n- 3/4 cup water"
+      },
+      {
+        "text": "Blend everything into a smooth puree."
+      },
+      {
+        "text": "Take a kadhai and add around 15-20 gms butter."
+      },
+      {
+        "text": "Add the chicken pieces and cook on medium flame till they are just cooked."
+      },
+      {
+        "text": "Remove the chicken and keep it aside."
+      },
+      {
+        "text": "Add the remaining butter to the kadhai."
+      },
+      {
+        "text": "Add cinnamon and green cardamom."
+      },
+      {
+        "text": "Cook for around 30 seconds."
+      },
+      {
+        "text": "Add ginger garlic paste and green chillies."
+      },
+      {
+        "text": "Cook for 1-2 minutes."
+      },
+      {
+        "text": "Lower the flame."
+      },
+      {
+        "text": "Add Kashmiri red chilli powder, garam masala, dhaniya powder, jeera powder and haldi."
+      },
+      {
+        "text": "Mix everything properly for a few seconds."
+      },
+      {
+        "text": "Add the tomato-onion-cashew puree to the kadhai."
+      },
+      {
+        "text": "Mix everything properly."
+      },
+      {
+        "text": "Cook on medium flame till the gravy thickens and butter starts appearing on top."
+      },
+      {
+        "text": "Keep stirring occasionally."
+      },
+      {
+        "text": "This usually takes around 12-15 minutes."
+      },
+      {
+        "text": "Add 1.5-2 cups hot water."
+      },
+      {
+        "text": "Mix everything properly."
+      },
+      {
+        "text": "Cook for around 8-10 minutes."
+      },
+      {
+        "text": "Add the cooked chicken pieces."
+      },
+      {
+        "text": "Cover the kadhai and cook for 5-7 minutes on low flame."
+      },
+      {
+        "text": "Add salt, sugar and kasuri methi."
+      },
+      {
+        "text": "Crush the kasuri methi between your palms before adding it."
+      },
+      {
+        "text": "Mix everything properly."
+      },
+      {
+        "text": "Turn off the flame."
+      },
+      {
+        "text": "Add the fresh cream and mix gently."
+      },
+      {
+        "text": "Add chopped coriander for dressing."
+      }
+    ],
+    "demoOwner": "harsh",
+    "slug": "butter-chicken",
+    "photoCredits": [
+      {
+        "author": "stu_spivack",
+        "source": "https://commons.wikimedia.org/wiki/File:Chicken_makhani.jpg",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "id": "harsh-chicken-biryani",
+    "title": "Chicken biryani",
+    "description": "From Harsh’s recipe collection. Quantities describe one batch using 750 g chicken; the original notes do not specify a serving count. Bowl sizes are unchanged from the source. Time is an estimate. Text quantities stay as written when servings change.",
+    "category": "Weeknight favorites",
+    "servings": 1,
+    "minutes": 80,
+    "image": "/media/samples/chicken-biryani.jpg",
+    "photos": [
+      "/media/samples/chicken-biryani.jpg"
+    ],
+    "color": "#e2d8c9",
+    "favorite": false,
+    "ingredients": [
+      {
+        "name": "Black Pepper",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "8-10 seeds"
+      },
+      {
+        "name": "Green Elaichi",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "4 pieces"
+      },
+      {
+        "name": "Long",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2-3 pieces"
+      },
+      {
+        "name": "Tez Patta (Bay leaves)",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2-3 leaves"
+      },
+      {
+        "name": "Red Chilli",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "4-5"
+      },
+      {
+        "name": "Cinnamon",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 small stick"
+      },
+      {
+        "name": "Big Black Elaichi",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2 pieces"
+      },
+      {
+        "name": "Haldi",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "0.5 teaspoon"
+      },
+      {
+        "name": "Red Chilli Powder",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 teaspoon"
+      },
+      {
+        "name": "Dhaniya Powder",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "3 teaspoon"
+      },
+      {
+        "name": "Garam Masala",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2 teaspoon"
+      },
+      {
+        "name": "Salt for Chicken",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2-3 teaspoon"
+      },
+      {
+        "name": "Salt for Rice",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "0.5 teaspoon"
+      },
+      {
+        "name": "Onions",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "4 (big - US size) (chopped)"
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2-3 (big - US size)"
+      },
+      {
+        "name": "Green Chillies",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "5-6"
+      },
+      {
+        "name": "Ginger",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 inch"
+      },
+      {
+        "name": "Garlic",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2 gaanth"
+      },
+      {
+        "name": "If 4 or 5 are not present then Ginger Garlic Paste",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "3 tablespoon"
+      },
+      {
+        "name": "Mustard Oil",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1.5 cups"
+      },
+      {
+        "name": "Rice",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2 small bowls"
+      },
+      {
+        "name": "Ghee",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2 tablespoon"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Wash the chicken."
+      },
+      {
+        "text": "Chop the onions."
+      },
+      {
+        "text": "Pour oil in a steel kadhai and keep the flames of the stove to high level."
+      },
+      {
+        "text": "When the oil is hot, put the khade masale in it. Make sure it doesn’t burn."
+      },
+      {
+        "text": "Quickly add the chopped onions in the kadhai, place the lid. Take out the lid in between and let it cook. This whole procedure should be 10-15 minutes long."
+      },
+      {
+        "text": "If you don’t have Packeted Ginger Garlic Paste, Make a Ginger Garlic Paste using a mixer. While making ginger garlic paste, add ginger, garlic and 2-3 tablespoon water."
+      },
+      {
+        "text": "Add haldi in the kadhai and mix it for 2 minutes.",
+        "minutes": 2.0
+      },
+      {
+        "text": "Add chicken in the kadhai and mix it."
+      },
+      {
+        "text": "Add dhaniya powder in the kadhai and mix it."
+      },
+      {
+        "text": "Add the Ginger Garlic paste in the kadhai and mix it."
+      },
+      {
+        "text": "Cut the tomatoes and green chillies. Put them in a mixer and grind them."
+      },
+      {
+        "text": "Add the tomato-chilli mixture in the kadhai and mix it. Let it cook for 2-4 minutes."
+      },
+      {
+        "text": "Add salt, garam masala and red chilli powder in the kadhai and mix it."
+      },
+      {
+        "text": "Keep mixing it in 2-4 minutes of interval till the whole product gets dry. Dry it in slow flame."
+      },
+      {
+        "text": "Keep mixing it frequently so that the chicken doesn’t stick in the kadhai. Adjust the flame as per your wish and let the mixture dry."
+      },
+      {
+        "text": "While the masala is cooking, wash the rice, put it in a container, pour 3 small bowls of water and let it cook (only 60%)."
+      },
+      {
+        "text": "Taste the masala. If it tastes good, that means you will have little bit of more salt so that it mixes well with rice later."
+      },
+      {
+        "text": "Put the 60% cooked rice on top of the masala and add little bit of ghee on top of it so that the rice doesn’t stick."
+      },
+      {
+        "text": "Cover it with a lid properly and let it cook on low flame for 15 minutes.",
+        "minutes": 15.0
+      },
+      {
+        "text": "Mix it carefully so that rice in it doesn’t brake, put the lid again and let it cook on low flame for 10 minutes.",
+        "minutes": 10.0
+      }
+    ],
+    "demoOwner": "harsh",
+    "slug": "chicken-biryani",
+    "photoCredits": [
+      {
+        "author": "Gitika Gayan",
+        "source": "https://commons.wikimedia.org/wiki/File:Chicken_biriyani-_My_cafe_restaurant_-_Meghalaya_DSC_009.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "harsh-aalo-sandwiches",
+    "title": "Aalo sandwiches",
+    "description": "From Harsh’s recipe collection. Makes 8 sandwiches; the serving selector represents sandwiches. The source did not list bread, so it is marked as needed rather than assigned a quantity. Time is an estimate. Text quantities stay as written when servings change.",
+    "category": "Slow mornings",
+    "servings": 8,
+    "minutes": 35,
+    "image": "/media/samples/aalo-sandwiches.jpg",
+    "photos": [
+      "/media/samples/aalo-sandwiches.jpg"
+    ],
+    "color": "#e2d8c9",
+    "favorite": false,
+    "ingredients": [
+      {
+        "name": "Potatoes",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "5-6"
+      },
+      {
+        "name": "Onions",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2"
+      },
+      {
+        "name": "Refined Oil",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2 tablespoon"
+      },
+      {
+        "name": "Jeera",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "3/4 teaspoon"
+      },
+      {
+        "name": "Chillies",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "4-5 or Red Chilli Powder - 1 teaspoon"
+      },
+      {
+        "name": "Haldi",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1/4 teaspoon"
+      },
+      {
+        "name": "Salt",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "3/4 teaspoon"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Boil the potatoes in a bowl full of water for 7-8 minutes."
+      },
+      {
+        "text": "Peel off the skin of the potato."
+      },
+      {
+        "text": "Slice the onions."
+      },
+      {
+        "text": "Take a kadhai. Add oil and let it heat."
+      },
+      {
+        "text": "Add jeera and then chopped onions on it along with chillies if you have."
+      },
+      {
+        "text": "Add haldi and then the boiled potatoes in it. Mash them properly."
+      },
+      {
+        "text": "Add red chilli powder and salt in it."
+      },
+      {
+        "text": "Make sandwiches."
+      }
+    ],
+    "demoOwner": "breakfast",
+    "slug": "aalo-sandwiches",
+    "photoCredits": [
+      {
+        "author": "Divya Chinnasamy",
+        "source": "https://commons.wikimedia.org/wiki/File:Potato_sand_wich.jpg",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      }
+    ]
+  },
+  {
+    "id": "harsh-bhindi",
+    "title": "Bhindi",
+    "description": "From Harsh’s recipe collection.  Time is an estimate. Text quantities stay as written when servings change.",
+    "category": "Fresh & green",
+    "servings": 4,
+    "minutes": 35,
+    "image": "/media/samples/bhindi.jpg",
+    "photos": [
+      "/media/samples/bhindi.jpg"
+    ],
+    "color": "#e2d8c9",
+    "favorite": false,
+    "ingredients": [
+      {
+        "name": "Ladyfingers",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "750 grams"
+      },
+      {
+        "name": "Onions",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1"
+      },
+      {
+        "name": "Salt",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 teaspoon"
+      },
+      {
+        "name": "Red Chilli Powder",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1-1.5 teaspoon"
+      },
+      {
+        "name": "Dhaniya Powder",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 teaspoon"
+      },
+      {
+        "name": "Mustard Oil",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2-2.5 tablespoon"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Wash the ladyfingers and let them dry."
+      },
+      {
+        "text": "Chop the onions into long and slim pieces."
+      },
+      {
+        "text": "Chop the ladyfingers."
+      },
+      {
+        "text": "Put mustard oil on kadhai and let it heat."
+      },
+      {
+        "text": "Put chopped onions and saute them."
+      },
+      {
+        "text": "Put chopped ladyfingers and add salt, red chilli powder and dhaniya powder in it"
+      },
+      {
+        "text": "Mix it properly and let it cook."
+      }
+    ],
+    "demoOwner": "harsh",
+    "slug": "bhindi",
+    "photoCredits": [
+      {
+        "author": "Monali.mishra",
+        "source": "https://commons.wikimedia.org/wiki/File:Bhindi_Masala.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "harsh-gobhi",
+    "title": "Gobhi with potatoes",
+    "description": "From Harsh’s recipe collection.  Time is an estimate. Text quantities stay as written when servings change.",
+    "category": "Fresh & green",
+    "servings": 4,
+    "minutes": 40,
+    "image": "/media/samples/gobhi.jpg",
+    "photos": [
+      "/media/samples/gobhi.jpg"
+    ],
+    "color": "#e2d8c9",
+    "favorite": false,
+    "ingredients": [
+      {
+        "name": "Cauliflower",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1"
+      },
+      {
+        "name": "Potatoes",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2"
+      },
+      {
+        "name": "Onions",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1"
+      },
+      {
+        "name": "Garlic",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "3 seeds"
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1(big)/2 (medium)"
+      },
+      {
+        "name": "Mustard Oil",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2-2.5 tablespoon"
+      },
+      {
+        "name": "Salt",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 teaspoon"
+      },
+      {
+        "name": "Haldi",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "0.5 teaspoon"
+      },
+      {
+        "name": "Chillies",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2 or Red Chilly Powder - 1.5 teaspoon"
+      },
+      {
+        "name": "Dhaniya Powder",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 teaspoon"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Cut the cauliflower pieces accordingly."
+      },
+      {
+        "text": "Cut the potatoes."
+      },
+      {
+        "text": "Chop the onions into small pieces."
+      },
+      {
+        "text": "Take out the seeds of Garlic and chop into small pieces."
+      },
+      {
+        "text": "Add mustard oil in a kadhai and heat it."
+      },
+      {
+        "text": "Add chopped garlic seeds and let it heat till it gets brown."
+      },
+      {
+        "text": "Add chopped onions and saute them properly."
+      },
+      {
+        "text": "Add potatoes in it and saute them properly for 2-2.5 minutes.",
+        "minutes": 5.0
+      },
+      {
+        "text": "Add chopped cauliflower and add salt, haldi, chillies (or red chilly powder) and dhaniya powder in it. Saute them properly."
+      },
+      {
+        "text": "Chop tomatoes and add them in the kadhai."
+      },
+      {
+        "text": "Put the lid on stir it occasionally."
+      },
+      {
+        "text": "Cook this till the potatoes are cooked. If the potatoes and cauliflowers are cutting easily then they cook properly."
+      }
+    ],
+    "demoOwner": "home",
+    "slug": "gobhi",
+    "photoCredits": [
+      {
+        "author": "TabassumJawed",
+        "source": "https://commons.wikimedia.org/wiki/File:Aloo_Gobi_Sabzi.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "harsh-pyaaz-paranthe",
+    "title": "Pyaaz paranthe",
+    "description": "From Harsh’s recipe collection. Makes 12 paranthe; servings represent pieces. Bowl size is not specified in the source. Time is an estimate. Text quantities stay as written when servings change.",
+    "category": "Slow mornings",
+    "servings": 12,
+    "minutes": 45,
+    "image": "/media/samples/pyaaz-paranthe.jpg",
+    "photos": [
+      "/media/samples/pyaaz-paranthe.jpg"
+    ],
+    "color": "#e2d8c9",
+    "favorite": false,
+    "ingredients": [
+      {
+        "name": "Onions",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2"
+      },
+      {
+        "name": "Salt",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 teaspoon"
+      },
+      {
+        "name": "Ghee",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2 teaspoon"
+      },
+      {
+        "name": "Aata",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "4 bowls"
+      },
+      {
+        "name": "Chillies",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "6 or Red Chilli Powder - 1 teaspoon"
+      },
+      {
+        "name": "Milk",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "As per requirement"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Chop the onions."
+      },
+      {
+        "text": "Add salt, chillies(or red chilli powder), ghee and then aata in the chopped onions."
+      },
+      {
+        "text": "Make a dough of it with milk."
+      },
+      {
+        "text": "Flatten them and make paranthes."
+      }
+    ],
+    "demoOwner": "breakfast",
+    "slug": "pyaaz-paranthe",
+    "photoCredits": [
+      {
+        "author": "Amitsu12",
+        "source": "https://commons.wikimedia.org/wiki/File:Onion_Paratha_With_Curd.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "harsh-aalo-paranthe",
+    "title": "Aalo paranthe",
+    "description": "From Harsh’s recipe collection. Makes 12 paranthe; servings represent pieces. Bowl size is not specified in the source. Time is an estimate. Text quantities stay as written when servings change.",
+    "category": "Slow mornings",
+    "servings": 12,
+    "minutes": 50,
+    "image": "/media/samples/aalo-paranthe.jpg",
+    "photos": [
+      "/media/samples/aalo-paranthe.jpg"
+    ],
+    "color": "#e2d8c9",
+    "favorite": false,
+    "ingredients": [
+      {
+        "name": "Aata",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "3 bowls"
+      },
+      {
+        "name": "Water",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1.5 bowls (Dough)"
+      },
+      {
+        "name": "Water",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "0.5 cup (Potato)"
+      },
+      {
+        "name": "Potatoes",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "3-4"
+      },
+      {
+        "name": "Onions",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1"
+      },
+      {
+        "name": "Chillies",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "6 or Red Chilli Powder - 1 teaspoon"
+      },
+      {
+        "name": "Dhaniya Powder",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "0.5 teaspoon"
+      },
+      {
+        "name": "Salt",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 teaspoon"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Take Aata and put some water and make a dough of it. Add water accordingly."
+      },
+      {
+        "text": "Wash the Potatoes."
+      },
+      {
+        "text": "Pour 0.5 cup water in a bowl and put potatoes in it."
+      },
+      {
+        "text": "Heat it in the microwave for 7 minutes.",
+        "minutes": 7.0
+      },
+      {
+        "text": "Let it cool and peel them."
+      },
+      {
+        "text": "Squash the potatoes in a bowl."
+      },
+      {
+        "text": "Chop the onions."
+      },
+      {
+        "text": "Add chopped onions on the bowl along with chopped chillies (or red chilli powder), dhaniya powder and salt."
+      },
+      {
+        "text": "Mix them properly."
+      },
+      {
+        "text": "Divide them into 12 bowls."
+      },
+      {
+        "text": "Take aata and flatten it as much as the mixture balls can be placed on top of it."
+      },
+      {
+        "text": "Make an envelope and flatten it further."
+      },
+      {
+        "text": "Make parantha on tawa."
+      }
+    ],
+    "demoOwner": "breakfast",
+    "slug": "aalo-paranthe",
+    "photoCredits": [
+      {
+        "author": "Gannu03",
+        "source": "https://commons.wikimedia.org/wiki/File:Aloo_Paratha_(96238).jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "harsh-lauki",
+    "title": "Lauki",
+    "description": "From Harsh’s recipe collection.  Time is an estimate. Text quantities stay as written when servings change.",
+    "category": "Fresh & green",
+    "servings": 4,
+    "minutes": 50,
+    "image": "/media/samples/lauki.jpg",
+    "photos": [
+      "/media/samples/lauki.jpg"
+    ],
+    "color": "#e2d8c9",
+    "favorite": false,
+    "ingredients": [
+      {
+        "name": "Lauki",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1"
+      },
+      {
+        "name": "Onion",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 big / 2 small"
+      },
+      {
+        "name": "Mustard Oil",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 tablespoon"
+      },
+      {
+        "name": "Jeera",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "0.5 teaspoon"
+      },
+      {
+        "name": "Chillies",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2-3"
+      },
+      {
+        "name": "Haldi",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "0.33 teaspoon"
+      },
+      {
+        "name": "Salt",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "0.66 teaspoon"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Chop the lauki in long but small pieces."
+      },
+      {
+        "text": "Chop the onions in small pieces."
+      },
+      {
+        "text": "Take a kadhai. Put the flame on high and add mustard oil."
+      },
+      {
+        "text": "Once the oil is heated, add jeera and let it fry just for a few seconds."
+      },
+      {
+        "text": "Add chopped onions in the kadhai and stir it well."
+      },
+      {
+        "text": "Once the onions are cooked, add chopped lauki, chillies, haldi and salt in the kadhai and mix it."
+      },
+      {
+        "text": "Add 2-3 tablespoon water in it so that it cooks faster and properly. Put lid on top of the kadhai."
+      },
+      {
+        "text": "Keep the flame on low and let it cook for 30-40 minutes. Stir occasionally."
+      }
+    ],
+    "demoOwner": "home",
+    "slug": "lauki",
+    "photoCredits": [
+      {
+        "author": "Miansari66",
+        "source": "https://commons.wikimedia.org/wiki/File:Lauki_Ki_Bhujia.JPG",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      }
+    ]
+  },
+  {
+    "id": "harsh-kadhi",
+    "title": "Kadhi with pakode",
+    "description": "From Harsh’s recipe collection. Glass sizes are preserved as given in the original notes. Time is an estimate. Text quantities stay as written when servings change.",
+    "category": "Weeknight favorites",
+    "servings": 4,
+    "minutes": 80,
+    "image": "/media/samples/kadhi.jpg",
+    "photos": [
+      "/media/samples/kadhi.jpg"
+    ],
+    "color": "#e2d8c9",
+    "favorite": false,
+    "ingredients": [
+      {
+        "name": "Dahi",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "500 gm"
+      },
+      {
+        "name": "Besan",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1.5 tablespoon"
+      },
+      {
+        "name": "Besan",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 cup (for Pakode)"
+      },
+      {
+        "name": "Salt",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1-2 teaspoon for initial prep"
+      },
+      {
+        "name": "Haldi",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "0.5 teaspoon for initial prep"
+      },
+      {
+        "name": "Red Chilli Powder",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 teaspoon for initial prep"
+      },
+      {
+        "name": "Mustard Oil",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 tablespoon"
+      },
+      {
+        "name": "Methi (Fenugreek) Seeds",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "0.5 teaspoon"
+      },
+      {
+        "name": "Salt",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "0.3 teaspoon for pakoda"
+      },
+      {
+        "name": "Baking Powder",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 pinch for pakoda"
+      },
+      {
+        "name": "Refined Oil",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "Some quantity for frying"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Pakoda :- Take a bowl. Add besan and 0.75 cup of water in it and whisk it till there are no lumps found."
+      },
+      {
+        "text": "Kadhi :- Take another bowl. Add besan, salt, haldi, red chilli powder and dahi in it."
+      },
+      {
+        "text": "Keep whisking it till it becomes a smooth paste."
+      },
+      {
+        "text": "Add 3-3.5 glasses of water and continue whisking it till it becomes a homogenous liquid."
+      },
+      {
+        "text": "Take a pateela. Add mustard oil and Methi Seeds in it. Keep the gas between medium to high."
+      },
+      {
+        "text": "The seeds will change their colour instantly. Pour the mixture after that and keep the gas on high."
+      },
+      {
+        "text": "Keep stirring it till it finally starts boiling. If you keep it like that, the dahi will get ruined in the mixture."
+      },
+      {
+        "text": "Put the flame on low and let it cook for 30-40 minutes. Stir occasionally."
+      },
+      {
+        "text": "Take the bowl of besan mixture which you made for pakoda. Add salt and baking powder in it and mix it."
+      },
+      {
+        "text": "Take a frying pan and add refined oil in it sufficient to make pakode. Keep the flame on high."
+      },
+      {
+        "text": "Let the oil get heated up at such a level that if you pour one drop of besan mixture in it, it rises instantly and fry."
+      },
+      {
+        "text": "Start pouring the besan mixture in the frying pan in batches with a spoon and fry it properly."
+      },
+      {
+        "text": "Flip the pakodas whenever it seems necessary."
+      },
+      {
+        "text": "Once the kadhi is cooked, put the pakodas in it and mix it."
+      },
+      {
+        "text": "Place the lid on it and put the flame off. Let it stay like that for 20 minutes.",
+        "minutes": 20.0
+      }
+    ],
+    "demoOwner": "home",
+    "slug": "kadhi",
+    "photoCredits": [
+      {
+        "author": "Ams4wiki",
+        "source": "https://commons.wikimedia.org/wiki/File:Kadhi_Pakora.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "harsh-arhar-dal",
+    "title": "Arhar dal",
+    "description": "From Harsh’s recipe collection. Bowl and glass sizes are preserved as given in the original notes. Time is an estimate. Text quantities stay as written when servings change.",
+    "category": "Weeknight favorites",
+    "servings": 4,
+    "minutes": 50,
+    "image": "/media/samples/arhar-dal.jpg",
+    "photos": [
+      "/media/samples/arhar-dal.jpg"
+    ],
+    "color": "#e2d8c9",
+    "favorite": false,
+    "ingredients": [
+      {
+        "name": "Dal",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 bowl"
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1"
+      },
+      {
+        "name": "Salt",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 teaspoon"
+      },
+      {
+        "name": "Haldi",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "0.25 teaspoon"
+      },
+      {
+        "name": "Dhaniya Powder",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "0.25 teaspoon"
+      },
+      {
+        "name": "Red Chilli Powder",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "0.25 teaspoon"
+      },
+      {
+        "name": "Chillies",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "3"
+      },
+      {
+        "name": "Onion",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "0.5 (big)/1 (medium)"
+      },
+      {
+        "name": "Jeera",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "0.5 teaspoon"
+      },
+      {
+        "name": "Ghee/Butter",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 tablespoon"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Wash the dal properly."
+      },
+      {
+        "text": "In case you don’t have a pressure cooker then soak dal in water for atleast 30 minutes.",
+        "minutes": 30.0
+      },
+      {
+        "text": "Pour the dal in a cooker/bhagona, add 2 glasses of water and keep the flame at high level."
+      },
+      {
+        "text": "Add salt, haldi, dhaniya powder and red chilli powder."
+      },
+      {
+        "text": "Add chopped tomatoes in it and close the lid of cooker/bhagona."
+      },
+      {
+        "text": "After 1 whistle of the cooker, lower the flame and wait for 3-4 more whistles. If you don’t have a cooker then it will take 30-45 minutes for the dal to cook in bhagona."
+      },
+      {
+        "text": "Take one small frying pan and put ghee/butter in it."
+      },
+      {
+        "text": "When it heats up, fry the jeera, add chopped onions and chopped chillies in it."
+      },
+      {
+        "text": "Fry the whole thing and once its colour changes, put the fried mixture in cooker/bhagona and mix it."
+      }
+    ],
+    "demoOwner": "harsh",
+    "slug": "arhar-dal",
+    "photoCredits": [
+      {
+        "author": "AugustineKajur",
+        "source": "https://commons.wikimedia.org/wiki/File:Dal_Tadka-Delhi.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "harsh-chicken-curry",
+    "title": "Chicken curry",
+    "description": "From Harsh’s recipe collection. Quantities describe one batch using 1.5 kg chicken; serving count was not specified. Time is an estimate. Text quantities stay as written when servings change.",
+    "category": "Weeknight favorites",
+    "servings": 1,
+    "minutes": 75,
+    "image": "/media/samples/chicken-curry.jpg",
+    "photos": [
+      "/media/samples/chicken-curry.jpg"
+    ],
+    "color": "#e2d8c9",
+    "favorite": false,
+    "ingredients": [
+      {
+        "name": "Black Pepper",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "8-10 seeds"
+      },
+      {
+        "name": "Green Elaichi",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "4 pieces"
+      },
+      {
+        "name": "Long",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2-3 pieces"
+      },
+      {
+        "name": "Tez Patta (Bay leaves)",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2-3 leaves"
+      },
+      {
+        "name": "Red Chilli",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "4-5"
+      },
+      {
+        "name": "Cinnamon",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 small stick"
+      },
+      {
+        "name": "Big Black Elaichi",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2 pieces"
+      },
+      {
+        "name": "Haldi",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "0.5 teaspoon"
+      },
+      {
+        "name": "Red Chilli Powder",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 teaspoon"
+      },
+      {
+        "name": "Dhaniya Powder",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "3 teaspoon"
+      },
+      {
+        "name": "Garam Masala",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2 teaspoon"
+      },
+      {
+        "name": "Salt",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2-3 teaspoon"
+      },
+      {
+        "name": "Kasuri Methi",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2 teaspoon"
+      },
+      {
+        "name": "Onions",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "4 (big) / 6 (small) (chopped)"
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2-3"
+      },
+      {
+        "name": "Green Chillies",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "5-6"
+      },
+      {
+        "name": "Ginger",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 inch"
+      },
+      {
+        "name": "Garlic",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2 gaanth"
+      },
+      {
+        "name": "If 4 or 5 are not present then Ginger Garlic Paste",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "3 tablespoon"
+      },
+      {
+        "name": "Mustard Oil or Refined Oil",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1.5 cups"
+      },
+      {
+        "name": "Kaju",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "10 (Optional)"
+      },
+      {
+        "name": "Baadaam",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "10 (Optional)"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Wash the chicken."
+      },
+      {
+        "text": "Chop the onions."
+      },
+      {
+        "text": "Pour oil in a steel kadhai and keep the flames of the stove to high level."
+      },
+      {
+        "text": "When the oil is hot, put the khade masale in it. Make sure it doesn’t burn."
+      },
+      {
+        "text": "Quickly add the chopped onions in the kadhai, place the lid. Take out the lid in between and let it cook. This whole procedure should be 10-15 minutes long."
+      },
+      {
+        "text": "If you don’t have Packeted Ginger Garlic Paste, Make a Ginger Garlic Paste using a mixer. While making ginger garlic paste, add ginger, garlic and 2-3 tablespoon water."
+      },
+      {
+        "text": "Add haldi in the kadhai and mix it for 2 minutes.",
+        "minutes": 2.0
+      },
+      {
+        "text": "Add chicken in the kadhai and mix it."
+      },
+      {
+        "text": "Add dhaniya powder in the kadhai and mix it."
+      },
+      {
+        "text": "Add the Ginger Garlic paste in the kadhai and mix it."
+      },
+      {
+        "text": "Cut the tomatoes and green chillies. Put them in a mixer and grind them."
+      },
+      {
+        "text": "Add the tomato-chilli mixture in the kadhai and mix it. Let it cook for 2-4 minutes."
+      },
+      {
+        "text": "Add salt, garam masala and red chilli powder in the kadhai and mix it."
+      },
+      {
+        "text": "Keep mixing it in 2-4 minutes of interval till the whole product gets dry. Dry it in slow flame."
+      },
+      {
+        "text": "Keep mixing it frequently so that the chicken doesn’t stick in the kadhai. Adjust the flame as per your wish and let the mixture dry"
+      },
+      {
+        "text": "(Optional step) Put kaju, baadaam and 1/4th cup of water in a mixer and grind them."
+      },
+      {
+        "text": "(Optional step) Add the kau-baadaam mixture in the kadhai and mix it."
+      },
+      {
+        "text": "Taste the masala. If it tastes good, that means you will have little bit of more salt so that it mixes well while making the gravy."
+      },
+      {
+        "text": "Pour 1.5 glass of water in it. Set the gas on full flame"
+      },
+      {
+        "text": "Once it starts boiling, put the lid on the kadhai, set the gas on low flame and let it cook for 20-30 minutes."
+      }
+    ],
+    "demoOwner": "weekend",
+    "slug": "chicken-curry",
+    "photoCredits": [
+      {
+        "author": "pelican from Tokyo, Japan",
+        "source": "https://commons.wikimedia.org/wiki/File:Indian_chicken_curry_(16261312392).jpg",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "id": "harsh-malai-paneer",
+    "title": "Malai paneer",
+    "description": "From Harsh’s recipe collection. Quantities describe one batch using 500 g paneer; serving count and cream box size were not specified. Time is an estimate. Text quantities stay as written when servings change.",
+    "category": "Weeknight favorites",
+    "servings": 1,
+    "minutes": 50,
+    "image": "/media/samples/malai-paneer.jpg",
+    "photos": [
+      "/media/samples/malai-paneer.jpg"
+    ],
+    "color": "#e2d8c9",
+    "favorite": false,
+    "ingredients": [
+      {
+        "name": "Paneer",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "500 gm"
+      },
+      {
+        "name": "Onions",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "6 large or 8 mediums"
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "6 medium sized or 4 big tomatoes"
+      },
+      {
+        "name": "Mirchi",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "5-6"
+      },
+      {
+        "name": "Salt",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1.5-2 teaspoon"
+      },
+      {
+        "name": "Sugar",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 teaspoon"
+      },
+      {
+        "name": "Lal Mirch Powder",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2 teaspoon"
+      },
+      {
+        "name": "Amul Fresh Cream",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1/2 box"
+      },
+      {
+        "name": "Haldi",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "0.5 teaspoon"
+      },
+      {
+        "name": "Milk",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "Put it as per your convenience slowly and gradually. Don’t put it altogether"
+      },
+      {
+        "name": "Ginger",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 tukda"
+      },
+      {
+        "name": "Refined Oil",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2 tablespoon"
+      },
+      {
+        "name": "Kasuri Methi",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2 teaspoon"
+      },
+      {
+        "name": "Garam Masala",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2 teaspoon"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Cut onions in very small pieces."
+      },
+      {
+        "text": "Ginger ko kadukas kar dena baareek ya koot dena"
+      },
+      {
+        "text": "Pour Refined Oil in Kadhai"
+      },
+      {
+        "text": "Add 1 teaspoon Ginger till it gets a little bit brown."
+      },
+      {
+        "text": "Add 2 teaspoon kasuri methi, add chopped onions and cook it carefully for around 15 minutes in slow/medium flame.",
+        "minutes": 15.0
+      },
+      {
+        "text": "When the onions are cooked, add 2 teaspoon salt in it."
+      },
+      {
+        "text": "Take mirchi, tomatoes and put them in mixer and run it"
+      },
+      {
+        "text": "Pour the tomato and mirchi paste in the kadhai."
+      },
+      {
+        "text": "Haldi, lal mirch powder, garam masala, sugar and then cook it in slow flame till the masala gets free from the oil and the oil is visible in the kadhai."
+      },
+      {
+        "text": "Add blocks of paneer, stir it and then add fresh cream when paneer gets warm."
+      },
+      {
+        "text": "When the cream melts, add milk in the kadhai time after time taking estimates whether it will be consistent with gravy."
+      },
+      {
+        "text": "Check for salt content and add a bit more if necessary."
+      },
+      {
+        "text": "Cook it till 5 minutes.",
+        "minutes": 5.0
+      }
+    ],
+    "demoOwner": "home",
+    "slug": "malai-paneer",
+    "photoCredits": [
+      {
+        "author": "Prads2189",
+        "source": "https://commons.wikimedia.org/wiki/File:Malai_Paneer.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "harsh-chole-bhature",
+    "title": "Chole bhature",
+    "description": "From Harsh’s recipe collection. The listed 120 minutes is an active/cooking estimate and excludes soaking and resting. Bowl and glass sizes are unspecified. Time is an estimate. Text quantities stay as written when servings change.",
+    "category": "Weeknight favorites",
+    "servings": 3,
+    "minutes": 120,
+    "image": "/media/samples/chole-bhature.jpg",
+    "photos": [
+      "/media/samples/chole-bhature.jpg"
+    ],
+    "color": "#e2d8c9",
+    "favorite": false,
+    "ingredients": [
+      {
+        "name": "Maida",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "3 cups"
+      },
+      {
+        "name": "Dahi",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1.5 cups"
+      },
+      {
+        "name": "Sooji",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "0.5 cup (optional)"
+      },
+      {
+        "name": "Salt for Bhature",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "0.5 Teaspoon"
+      },
+      {
+        "name": "Chole",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1.5 bowl"
+      },
+      {
+        "name": "Onions",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "3 (big) to 4 (medium)"
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2 (big) to 3 (medium)"
+      },
+      {
+        "name": "Garlic",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "4 to 5 cloves"
+      },
+      {
+        "name": "Green Chillies",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "4 to 5"
+      },
+      {
+        "name": "Dhaniya Powder",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 teaspoon"
+      },
+      {
+        "name": "Salt for Chole",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "0.75 teaspoon"
+      },
+      {
+        "name": "Haldi",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "0.67 teaspoon"
+      },
+      {
+        "name": "Red Chilli Powder",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 teaspoon"
+      },
+      {
+        "name": "Amchur Powder",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "0.5 teaspoon"
+      },
+      {
+        "name": "Mustard Oil",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2 tablespoon"
+      },
+      {
+        "name": "Jeera",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 teaspoon"
+      },
+      {
+        "name": "Ginger",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "0.5 inch sized"
+      },
+      {
+        "name": "Garam Masala",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 tablespoon"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Create a Dough out of Dahi, Sooji (optional), Maida and Salt.",
+        "section": "Steps for Bhature"
+      },
+      {
+        "text": "Keep the dough covered outside on the platform for minimum 4-5 hours.",
+        "section": "Steps for Bhature"
+      },
+      {
+        "text": "Make Bhature just like one does for making Poori.",
+        "section": "Steps for Bhature"
+      },
+      {
+        "text": "Pour some water in a bowl.",
+        "section": "Steps for Chole"
+      },
+      {
+        "text": "Put chole in the bowl and keep it like that for minimum 6 hours.",
+        "section": "Steps for Chole"
+      },
+      {
+        "text": "Put mustard oil in the cooker and let it heat.",
+        "section": "Steps for Chole"
+      },
+      {
+        "text": "Add some jeera.",
+        "section": "Steps for Chole"
+      },
+      {
+        "text": "Once the bubbles start appearing, add chopped onions in it.",
+        "section": "Steps for Chole"
+      },
+      {
+        "text": "Put the tomatoes, ginger, garlic cloves and green chillies in the mixer and churn them.",
+        "section": "Steps for Chole"
+      },
+      {
+        "text": "Once the onions are cooked, add the mixture in the cooker.",
+        "section": "Steps for Chole"
+      },
+      {
+        "text": "Add dhaniya powder, salt, red chilli powder, haldi, garam masala and amchur powder in the cooker.",
+        "section": "Steps for Chole"
+      },
+      {
+        "text": "Keep on stirring the mixture till it leaves some oil.",
+        "section": "Steps for Chole"
+      },
+      {
+        "text": "Put the chole in the cooker and keep stirring for atleast 2 minutes.",
+        "section": "Steps for Chole",
+        "minutes": 2.0
+      },
+      {
+        "text": "Put 2-2.5 glasses of water in the cooker.",
+        "section": "Steps for Chole"
+      },
+      {
+        "text": "Wait for 7-8 whistles from the cooker. Make sure the stove is on high flame for the first whistle. Then lower it down for the rest of them.",
+        "section": "Steps for Chole"
+      }
+    ],
+    "demoOwner": "weekend",
+    "slug": "chole-bhature",
+    "photoCredits": [
+      {
+        "author": "Gannu03",
+        "source": "https://commons.wikimedia.org/wiki/File:Chole_Bhature_5.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "harsh-bread-rolls",
+    "title": "Bread rolls",
+    "description": "From Harsh’s recipe collection. Makes 10 rolls; servings represent pieces. The original jeera step needs confirmation. Time is an estimate. Text quantities stay as written when servings change.",
+    "category": "Slow mornings",
+    "servings": 10,
+    "minutes": 45,
+    "image": "/media/samples/bread-rolls.jpg",
+    "photos": [
+      "/media/samples/bread-rolls.jpg"
+    ],
+    "color": "#e2d8c9",
+    "favorite": false,
+    "ingredients": [
+      {
+        "name": "Potatoes",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "4 (medium) or 5 (small)"
+      },
+      {
+        "name": "Onion",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 (big)"
+      },
+      {
+        "name": "Amchur Powder",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1/3 teaspoon"
+      },
+      {
+        "name": "Salt",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2/3 teaspoon"
+      },
+      {
+        "name": "Dhaniya Powder",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 teaspoon"
+      },
+      {
+        "name": "Jeera Powder",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1/3 teaspoon (optional)"
+      },
+      {
+        "name": "Chillies",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "3"
+      },
+      {
+        "name": "Dhaniya",
+        "amount": 0,
+        "unit": "",
+        "quantityText": ""
+      }
+    ],
+    "steps": [
+      {
+        "text": "Fry 2-3 spoons of Jeera in a kadhai."
+      },
+      {
+        "text": "Pour 1 glass of water in a big bhagona in high flame"
+      },
+      {
+        "text": "Once it starts boiling, put all the potatoes in it. Cover the container with a lid, set the flame to medium and then keep it like that for 10 minutes",
+        "minutes": 10.0
+      },
+      {
+        "text": "Peel off the potatoes once they get a bit cold"
+      },
+      {
+        "text": "Cut them or crush them"
+      },
+      {
+        "text": "Chop the onions and put it in the crushed potatoes"
+      },
+      {
+        "text": "Cut the chillies and put it in the mixture"
+      },
+      {
+        "text": "Cut some dhaniya and put it in the mixture"
+      },
+      {
+        "text": "Add Amchur Powder, Salt, Jeera Powder (optional) and Dhaniya powder in the mixture"
+      },
+      {
+        "text": "Dip bread slices in water one by one and remove extra water from them by squeezing them."
+      },
+      {
+        "text": "Put the potato mixture on top of the bread slices and roll them in oval shapes."
+      },
+      {
+        "text": "Pour some refined oil in a kadhai and let it heat."
+      },
+      {
+        "text": "Start frying the bread rolls and take them out accordingly."
+      }
+    ],
+    "demoOwner": "breakfast",
+    "slug": "bread-rolls",
+    "photoCredits": [
+      {
+        "author": "Amit154",
+        "source": "https://commons.wikimedia.org/wiki/File:Bread_Potato_Roll.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "harsh-pav-bhaji",
+    "title": "Pav bhaji",
+    "description": "From Harsh’s recipe collection. Needs a salt check before cooking: the source ingredient list and method disagree. Quantities are preserved for review rather than silently corrected. Time is an estimate. Text quantities stay as written when servings change.",
+    "category": "Weeknight favorites",
+    "servings": 6,
+    "minutes": 70,
+    "image": "/media/samples/pav-bhaji.jpg",
+    "photos": [
+      "/media/samples/pav-bhaji.jpg"
+    ],
+    "color": "#e2d8c9",
+    "favorite": false,
+    "ingredients": [
+      {
+        "name": "Potatoes",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "3 big and 1 small or 5-6 small (500 gms)"
+      },
+      {
+        "name": "Cauliflower",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 (250 gms)"
+      },
+      {
+        "name": "Capsicum",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "3"
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "4 big and 1 small or 6 small"
+      },
+      {
+        "name": "Peas",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 small bowl (70 gm)"
+      },
+      {
+        "name": "Carrots",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "6 (medium)"
+      },
+      {
+        "name": "Onions",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "4 (medium) or 4 (small)"
+      },
+      {
+        "name": "Ghee",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "3 tablespoon"
+      },
+      {
+        "name": "Butter",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2 tablespoons (Just add a piece. You’ll know it. Have to do it in initial phase)"
+      },
+      {
+        "name": "Butter",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2 tablespoons (in the end)"
+      },
+      {
+        "name": "Ginger Garlic Paste",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1.5 teaspoon (initially in cooker)"
+      },
+      {
+        "name": "Salt",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "3 tablespoon (in kadhai)"
+      },
+      {
+        "name": "Amchur Powder",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2 tablespoons (in kadhai)"
+      },
+      {
+        "name": "Haldi",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1.6 teaspoon (in kadhai)"
+      },
+      {
+        "name": "Lal Mirchi",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1.5 tablespoon (in kadhai)"
+      },
+      {
+        "name": "Pav Bhaji Masala",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2.5 tablespoon (in kadhai)"
+      },
+      {
+        "name": "Garam Masala",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1.5 teaspoon (in kadhai)"
+      },
+      {
+        "name": "Dhaniya Powder",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1.5 teaspoon (in kadhai)"
+      },
+      {
+        "name": "Dhaniya",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 small bowl"
+      },
+      {
+        "name": "Pav",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "4 big packets as per convenience"
+      },
+      {
+        "name": "Chopped onions in a bowl",
+        "amount": 0,
+        "unit": "",
+        "quantityText": ""
+      },
+      {
+        "name": "Lemons",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "3-4"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Chop the onions."
+      },
+      {
+        "text": "Cut each potato into 4 pieces."
+      },
+      {
+        "text": "Chop the cauliflower a bit."
+      },
+      {
+        "text": "Cut each tomatoes into 4 pieces."
+      },
+      {
+        "text": "Chop the carrots."
+      },
+      {
+        "text": "Remove the seeds of capsicum and cut each of them into 4 pieces."
+      },
+      {
+        "text": "Take a cooker and pour 1 glass of water."
+      },
+      {
+        "text": "Add peas and all the vegetables except onions in a cooker."
+      },
+      {
+        "text": "Add 1 teaspoon salt and then crush the vegetables with the stand."
+      },
+      {
+        "text": "Light up the cooker in medium flame and wait for 7 whistles."
+      },
+      {
+        "text": "Then use the stand again to crush the mixture."
+      },
+      {
+        "text": "Take kadhai and put it on the gas with medium flame."
+      },
+      {
+        "text": "Add ghee and butter. Heat it for 5 minutes till it becomes yellow.",
+        "minutes": 5.0
+      },
+      {
+        "text": "Put chopped onions in the kadhai till they gets a bit pink."
+      },
+      {
+        "text": "Add haldi, lal mirchi, pav bhaji masala, dhaniya powder, Ginger Garlic paste garam masala along with 1 tablespoon salt in the kadhai."
+      },
+      {
+        "text": "Put the mixture from cooker to kadhai."
+      },
+      {
+        "text": "Add Amchur Powder and mix everything, cook it for 10 minutes in between lower and medium flame. Keep mixing everything in between.",
+        "minutes": 10.0
+      },
+      {
+        "text": "Melt butter and put it in the kadhai"
+      },
+      {
+        "text": "Add dhaniya for dressing."
+      },
+      {
+        "text": "Add little bit of butter as per your convenience."
+      },
+      {
+        "text": "Toast the Pavs as per your convenience on Tawa with some Butter."
+      }
+    ],
+    "demoOwner": "weekend",
+    "slug": "pav-bhaji",
+    "photoCredits": [
+      {
+        "author": "Rishika Palvankar",
+        "source": "https://commons.wikimedia.org/wiki/File:Pav_Bhaji.jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "id": "harsh-mixed-sauce-pasta",
+    "title": "Mixed sauce pasta",
+    "description": "From Harsh’s recipe collection. Quantities describe one batch; serving count was not specified. Confirm seasoning spoon size before cooking. Time is an estimate. Text quantities stay as written when servings change.",
+    "category": "Weeknight favorites",
+    "servings": 1,
+    "minutes": 40,
+    "image": "/media/samples/mixed-sauce-pasta.jpg",
+    "photos": [
+      "/media/samples/mixed-sauce-pasta.jpg"
+    ],
+    "color": "#e2d8c9",
+    "favorite": false,
+    "ingredients": [
+      {
+        "name": "Pasta",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "3 cups"
+      },
+      {
+        "name": "Tomatoes",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "6-7"
+      },
+      {
+        "name": "Onions",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2"
+      },
+      {
+        "name": "Bell Pepper",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1"
+      },
+      {
+        "name": "Salt",
+        "amount": 0,
+        "unit": "",
+        "quantityText": ""
+      },
+      {
+        "name": "Sugar",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 small spoon"
+      },
+      {
+        "name": "Red Chilly Powder",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1 small"
+      },
+      {
+        "name": "Tomato Ketchup",
+        "amount": 0,
+        "unit": "",
+        "quantityText": ""
+      },
+      {
+        "name": "Mayonnaise",
+        "amount": 0,
+        "unit": "",
+        "quantityText": ""
+      },
+      {
+        "name": "Cheese Slices",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "2"
+      },
+      {
+        "name": "pizza seasoning",
+        "amount": 0,
+        "unit": "",
+        "quantityText": "1.5 spoon"
+      },
+      {
+        "name": "Refined Oil",
+        "amount": 0,
+        "unit": "",
+        "quantityText": ""
+      },
+      {
+        "name": "Olive Oil Cegaro",
+        "amount": 0,
+        "unit": "",
+        "quantityText": ""
+      }
+    ],
+    "steps": [
+      {
+        "text": "Take 4 glass water and boil it"
+      },
+      {
+        "text": "Add 3 teaspoon salt and 3 cups Pasta in the boiling water and stir it well till the pasta gets soft and then drain the pasta and take out one cup water out of it for future use. (Takes 10 minutes to boil)",
+        "minutes": 10.0
+      },
+      {
+        "text": "Add 1 tablespoon refined oil in a kadhai and add pieces of bell paper, do saute and then take it out"
+      },
+      {
+        "text": "Add pieces of onions, do saute and take it out"
+      },
+      {
+        "text": "Cut the tomatoes into pieces and then put it in the mixer and turn it on."
+      },
+      {
+        "text": "Pour the tomato purree in the kadhai and then add 0.5 teaspoon salt, 1 teaspoon sugar, some tomato ketchup, some mayonnaise, 0.5 teaspoon red chilli powder and then keep on stirring."
+      },
+      {
+        "text": "Add 1.5 tablespoon seasoning when it starts cooking"
+      },
+      {
+        "text": "Add Bell Pepper and Onion in it and then keep cooking (Takes 2-4 minutes while cooking)"
+      },
+      {
+        "text": "Add pasta and the water you saved.  You can add 1-2 cheese slices if you want."
+      },
+      {
+        "text": "Add some more ketchup and mayonnaise if you want."
+      },
+      {
+        "text": "Add 1 tablespoon olive oil."
+      }
+    ],
+    "demoOwner": "weekend",
+    "slug": "mixed-sauce-pasta",
+    "photoCredits": [
+      {
+        "author": "Joy",
+        "source": "https://commons.wikimedia.org/wiki/File:Penne_alla_Vodka.jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  }
+]

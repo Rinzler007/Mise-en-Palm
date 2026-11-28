@@ -1,0 +1,110 @@
+# Implementation guide
+
+## Follow one recipe
+
+The example below follows lemon and spinach pasta. Its quantities and times are recipe data. They are not measurements from a cooking study.
+
+The browser first requests `/api/auth/session/`. Django returns the signed-in account and a token used to protect later requests. If there is no signed-in account, the browser displays the account form. After sign-in, it requests `/api/workspace/` and opens the account's recipes.
+
+When a new account has no initialized workspace, `AuthGate.tsx` sends the starter recipes to Django. The account's first workspace revision is then returned. Later visits load the database records.
+
+## Enter a recipe
+
+`RecipeEditor.tsx` displays separate fields for the recipe name, ingredient quantities, units and instructions. For example, the pasta ingredient has quantity `200`, unit `g` and name `linguine`. A cooking step can also have a timer duration in minutes.
+
+When you save, the form collects those fields into a `Recipe` object. It checks required names and finite quantities. Browser field constraints also check input ranges. The editor keeps at least one ingredient and one step. A field-specific label is available to assistive software for each row.
+
+The object enters the recipe state in `App.tsx`. The recipe box updates immediately and the account-saving status shows that the change still needs to reach the server. Closing an edited form asks before discarding unsaved input.
+
+## Save account data
+
+`useWorkspaceSync.ts` receives the recipe state together with the meal plan, settings, shopping checks and research events. It waits for a 700 ms pause before requesting a save. Waiting briefly avoids starting a request for every small change. This delay is a chosen setting called a debounce delay. It is not a measured best value.
+
+Only one save request runs at a time. If the user changes another field during a request, the hook sends the newer state after the first request finishes.
+
+Each request includes the latest known workspace revision. A revision is a server-managed whole number that increases after a successful write. Django compares the submitted number with the database value. A mismatch returns HTTP 409. The old snapshot remains unsaved and the interface offers export and reload. A connection failure can be retried. An expired session also requires recovery through reload or sign-in.
+
+The hook returns its saving state and error to the interface. `SaveFeedback.tsx` keeps failures visible in the library and cooking views. A browser leave warning is registered while unsaved data remains in memory. Sign-out waits for a successful save.
+
+## Validate and store the request
+
+`WorkspaceSerializer` checks incoming recipe fields and relationships. For example, a planned meal must refer to a recipe included in the proposed workspace. Timer durations and quantities must fall within their accepted ranges.
+
+`workspace_view` then starts one database transaction. A transaction groups changes so they are all committed together or all rolled back on failure. The view advances the revision only if the submitted revision matches the stored one. It updates the owner's recipes, preferences, plan and retained research records before returning the new revision.
+
+`Recipe` stores basic fields in database columns. Its ordered ingredients and instructions are stored as JSON values. `Workspace` stores settings and meal-plan references. `ResearchEvent` stores timestamped observations. Every model has an owner relationship. Owner filtering is applied by the server using the authenticated request.
+
+The separate `/api/recipes/` endpoints also support recipe creation, reading, editing and deletion. Those operations advance the workspace revision so an older open page cannot silently overwrite them. Deleting a recipe also removes its meal-plan references.
+
+## Scale ingredients
+
+The detail and cooking views display scaled ingredient amounts. For each ingredient, the implementation uses:
+
+`q = a × t / s`
+
+Here, `a` is the saved ingredient amount in its recipe unit. `s` is the recipe's original serving count. `t` is the serving count selected in the interface. `q` is the displayed amount in the same unit as `a`. Serving counts are whole-number counts without a measurement unit.
+
+For the example recipe, `a = 200 g`, `s = 2` and `t = 4`. The displayed amount is `q = 200 × 4 / 2 = 400 g`. The values come from recipe data and the serving control. No camera measurement enters this calculation.
+
+`amount()` in `lib.ts` rounds the displayed value to at most two decimal places. The original recipe amount stays unchanged. This arithmetic check does not establish the physical accuracy of weighing an ingredient.
+
+## Accept a gesture
+
+`useGestures.ts` requests a camera stream only after the user enables gestures. It passes decoded video frames to the bundled MediaPipe recognizer. Inference runs on the browser's main thread and is spaced by at least 85 ms. This spacing is a scheduling choice. It does not guarantee smooth performance on every device.
+
+The recognizer supplies a gesture name and a confidence score. Only open palm, closed fist and thumbs up can reach the command timing gate. The default accepted score threshold is 0.75. A model confidence score does not represent measured recognition accuracy.
+
+`GestureGate.update()` receives the accepted pose, the current browser clock time and the configured hold/cooldown values. The clock comes from `performance.now()` in milliseconds. The hold duration comes from settings and defaults to 900 ms.
+
+The visible hold fraction is:
+
+`p = min(1, (t - t0) / d)`
+
+Here, `t` is the current browser clock time in milliseconds. `t0` is the clock time when the current accepted pose began. `d` is the required hold duration in milliseconds. `p` is a dimensionless fraction between 0 and 1. The cooking view converts it to the width of the progress bar.
+
+For an illustrative open-palm hold, `t0 = 12000 ms`, `t = 12900 ms` and `d = 900 ms`. Then `p = 1` and the gate can issue the next-step command. These numbers explain the calculation. They are not saved recognition measurements.
+
+After firing, the gate blocks another activation until the cooldown has elapsed and no accepted command pose has been present for 300 ms. The default cooldown is 1200 ms. An unrecognized pose can count as release; the gate does not verify that the hand has physically been lowered.
+
+The command goes to the cooking view. That view changes the step, returns to the previous step or starts a timer. It also creates a research record with the command source, model score and accepted hold duration. Camera frames are not included in that record.
+
+## Handle alternative inputs
+
+Touch buttons and keyboard shortcuts remain available when camera input is disabled or fails. The shortcuts are right/left arrows for steps, T for a timer and R for reading the current step.
+
+`useVoice.ts` listens only after the user enables it. Final recognized phrases are matched against the supported commands. Recognition results received while the app is speaking are ignored to reduce self-triggering. Delayed echoes after playback remain a testing concern.
+
+The browser supplies speech recognition and may use a remote service. Its errors are shown to the user. Text instructions and touch controls remain available.
+
+## Track timers
+
+A recipe step can carry a duration in minutes. The cooking view multiplies it by 60 to create a duration in seconds. It sets a deadline using the device clock and refreshes the displayed remaining time every 250 ms. The display rounds remaining time upward to a whole second and clamps it at zero.
+
+Timers can continue across steps within the open cooking view. Leaving cooking or closing the tab stops them. Browser scheduling and changes to the device clock can affect timing. Spoken completion alerts depend on browser audio behaviour. No alarm timing accuracy has been measured.
+
+## Check or format source files
+
+`npm --prefix frontend run format:check` checks frontend source, launch scripts and development Markdown with Prettier. `npm --prefix frontend run format:python:check` checks Python with Black. These commands report differences without rewriting source.
+
+`npm --prefix frontend run format` rewrites the same frontend and documentation files. `npm --prefix frontend run format:python` rewrites Python formatting. Review changes before committing. Python formatting and explanatory comments in the current pass were checked by comparing parsed syntax trees to confirm that the Python instructions were preserved.
+
+## API locations
+
+| Path                        | Methods                    | Use                                |
+| --------------------------- | -------------------------- | ---------------------------------- |
+| `/api/auth/session/`        | GET                        | Current account and request token  |
+| `/api/auth/register/`       | POST                       | Create an account                  |
+| `/api/auth/login/`          | POST                       | Start a session                    |
+| `/api/auth/logout/`         | POST                       | End a session                      |
+| `/api/workspace/`           | GET and PUT                | Read or save the account workspace |
+| `/api/recipes/`             | GET and POST               | List or create the owner's recipes |
+| `/api/recipes/{client_id}/` | GET, PUT, PATCH and DELETE | Work with one owner-scoped recipe  |
+| `/admin/`                   | Django administration      | Authorized staff operations        |
+
+## Assets and output families
+
+`frontend/public/assets/` contains the recipe photos. Their Unsplash identifiers are `photo-1473093295043-cdd812d0e601`, `photo-1525351484163-7529414344d8`, `photo-1512621776951-a57141f2eefd`, `photo-1528207776546-365bb710ee93`, `photo-1546069901-ba9599a7e63c` and `photo-1547592180-85f173990554`.
+
+`frontend/public/models/` contains the official gesture model. `frontend/public/mediapipe/` contains the matching runtime files copied from the installed MediaPipe package. If that package is upgraded, review and replace those copied runtime files together. The model must remain compatible with the runtime.
+
+`frontend/dist/` and `backend/staticfiles/` are regenerated build outputs. Account data lives in the configured database. Recipe exports, journal exports and unsaved-workspace backups are downloaded to the browser's chosen location. Those files are not automatically added to the repository.

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.DS_Store
+*.local
+*.tsbuildinfo
+backend/.venv/
+backend/db.sqlite3*
+backend/staticfiles/
+__pycache__/
+*.pyc
+.env
+
+backend/media/
