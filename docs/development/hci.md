@@ -14,7 +14,7 @@ For example, the cook says “set a timer for 20 minutes”. The countdown appea
 
 ## Keep gestures predictable
 
-An open palm advances a step, a closed fist goes back and thumbs up starts its timer. Pointing with 1 finger controls scrolling through vertical hand movement. These actions are available together, with no mode selector.
+An open palm advances a step, a closed fist goes back and thumbs up opens its timer control. Pointing with 1 finger controls scrolling through vertical hand movement. These actions are available together, with no mode selector.
 
 A pointing hold establishes the hand's resting height. Movement above or below that height controls scroll direction and speed. Returning near that height or lowering the hand stops movement. A small resting region absorbs minor hand movement.
 
@@ -30,7 +30,7 @@ Camera and microphone access begin after the person enables them and grants brow
 
 ## Group related controls
 
-The compact timer sits between Previous and Next on larger screens. On narrow screens, it occupies a row above those buttons. The active countdown replaces the duration-entry controls for that step. This keeps timer operation close to navigation without adding a large panel.
+The compact timer sits between Previous and Next on larger screens. On narrow screens, it occupies a row above those buttons. Thumbs up opens the duration control. Pointing adjusts minutes and another thumbs up confirms. That step retains its chosen duration during the cooking session. The active countdown replaces the duration-entry controls. Completion exposes Dismiss, Restart and Add time through gesture selection, voice and touch. This keeps timer operation close to navigation without adding a large panel.
 
 The ingredient editor groups quantity, unit and ingredient name. The step editor keeps instruction text beside its optional timer value. Separate section labels show how fields belong together. Proximity helps people locate related controls through their position.
 

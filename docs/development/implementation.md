@@ -116,9 +116,9 @@ The browser supplies speech recognition and may use a remote service. Its errors
 
 ## Track timers
 
-The timer field starts with the step's suggested duration or 5 minutes when no suggestion exists. The cook can enter 1-1440 minutes or supply a duration through voice. `startTimer()` validates that value and multiplies it by 60 to obtain seconds. For example, 20 minutes becomes 1200 seconds.
+The timer field starts with the step's suggested duration or 5 minutes when no suggestion exists. A per-step map retains chosen values during the cooking session. Thumbs up opens the compact editor and a second accepted thumbs up confirms it. The active control supplies `onPointMove` to the gesture hook so pointing movement adjusts minutes without scrolling the page. Accumulated movement changes 1 minute per 48 CSS pixels of the controller output. A closed fist closes the editor. These context changes require no manual mode selector. The cook can enter 1-1440 minutes or supply a duration through voice. `startTimer()` validates that value and multiplies it by 60 to obtain seconds. For example, 20 minutes becomes 1200 seconds.
 
-The cooking view stores a deadline using the device clock. Every 250 ms it calculates the seconds remaining until that deadline. The display rounds upward to a whole second and stops at zero. Pausing retains the remaining seconds. Resuming creates a new deadline from those retained seconds.
+The cooking view stores a deadline using the device clock. Every 250 ms it calculates the seconds remaining until that deadline. The display rounds upward to a whole second and stops at zero. Completed timers expose Dismiss, Restart and Add time. Pointing moves the highlighted action and thumbs up confirms it. Voice and touch use the same action handlers. Restart restores the original duration. Adding time starts an extra countdown after completion or extends the remaining time of an active countdown. Pausing retains the remaining seconds. Resuming creates a new deadline from those retained seconds.
 
 Each timer belongs to a step. The compact navigation area displays the current step's timer. Earlier timers continue within the open cooking view. Returning to a step reveals its timer again. A notice explains background timers and completion uses the step number in its announcement. Closing the tab or leaving cooking stops timers.
 

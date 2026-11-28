@@ -38,6 +38,8 @@ export type Action =
   | "pause_timer"
   | "resume_timer"
   | "cancel_timer"
+  | "restart_timer"
+  | "add_time"
   | "go_step"
   | "finish"
   | "confirm_finish"

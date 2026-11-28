@@ -4362,3 +4362,55 @@ td:nth-child(2) {
   margin: 0;
   font-size: 12px;
 }
+.timer-editor {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 13px;
+}
+.timer-editor > label {
+  display: block;
+  margin-bottom: 8px;
+}
+.timer-editor .timer-input-row {
+  justify-content: center;
+}
+.timer-editor input {
+  width: 70px;
+  min-height: 44px;
+}
+.timer-editor .icon-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+.timer-editor-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+.timer-editor small,
+.timer-completion-actions small {
+  display: block;
+  width: 100%;
+  line-height: 1.5;
+  font-size: 12px;
+}
+.timer-completion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+}
+.timer-completion-actions .btn {
+  flex: 1;
+  padding: 8px;
+  font-size: 12px;
+}
+.timer-completion-actions .gesture-selected {
+  outline: 2px solid var(--primary-button);
+  outline-offset: 1px;
+}
+.cook-timer-control .active-timer.timer-done {
+  flex-wrap: wrap;
+}

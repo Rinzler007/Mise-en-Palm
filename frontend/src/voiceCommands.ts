@@ -67,11 +67,24 @@ export function parseVoiceCommand(transcript: string): VoiceCommand | null {
     "cancel timer": "cancel_timer",
     "cancel the timer": "cancel_timer",
     "stop timer": "cancel_timer",
+    "dismiss timer": "cancel_timer",
+    "restart timer": "restart_timer",
+    "add time": "add_time",
     "finish cooking": "finish",
     "confirm finish": "confirm_finish",
     "keep cooking": "keep_cooking",
   };
   if (Object.hasOwn(phrases, text)) return { action: phrases[text] };
+  const extra = text.match(
+    /^add ([a-z0-9. -]+?) (minutes?|hours?)(?: to (?:the )?timer)?$/,
+  );
+  if (extra) {
+    const minutes =
+      spokenNumber(extra[1]) * (extra[2].startsWith("hour") ? 60 : 1);
+    return minutes >= 1 && minutes <= 1440
+      ? { action: "add_time", minutes }
+      : null;
+  }
   const timer = text.match(
     /^(?:start|set)(?: a| the)? timer (?:for )?([a-z0-9. -]+?)\s*(minutes?|hours?)$/,
   );

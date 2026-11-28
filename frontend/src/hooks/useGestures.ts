@@ -26,10 +26,11 @@ export function useGestures(
     continuous?: boolean,
   ) => void,
   onError: (message: string) => void,
+  onPointMove?: (distance: number) => void,
 ) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const latest = useRef({ settings, onAction, onError });
-  latest.current = { settings, onAction, onError };
+  const latest = useRef({ settings, onAction, onError, onPointMove });
+  latest.current = { settings, onAction, onError, onPointMove };
   const [status, setStatus] = useState("Camera off");
   const [progress, setProgress] = useState(0);
   useEffect(() => {
@@ -145,17 +146,19 @@ export function useGestures(
               );
               setProgress(pointing ? scroll.progress : outcome.progress);
               setStatus(
-                pointing
-                  ? scroll.progress < 1
-                    ? "Hold 1 finger to begin…"
-                    : scroll.direction
-                      ? `Scrolling ${scroll.direction > 0 ? "down" : "up"} · return hand to centre to stop`
-                      : "Move your hand up or down to scroll"
-                  : gate.locked
-                    ? "Lower your hand to reset"
-                    : name
-                      ? `Hold ${labels[name].toLowerCase()}…`
-                      : "Ready · show a gesture",
+                pointing && latest.current.onPointMove
+                  ? "Point up or down to adjust · thumbs up to confirm"
+                  : pointing
+                    ? scroll.progress < 1
+                      ? "Hold 1 finger to begin…"
+                      : scroll.direction
+                        ? `Scrolling ${scroll.direction > 0 ? "down" : "up"} · return hand to centre to stop`
+                        : "Move your hand up or down to scroll"
+                    : gate.locked
+                      ? "Lower your hand to reset"
+                      : name
+                        ? `Hold ${labels[name].toLowerCase()}…`
+                        : "Ready · show a gesture",
               );
               if (outcome.fired)
                 latest.current.onAction(
@@ -171,8 +174,11 @@ export function useGestures(
                 setStatus("Scrolling stopped · show a gesture");
                 setProgress(0);
               }
-              if (distance)
-                window.scrollBy({ top: distance, behavior: "instant" });
+              if (distance) {
+                if (latest.current.onPointMove)
+                  latest.current.onPointMove(distance);
+                else window.scrollBy({ top: distance, behavior: "instant" });
+              }
             }
             raf = requestAnimationFrame(tick);
           } catch (error) {

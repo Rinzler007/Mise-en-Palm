@@ -38,3 +38,17 @@ test("voice distinguishes scrolling from steps and supports timer lifecycle", ()
     step: 4,
   });
 });
+
+test("timer completion commands support dismissal, restart and extra duration", () => {
+  assert.deepEqual(parseVoiceCommand("add fifteen minutes"), {
+    action: "add_time",
+    minutes: 15,
+  });
+  assert.deepEqual(parseVoiceCommand("add 2 hours to the timer"), {
+    action: "add_time",
+    minutes: 120,
+  });
+  assert.equal(parseVoiceCommand("restart timer")?.action, "restart_timer");
+  assert.equal(parseVoiceCommand("dismiss timer")?.action, "cancel_timer");
+  assert.equal(parseVoiceCommand("add 0 minutes"), null);
+});

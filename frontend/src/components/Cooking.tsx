@@ -82,16 +82,39 @@ export default function Cooking({
   timersRef.current = timers;
   const firedTimers = useRef(new Set<string>());
   const [checked, setChecked] = useState<string[]>([]);
+  const stepMinutes = useRef<Record<number, string>>({});
+  const [timerEditor, setTimerEditor] = useState(false);
+  const [addingTime, setAddingTime] = useState(false);
+  const [timerChoice, setTimerChoice] = useState(0);
+  const pointDistance = useRef(0);
+  function chooseMinutes(value: string) {
+    if (!addingTime) stepMinutes.current[step] = value;
+    setCustomMinutes(value);
+  }
   const [customMinutes, setCustomMinutes] = useState(
     String(recipe.steps[0]?.minutes ?? 5),
   );
   useEffect(() => {
-    setCustomMinutes(String(recipe.steps[step]?.minutes ?? 5));
+    setCustomMinutes(
+      stepMinutes.current[step] ?? String(recipe.steps[step]?.minutes ?? 5),
+    );
+    setTimerEditor(false);
+    setAddingTime(false);
+    setTimerChoice(0);
+    pointDistance.current = 0;
   }, [step, recipe.id]);
   const [feedback, setFeedback] = useState(
     "You’re in control. Take it one step at a time.",
   );
   const current = recipe.steps[step];
+  function closeTimerEditor() {
+    setTimerEditor(false);
+    if (addingTime)
+      setCustomMinutes(
+        stepMinutes.current[step] ?? String(current.minutes ?? 5),
+      );
+    setAddingTime(false);
+  }
   const logRef = useRef(log);
   logRef.current = log;
   useEffect(() => {
@@ -140,7 +163,7 @@ export default function Cooking({
       speak(`Step ${step + 1}. ${current.text}`);
   }, [step, settings.readSteps, complete, current.text]);
   const startTimer = useCallback(
-    (source: InputSource, minutes?: number) => {
+    (source: InputSource, minutes?: number, add = false) => {
       const selectedMinutes = minutes ?? Number(customMinutes);
       if (
         !Number.isFinite(selectedMinutes) ||
@@ -150,28 +173,44 @@ export default function Cooking({
         setFeedback("Choose a timer from 1 to 1440 minutes.");
         return;
       }
-      const duration = Math.round(selectedMinutes * 60);
-      if (timersRef.current.some((t) => t.step === step && !t.done)) {
+      const existing = timersRef.current.find((t) => t.step === step);
+      const remaining =
+        add && existing && !existing.done
+          ? existing.running
+            ? Math.max(0, Math.ceil((existing.deadline - Date.now()) / 1000))
+            : existing.remaining
+          : 0;
+      const duration = Math.round(selectedMinutes * 60) + remaining;
+      if (!add && timersRef.current.some((t) => t.step === step && !t.done)) {
         setFeedback("A timer is already running for this step.");
         return;
       }
       const timer: Timer = {
         id: crypto.randomUUID(),
         step,
-        duration,
+        duration: add && existing ? existing.duration : duration,
         remaining: duration,
         deadline: Date.now() + duration * 1000,
         running: true,
         done: false,
       };
       setTimers((t) => [...t.filter((old) => old.step !== step), timer]);
+      if (!add) chooseMinutes(String(selectedMinutes));
+      else
+        setCustomMinutes(
+          stepMinutes.current[step] ?? String(current.minutes ?? 5),
+        );
+      setTimerEditor(false);
+      setAddingTime(false);
       log("timer_started", {
         recipeId: recipe.id,
         step,
         source,
         details: { seconds: duration },
       });
-      setFeedback(`Timer started for ${duration / 60} minutes.`);
+      setFeedback(
+        `Timer started for ${duration / 60} ${duration === 60 ? "minute" : "minutes"}.`,
+      );
     },
     [step, current.minutes, customMinutes, recipe.id, log],
   );
@@ -187,6 +226,11 @@ export default function Cooking({
         source,
         details: { action, ...details },
       });
+      if (timerEditor && action === "previous" && source === "gesture") {
+        closeTimerEditor();
+        setFeedback("Timer adjustment closed.");
+        return;
+      }
       if (["next", "previous", "go_step"].includes(action)) {
         setConfirmFinish(false);
         finishRequestedAt.current = 0;
@@ -204,11 +248,88 @@ export default function Cooking({
         setStep((s) => Math.max(0, s - 1));
         setFeedback(step > 0 ? "Back one step." : "You’re on the first step.");
       }
-      if (action === "timer")
-        startTimer(
-          source,
-          typeof details.minutes === "number" ? details.minutes : undefined,
-        );
+      if (action === "timer") {
+        const explicit =
+          typeof details.minutes === "number" ? details.minutes : undefined;
+        const existing = timersRef.current.find((t) => t.step === step);
+        if (explicit !== undefined) startTimer(source, explicit, addingTime);
+        else if (timerEditor) startTimer(source, undefined, addingTime);
+        else if (existing?.done) {
+          if (timerChoice === 0) {
+            setTimers((ts) => ts.filter((t) => t.id !== existing.id));
+            setFeedback("Timer dismissed.");
+          }
+          if (timerChoice === 1) startTimer(source, existing.duration / 60);
+          if (timerChoice === 2) {
+            setAddingTime(true);
+            setCustomMinutes("5");
+            setTimerEditor(true);
+            pointDistance.current = 0;
+          }
+        } else if (existing) {
+          if (source !== "gesture") {
+            setFeedback(
+              "A timer already exists. Use pause, resume, restart or add time.",
+            );
+            return;
+          }
+          setTimers((ts) =>
+            ts.map((t) =>
+              t.id === existing.id
+                ? {
+                    ...t,
+                    remaining: t.running
+                      ? Math.max(0, Math.ceil((t.deadline - Date.now()) / 1000))
+                      : t.remaining,
+                    running: !t.running,
+                    deadline: Date.now() + t.remaining * 1000,
+                  }
+                : t,
+            ),
+          );
+          setFeedback(existing.running ? "Timer paused." : "Timer resumed.");
+        } else {
+          setAddingTime(false);
+          setTimerEditor(true);
+          pointDistance.current = 0;
+          setFeedback(
+            "Point and move your hand up or down to choose minutes. Thumbs up starts the timer.",
+          );
+        }
+      }
+      if (action === "restart_timer") {
+        const existing = timersRef.current.find((t) => t.step === step);
+        if (existing) {
+          const seconds = existing.duration;
+          setTimers((ts) =>
+            ts.map((t) =>
+              t.id === existing.id
+                ? {
+                    ...t,
+                    id: crypto.randomUUID(),
+                    remaining: seconds,
+                    deadline: Date.now() + seconds * 1000,
+                    running: true,
+                    done: false,
+                  }
+                : t,
+            ),
+          );
+          setTimerEditor(false);
+          setFeedback(`Timer restarted for ${seconds / 60} minutes.`);
+        } else setFeedback("No timer on this step.");
+      }
+      if (action === "add_time") {
+        if (typeof details.minutes === "number")
+          startTimer(source, details.minutes, true);
+        else {
+          setAddingTime(true);
+          setCustomMinutes("5");
+          setTimerEditor(true);
+          pointDistance.current = 0;
+          setFeedback("Choose extra minutes, then give a thumbs up.");
+        }
+      }
       if (action === "scroll_top" || action === "scroll_bottom") {
         window.scrollTo({
           top:
@@ -227,8 +348,14 @@ export default function Cooking({
           setFeedback(`Step ${details.step}.`);
         } else setFeedback(`This recipe has ${recipe.steps.length} steps.`);
       }
+      if (action === "cancel_timer" && timerEditor) {
+        setTimerEditor(false);
+        setAddingTime(false);
+      }
       if (["pause_timer", "resume_timer", "cancel_timer"].includes(action)) {
-        const timer = timersRef.current.find((t) => t.step === step && !t.done);
+        const timer = timersRef.current.find(
+          (t) => t.step === step && (action === "cancel_timer" || !t.done),
+        );
         if (!timer) setFeedback("No active timer on this step.");
         else {
           const remaining = timer.running
@@ -286,7 +413,16 @@ export default function Cooking({
       }
       if (action === "repeat") speak(`Step ${step + 1}. ${current.text}`);
     },
-    [step, recipe, log, startTimer, current],
+    [
+      step,
+      recipe,
+      log,
+      startTimer,
+      current,
+      timerEditor,
+      addingTime,
+      timerChoice,
+    ],
   );
   const voice = useVoice(
     (command) =>
@@ -307,6 +443,11 @@ export default function Cooking({
     settings,
     (a, latency, confidence, continuous) => {
       if (continuous) {
+        if (
+          timerEditor ||
+          timersRef.current.some((t) => t.step === step && t.done)
+        )
+          return;
         setFeedback(
           "Move your pointing hand up or down to scroll. Lower it to stop.",
         );
@@ -323,6 +464,26 @@ export default function Cooking({
       onNotice(error);
       log("camera_error", { recipeId: recipe.id, details: { error } });
     },
+    timerEditor || timers.some((t) => t.step === step && t.done)
+      ? (distance) => {
+          pointDistance.current += distance;
+          const increments = Math.trunc(pointDistance.current / 48);
+          if (!increments) return;
+          pointDistance.current -= increments * 48;
+          if (timerEditor)
+            setCustomMinutes((value) => {
+              const next = String(
+                Math.max(1, Math.min(1440, (Number(value) || 1) - increments)),
+              );
+              if (!addingTime) stepMinutes.current[step] = next;
+              return next;
+            });
+          else
+            setTimerChoice((choice) =>
+              Math.max(0, Math.min(2, choice + increments)),
+            );
+        }
+      : undefined,
   );
   useEffect(() => {
     const listener = (e: KeyboardEvent) => {
@@ -374,7 +535,10 @@ export default function Cooking({
     for (const t of timers) {
       if (t.done && !firedTimers.current.has(t.id)) {
         firedTimers.current.add(t.id);
-        speak(`Your timer for step ${t.step + 1} is finished.`);
+        speak(
+          `Your timer for step ${t.step + 1} is finished. Return to that step to dismiss, restart or add time.`,
+        );
+        setTimerChoice(0);
         setFeedback(`Timer for step ${t.step + 1} is finished.`);
         log("timer_finished", { recipeId: recipe.id, step: t.step });
       }
@@ -511,37 +675,85 @@ export default function Cooking({
                 <ArrowLeft size={18} /> Previous
               </button>
               <div className="cook-timer-control">
-                {!timers.some((t) => t.step === step) && (
-                  <div className="timer-start">
+                {timerEditor ? (
+                  <div
+                    className="timer-editor"
+                    role="group"
+                    aria-label={addingTime ? "Add time" : "Set step timer"}
+                  >
                     <label htmlFor="cooking-timer-minutes">
-                      <Clock size={18} />
-                      <span className="sr-only">Timer minutes</span>
+                      {addingTime ? "Extra minutes" : `Step ${step + 1} timer`}
                     </label>
                     <div className="timer-input-row">
+                      <button
+                        className="icon-btn"
+                        aria-label="Decrease timer minutes"
+                        onClick={() =>
+                          chooseMinutes(
+                            String(
+                              Math.max(1, (Number(customMinutes) || 1) - 1),
+                            ),
+                          )
+                        }
+                      >
+                        −
+                      </button>
                       <input
                         id="cooking-timer-minutes"
                         aria-label="Timer minutes"
                         type="number"
                         min="1"
                         max="1440"
-                        step="1"
                         value={customMinutes}
-                        onChange={(e) => setCustomMinutes(e.target.value)}
+                        onChange={(e) => {
+                          if (addingTime) setCustomMinutes(e.target.value);
+                          else chooseMinutes(e.target.value);
+                        }}
                       />
-                      <span className="timer-unit">min</span>
+                      <span>min</span>
                       <button
-                        className="btn secondary"
-                        disabled={timers.some(
-                          (t) => t.step === step && !t.done,
-                        )}
-                        onClick={() => startTimer("touch")}
+                        className="icon-btn"
+                        aria-label="Increase timer minutes"
+                        onClick={() =>
+                          chooseMinutes(
+                            String(
+                              Math.min(1440, (Number(customMinutes) || 1) + 1),
+                            ),
+                          )
+                        }
                       >
-                        <Play size={16} /> Start timer
+                        +
                       </button>
                     </div>
+                    <div className="timer-editor-actions">
+                      <button
+                        className="btn primary"
+                        onClick={() => act("timer", "touch")}
+                      >
+                        {addingTime ? "Add time" : "Start timer"}
+                      </button>
+                      <button
+                        className="btn secondary"
+                        onClick={closeTimerEditor}
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                    <small>
+                      Point up or down to adjust. Thumbs up to confirm.
+                    </small>
                   </div>
+                ) : (
+                  !timers.some((t) => t.step === step) && (
+                    <button
+                      className="btn secondary"
+                      onClick={() => act("timer", "touch")}
+                    >
+                      <Clock size={18} /> Set timer · {customMinutes} min
+                    </button>
+                  )
                 )}
-                {timers.some((t) => t.step === step) && (
+                {!timerEditor && timers.some((t) => t.step === step) && (
                   <section
                     className="active-timers"
                     aria-label="Cooking timers"
@@ -560,9 +772,38 @@ export default function Cooking({
                               role="timer"
                               aria-label={`Step ${t.step + 1} timer`}
                             >
-                              {t.done ? "Ready!" : formatTime(t.remaining)}
+                              {t.done ? "Time up" : formatTime(t.remaining)}
                             </strong>
                           </span>
+                          {t.done && (
+                            <div className="timer-completion-actions">
+                              {(
+                                ["Dismiss", "Restart", "Add time"] as const
+                              ).map((label, index) => (
+                                <button
+                                  key={label}
+                                  className={`btn secondary ${timerChoice === index ? "gesture-selected" : ""}`}
+                                  aria-pressed={timerChoice === index}
+                                  onClick={() =>
+                                    act(
+                                      index === 0
+                                        ? "cancel_timer"
+                                        : index === 1
+                                          ? "restart_timer"
+                                          : "add_time",
+                                      "touch",
+                                    )
+                                  }
+                                >
+                                  {label}
+                                </button>
+                              ))}
+                              <small>
+                                Point up or down to choose. Thumbs up to
+                                confirm.
+                              </small>
+                            </div>
+                          )}
                           {!t.done && (
                             <button
                               className="icon-btn"
@@ -718,7 +959,13 @@ export default function Cooking({
                 <MousePointer2 size={22} />
                 <span>
                   Point with 1 finger
-                  <small>Move hand up or down to scroll</small>
+                  <small>
+                    {timerEditor
+                      ? "Move hand to adjust minutes"
+                      : timers.some((t) => t.step === step && t.done)
+                        ? "Move hand to choose timer action"
+                        : "Move hand up or down to scroll"}
+                  </small>
                 </span>
                 <kbd>↕</kbd>
               </div>
@@ -741,16 +988,26 @@ export default function Cooking({
               <div>
                 <ThumbsUp size={22} />
                 <span>
-                  Thumbs up<small>Start timer</small>
+                  Thumbs up
+                  <small>
+                    {timerEditor
+                      ? "Confirm timer"
+                      : timers.some((t) => t.step === step && t.done)
+                        ? "Confirm timer action"
+                        : timers.some((t) => t.step === step)
+                          ? "Pause or resume timer"
+                          : "Set timer"}
+                  </small>
                 </span>
                 <kbd>T</kbd>
               </div>
             </div>
             <p className="gesture-note">
-              Hold for {(settings.dwell / 1000).toFixed(1)}s. Keep 1 finger
-              extended and move your hand vertically to scroll. Return to its
-              starting height or lower your hand to stop. Release between step
-              changes and timer gestures.
+              {timerEditor
+                ? "Point and move your hand up to increase minutes or down to decrease. Thumbs up confirms. A closed fist closes the adjustment."
+                : timers.some((t) => t.step === step && t.done)
+                  ? "Point and move your hand up or down to select Dismiss, Restart or Add time. Thumbs up confirms the highlighted action."
+                  : `Hold for ${(settings.dwell / 1000).toFixed(1)}s. Keep 1 finger extended and move your hand vertically to scroll. Return to its starting height or lower your hand to stop. Release between step changes and timer gestures.`}
             </p>
             <div className="voice-panel">
               <button
@@ -785,7 +1042,10 @@ export default function Cooking({
                     Scroll up / scroll down / scroll to top / scroll to bottom
                   </li>
                   <li>Set a timer for 20 minutes / set a timer for 1 hour</li>
-                  <li>Pause timer / resume timer / cancel timer</li>
+                  <li>
+                    Pause timer / resume timer / dismiss timer / restart timer
+                  </li>
+                  <li>Add time / add 5 minutes</li>
                   <li>Read the step</li>
                   <li>Finish cooking / confirm finish / keep cooking</li>
                 </ul>
