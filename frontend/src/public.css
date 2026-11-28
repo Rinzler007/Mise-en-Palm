@@ -1190,3 +1190,42 @@
 .about-photo-placeholder {
   background: #e9ecdf;
 }
+/* Space the footer's three content groups evenly without stretching the credit. */
+.public-footer {
+  grid-template-columns: max-content max-content max-content;
+  justify-content: space-between;
+  column-gap: 24px;
+  row-gap: 20px;
+  padding-block: 24px;
+}
+.public-footer > .footer-credit {
+  justify-self: start;
+  text-align: left;
+  white-space: nowrap;
+}
+.public-footer > nav {
+  justify-self: center;
+  gap: 24px;
+}
+.public-footer > span:last-child {
+  justify-self: end;
+  white-space: nowrap;
+}
+@media (max-width: 800px) {
+  .public-footer {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 16px;
+  }
+  .public-footer > .footer-credit,
+  .public-footer > nav,
+  .public-footer > span:last-child {
+    justify-self: center;
+    text-align: center;
+  }
+  .public-footer > nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 24px;
+  }
+}
