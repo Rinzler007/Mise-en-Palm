@@ -601,18 +601,6 @@
   background: white;
   font-size: 14px;
 }
-.home-recipe-shortcuts {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 26px;
-  margin-top: 24px;
-  font-size: 13px;
-}
-.home-recipe-shortcuts > a {
-  padding-block: 4px;
-  border-bottom: 1px solid #9ba58e;
-}
 .home-recipe-section {
   border-top: 0;
   padding-top: 22px;
@@ -642,9 +630,6 @@
 @media (max-width: 520px) {
   .home-recipe-search {
     grid-template-columns: 1fr;
-  }
-  .home-recipe-shortcuts {
-    gap: 20px;
   }
   .cook-header {
     padding-inline: 16px;

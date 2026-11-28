@@ -59,7 +59,6 @@ export default function PublicHome({
         : (params.get("view") ?? "home");
   const [featured, setFeatured] = useState<Featured[]>([]);
   const [error, setError] = useState("");
-  const [shortcuts, setShortcuts] = useState<Featured[]>([]);
   const [loaded, setLoaded] = useState(false);
   useEffect(() => {
     let live = true;
@@ -68,7 +67,6 @@ export default function PublicHome({
         .then((data) => {
           if (live) {
             setLoaded(true);
-            setShortcuts(data.recipes.slice(0, 3));
             const preferred = [
               "harsh-butter-chicken",
               "harsh-chicken-biryani",
@@ -285,17 +283,6 @@ export default function PublicHome({
                   Search recipes
                 </button>
               </form>
-              <nav
-                className="home-recipe-shortcuts"
-                aria-label="Recipe shortcuts"
-              >
-                {shortcuts.map((item) => (
-                  <a key={item.id} href={`/?shared=${item.id}`}>
-                    {item.recipe.title}
-                  </a>
-                ))}
-                <a href="/?view=recipes">All recipes</a>
-              </nav>
             </div>
           </section>
           <section className="home-recipe-section">
