@@ -1,45 +1,55 @@
-import type { GestureName } from "./lib";
-
-// Holds scroll direction between camera observations. Distances are CSS pixels.
-// A missing pose stops movement immediately. Stale observations stop it as well.
+// Point with 1 finger, hold to establish a resting height, then move vertically.
+// Camera height is normalized to 0..1. Output distance uses CSS pixels.
 export class ContinuousScroll {
-  private pose: GestureName | null = null;
+  private anchor: number | null = null;
   private since = 0;
   private observedAt = -Infinity;
   private frameAt = 0;
-  direction = 0;
+  private velocity = 0;
   progress = 0;
   holdMilliseconds = 0;
+  get direction() {
+    return Math.sign(this.velocity);
+  }
 
   reset() {
-    this.pose = null;
-    this.direction = 0;
+    this.anchor = null;
+    this.velocity = 0;
     this.progress = 0;
     this.holdMilliseconds = 0;
     this.observedAt = -Infinity;
     this.frameAt = 0;
   }
 
-  sample(pose: GestureName | null, now: number, dwell: number) {
-    const scrollPose =
-      pose === "Open_Palm" || pose === "Closed_Fist" ? pose : null;
-    if (!scrollPose) {
+  sample(height: number | null, now: number, dwell: number) {
+    if (
+      height === null ||
+      !Number.isFinite(height) ||
+      height < 0 ||
+      height > 1
+    ) {
       this.reset();
       return false;
     }
-    if (now - this.observedAt > 220 || scrollPose !== this.pose) {
-      this.pose = scrollPose;
+    if (now - this.observedAt > 220 || this.anchor === null) {
+      this.anchor = height;
       this.since = now;
-      this.direction = 0;
       this.frameAt = now;
+      this.velocity = 0;
     }
     this.observedAt = now;
     this.holdMilliseconds = now - this.since;
     this.progress = Math.min(1, this.holdMilliseconds / Math.max(1, dwell));
-    const started = this.progress >= 1 && this.direction === 0;
-    if (this.progress >= 1)
-      this.direction = scrollPose === "Open_Palm" ? 1 : -1;
-    return started;
+    const previous = this.direction;
+    const displacement = height - this.anchor;
+    // A small resting region absorbs ordinary hand jitter. Greater displacement
+    // increases speed, up to the chosen limit of 600 CSS pixels per second.
+    const magnitude = Math.max(0, Math.abs(displacement) - 0.04);
+    this.velocity =
+      this.progress >= 1
+        ? Math.sign(displacement) * Math.min(600, magnitude * 2400)
+        : 0;
+    return this.direction !== 0 && this.direction !== previous;
   }
 
   delta(now: number) {
@@ -49,6 +59,6 @@ export class ContinuousScroll {
     }
     const elapsed = Math.max(0, Math.min(64, now - this.frameAt));
     this.frameAt = now;
-    return (this.direction * 280 * elapsed) / 1000;
+    return (this.velocity * elapsed) / 1000;
   }
 }

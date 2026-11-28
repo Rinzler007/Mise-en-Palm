@@ -14,11 +14,11 @@ For example, the cook says “set a timer for 20 minutes”. The countdown appea
 
 ## Keep gestures predictable
 
-An open palm and a closed fist have a meaning determined by the selected mode. Step navigation uses them for next and previous. Page scrolling uses them for down and up. Thumbs up starts the current step's timer in either mode. The guide displays the selected meanings beside the gestures.
+An open palm advances a step, a closed fist goes back and thumbs up starts its timer. Pointing with 1 finger controls scrolling through vertical hand movement. These actions are available together, with no mode selector.
 
-Keeping step changes and scrolling in separate modes gives each pose 1 navigation action at a time. The person can say “scrolling mode” or “step mode” to switch. Ordinary step buttons continue to work in either mode.
+A pointing hold establishes the hand's resting height. Movement above or below that height controls scroll direction and speed. Returning near that height or lowering the hand stops movement. A small resting region absorbs minor hand movement.
 
-The camera panel displays recognition state and hold progress. A confidence threshold, deliberate hold, cooldown and release requirement control activation. A held step-navigation pose can produce 1 accepted command before release. Scrolling continues while a scroll pose remains visible after its initial hold. Lowering the hand, losing recognition, hiding the tab or turning off the camera stops movement. A change in direction starts a new hold. These settings are intended to reduce accidental commands during cooking movements.
+The camera panel displays recognition state and hold progress. Step changes and timer commands use a confidence threshold, deliberate hold, cooldown and release requirement. Pointing uses the initial hold followed by continuous control. Losing recognition, hiding the tab or turning off the camera stops scrolling.
 
 ## Make voice commands discoverable
 

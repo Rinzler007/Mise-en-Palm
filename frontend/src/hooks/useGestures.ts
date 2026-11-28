@@ -19,13 +19,17 @@ const labels = {
 export function useGestures(
   enabled: boolean,
   settings: Settings,
-  onAction: (a: Action, latency: number, confidence: number) => void,
+  onAction: (
+    a: Action,
+    latency: number,
+    confidence: number,
+    continuous?: boolean,
+  ) => void,
   onError: (message: string) => void,
-  continuousScrolling = false,
 ) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const latest = useRef({ settings, onAction, onError, continuousScrolling });
-  latest.current = { settings, onAction, onError, continuousScrolling };
+  const latest = useRef({ settings, onAction, onError });
+  latest.current = { settings, onAction, onError };
   const [status, setStatus] = useState("Camera off");
   const [progress, setProgress] = useState(0);
   useEffect(() => {
@@ -41,7 +45,6 @@ export function useGestures(
     let raf = 0;
     let gate = new GestureGate();
     const scroll = new ContinuousScroll();
-    let lastMode = latest.current.continuousScrolling;
     async function start() {
       try {
         setStatus("Starting camera…");
@@ -77,7 +80,12 @@ export function useGestures(
           runningMode: "VIDEO",
           numHands: 1,
           cannedGesturesClassifierOptions: {
-            categoryAllowlist: ["Open_Palm", "Closed_Fist", "Thumb_Up"],
+            categoryAllowlist: [
+              "Open_Palm",
+              "Closed_Fist",
+              "Thumb_Up",
+              "Pointing_Up",
+            ],
           },
         });
         if (disposed) {
@@ -92,15 +100,9 @@ export function useGestures(
         function tick(now: number) {
           if (disposed || !recognizer) return;
           try {
-            if (
-              lastMode !== latest.current.continuousScrolling ||
-              document.visibilityState !== "visible"
-            ) {
+            if (document.visibilityState !== "visible") {
               scroll.reset();
               gate = new GestureGate();
-              lastMode = latest.current.continuousScrolling;
-            }
-            if (document.visibilityState !== "visible") {
               raf = requestAnimationFrame(tick);
               return;
             }
@@ -116,42 +118,39 @@ export function useGestures(
               const top = result.gestures[0]?.[0];
               // Pass a pose to the timing gate only when its model score reaches
               // the selected threshold. A score is not an accuracy percentage.
+              const accepted =
+                top && top.score >= latest.current.settings.confidence;
+              const pointing = accepted && top.categoryName === "Pointing_Up";
               const name =
-                top &&
-                top.score >= latest.current.settings.confidence &&
-                top.categoryName in actions
+                accepted && top.categoryName in actions
                   ? (top.categoryName as GestureName)
                   : null;
-              if (latest.current.continuousScrolling) {
-                const started = scroll.sample(
-                  name,
-                  now,
-                  latest.current.settings.dwell,
+              const started = scroll.sample(
+                pointing ? (result.landmarks[0]?.[0]?.y ?? null) : null,
+                now,
+                latest.current.settings.dwell,
+              );
+              if (started)
+                latest.current.onAction(
+                  scroll.direction > 0 ? "scroll_down" : "scroll_up",
+                  scroll.holdMilliseconds,
+                  top.score,
+                  true,
                 );
-                if (started)
-                  latest.current.onAction(
-                    name === "Open_Palm" ? "next" : "previous",
-                    scroll.holdMilliseconds,
-                    top.score,
-                  );
-              } else scroll.reset();
               const outcome = gate.update(
-                latest.current.continuousScrolling && name !== "Thumb_Up"
-                  ? null
-                  : name,
+                name,
                 now,
                 latest.current.settings.dwell,
                 latest.current.settings.cooldown,
               );
-              const isScrollPose =
-                latest.current.continuousScrolling &&
-                (name === "Open_Palm" || name === "Closed_Fist");
-              setProgress(isScrollPose ? scroll.progress : outcome.progress);
+              setProgress(pointing ? scroll.progress : outcome.progress);
               setStatus(
-                isScrollPose
-                  ? scroll.direction
-                    ? `Scrolling ${scroll.direction > 0 ? "down" : "up"} · lower hand to stop`
-                    : `Hold to scroll ${name === "Open_Palm" ? "down" : "up"}…`
+                pointing
+                  ? scroll.progress < 1
+                    ? "Hold 1 finger to begin…"
+                    : scroll.direction
+                      ? `Scrolling ${scroll.direction > 0 ? "down" : "up"} · return hand to centre to stop`
+                      : "Move your hand up or down to scroll"
                   : gate.locked
                     ? "Lower your hand to reset"
                     : name
@@ -165,7 +164,7 @@ export function useGestures(
                   top.score,
                 );
             }
-            if (latest.current.continuousScrolling) {
+            {
               const wasScrolling = scroll.direction !== 0;
               const distance = scroll.delta(now);
               if (wasScrolling && !scroll.direction) {

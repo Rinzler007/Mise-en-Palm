@@ -84,7 +84,7 @@ For the example recipe, `a = 200 g`, `s = 2` and `t = 4`. The displayed amount i
 
 `useGestures.ts` requests a camera stream only after the user enables gestures. It passes decoded video frames to the bundled MediaPipe recognizer. Inference runs on the browser's main thread and is spaced by at least 85 ms. This spacing is a scheduling choice. It does not guarantee smooth performance on every device.
 
-The recognizer supplies a gesture name and a confidence score. Only open palm, closed fist and thumbs up can reach the command timing gate. The default accepted score threshold is 0.75. A model confidence score does not represent measured recognition accuracy.
+The recognizer supplies a gesture name and a confidence score. Open palm, closed fist and thumbs up reach the command timing gate. The recognizer also accepts Pointing_Up for continuous scrolling. The default accepted score threshold is 0.75. A model confidence score does not represent measured recognition accuracy.
 
 `GestureGate.update()` receives the accepted pose, the current browser clock time and the configured hold/cooldown values. The clock comes from `performance.now()` in milliseconds. The hold duration comes from settings and defaults to 900 ms.
 
@@ -98,13 +98,19 @@ For an illustrative open-palm hold, `t0 = 12000 ms`, `t = 12900 ms` and `d = 900
 
 After firing, the gate blocks another activation until the cooldown has elapsed and no accepted command pose has been present for 300 ms. The default cooldown is 1200 ms. An unrecognized pose can count as release; the gate does not verify that the hand has physically been lowered.
 
-The command goes to the cooking view. In Step navigation mode, an open palm advances and a closed fist goes back. In Page scrolling mode, the same poses scroll down and up. Thumbs up starts the current step's timer in either mode. The selected mode changes the command mapping. Step navigation and thumbs-up timers retain the single-command timing gate. `ContinuousScroll` in `scrollGesture.ts` handles scrolling separately. After the initial hold, it supplies signed distances on animation frames at a chosen speed of 280 CSS pixels per second. An open palm supplies a positive distance and a closed fist supplies a negative distance. Missing poses stop movement. Observations older than 220 ms stop it as well, so a stalled camera cannot leave scrolling active. Frame intervals are capped at 64 ms to prevent a large jump after a pause. Changing mode, direction or tab visibility resets the hold. These speeds and timing limits are implementation choices. It also creates a research record with the command source, model score and accepted hold duration. Camera frames are not included in that record.
+The cooking view receives next-step, previous-step and timer commands. Pointing_Up controls scrolling through `ContinuousScroll` in `scrollGesture.ts`. No gesture mode is selected.
+
+For scrolling, the recognizer provides the wrist's vertical image coordinate as a normalized value from 0 to 1. An initial hold records its resting height. Moving above or below that height supplies a signed displacement. A 0.04-image-height resting region absorbs small movements. Beyond that region, displacement is multiplied by the chosen gain of 2400 CSS pixels per second per unit of normalized height. Speed is capped at 600 CSS pixels per second. These values are implementation choices.
+
+Each animation frame converts speed and elapsed milliseconds to a scroll distance in CSS pixels. Elapsed time is capped at 64 ms to avoid a large jump after a pause. Missing poses and observations older than 220 ms stop movement. Hiding the tab also resets the hold. The original single-command gate remains responsible for step and timer poses.
+
+Accepted commands create research records with their source, model score and hold duration. Scrolling records a command when movement begins in a direction. Camera frames are excluded.
 
 ## Handle alternative inputs
 
 Touch buttons and keyboard shortcuts remain available when camera input is disabled or fails. The shortcuts are right/left arrows for steps, T for a timer and R for reading the current step.
 
-`useVoice.ts` listens only after the user enables it. Final recognized phrases are passed to `parseVoiceCommand()` in `voiceCommands.ts`. The parser returns an action with an optional duration or step number. For example, “set a timer for 20 minutes” produces a timer action with `minutes: 20`. `Cooking.tsx` receives that value and starts a 1200-second timer. The parser accepts explicit commands for step navigation, scrolling, changing gesture mode, reading a step, timer controls and finishing cooking. Unknown phrases produce no action. Recognition results received while the app is speaking are ignored to reduce self-triggering. Delayed echoes after playback remain a testing concern.
+`useVoice.ts` listens only after the user enables it. Final recognized phrases are passed to `parseVoiceCommand()` in `voiceCommands.ts`. The parser returns an action with an optional duration or step number. For example, “set a timer for 20 minutes” produces a timer action with `minutes: 20`. `Cooking.tsx` receives that value and starts a 1200-second timer. The parser accepts explicit commands for step navigation, scrolling, reading a step, timer controls and finishing cooking. Unknown phrases produce no action. Recognition results received while the app is speaking are ignored to reduce self-triggering. Delayed echoes after playback remain a testing concern.
 
 The browser supplies speech recognition and may use a remote service. Its errors are shown to the user. Text instructions and touch controls remain available.
 

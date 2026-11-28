@@ -67,8 +67,6 @@ export function parseVoiceCommand(transcript: string): VoiceCommand | null {
     "cancel timer": "cancel_timer",
     "cancel the timer": "cancel_timer",
     "stop timer": "cancel_timer",
-    "scrolling mode": "scroll_mode",
-    "step mode": "step_mode",
     "finish cooking": "finish",
     "confirm finish": "confirm_finish",
     "keep cooking": "keep_cooking",

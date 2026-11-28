@@ -29,7 +29,7 @@ Django uses the database selected by the environment. Keep hosted credentials ou
 
 Use the same recipe throughout a browser review so changes in navigation, servings and timers remain easy to follow. For example, open lemon and spinach pasta, select 4 servings and enter cooking mode.
 
-In Step navigation mode, an open palm advances and a closed fist returns. In Page scrolling mode, the same poses scroll down and up. Thumbs up starts a timer. Observe the hold indicator. Release between step and timer commands. In scrolling mode, keep holding to continue moving and lower the hand to stop. Changing direction requires a new hold.
+An open palm advances and a closed fist returns. Thumbs up starts a timer. Point with 1 finger and hold to establish its resting height, then move the hand vertically to scroll. Returning to that height or lowering the hand stops movement. These gestures are available together. Release between step and timer commands.
 
 For voice input, use explicit phrases such as “set a timer for 20 minutes”, “pause timer”, “resume timer”, “cancel timer”, “scroll down” and “go to step 4”. The command list in the cooking panel describes the supported vocabulary. Unknown phrases produce no action.
 

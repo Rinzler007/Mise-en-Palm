@@ -20,6 +20,7 @@ import {
   Play,
   RotateCcw,
   ThumbsUp,
+  MousePointer2,
   Volume2,
   X,
 } from "lucide-react";
@@ -84,7 +85,6 @@ export default function Cooking({
   const [customMinutes, setCustomMinutes] = useState(
     String(recipe.steps[0]?.minutes ?? 5),
   );
-  const [gestureMode, setGestureMode] = useState("steps");
   useEffect(() => {
     setCustomMinutes(String(recipe.steps[step]?.minutes ?? 5));
   }, [step, recipe.id]);
@@ -209,28 +209,17 @@ export default function Cooking({
           source,
           typeof details.minutes === "number" ? details.minutes : undefined,
         );
-      if (action.startsWith("scroll_")) {
-        if (action === "scroll_mode") {
-          setGestureMode("scroll");
-          setFeedback("Gestures now scroll. Say step mode to switch back.");
-        } else if (action === "scroll_top" || action === "scroll_bottom") {
-          window.scrollTo({
-            top:
-              action === "scroll_top"
-                ? 0
-                : document.documentElement.scrollHeight,
-            behavior: "smooth",
-          });
-        } else
-          window.scrollBy({
-            top:
-              (action === "scroll_down" ? 1 : -1) * window.innerHeight * 0.65,
-            behavior: "smooth",
-          });
-      }
-      if (action === "step_mode") {
-        setGestureMode("steps");
-        setFeedback("Gestures now change steps.");
+      if (action === "scroll_top" || action === "scroll_bottom") {
+        window.scrollTo({
+          top:
+            action === "scroll_top" ? 0 : document.documentElement.scrollHeight,
+          behavior: "smooth",
+        });
+      } else if (action === "scroll_up" || action === "scroll_down") {
+        window.scrollBy({
+          top: (action === "scroll_down" ? 1 : -1) * window.innerHeight * 0.65,
+          behavior: "smooth",
+        });
       }
       if (action === "go_step" && typeof details.step === "number") {
         if (details.step <= recipe.steps.length) {
@@ -316,19 +305,16 @@ export default function Cooking({
   const gesture = useGestures(
     camera && !complete,
     settings,
-    (a, latency, confidence) => {
-      if (gestureMode === "scroll" && (a === "next" || a === "previous")) {
-        const direction = a === "next" ? "down" : "up";
-        setFeedback(`Scrolling ${direction}. Lower your hand to stop.`);
+    (a, latency, confidence, continuous) => {
+      if (continuous) {
+        setFeedback(
+          "Move your pointing hand up or down to scroll. Lower it to stop.",
+        );
         log("command", {
           recipeId: recipe.id,
           step,
           source: "gesture",
-          details: {
-            action: `scroll_${direction}`,
-            latencyMs: Math.round(latency),
-            confidence,
-          },
+          details: { action: a, latencyMs: Math.round(latency), confidence },
         });
       } else act(a, "gesture", { latencyMs: Math.round(latency), confidence });
     },
@@ -337,7 +323,6 @@ export default function Cooking({
       onNotice(error);
       log("camera_error", { recipeId: recipe.id, details: { error } });
     },
-    gestureMode === "scroll",
   );
   useEffect(() => {
     const listener = (e: KeyboardEvent) => {
@@ -728,44 +713,30 @@ export default function Cooking({
             >
               <span style={{ width: `${gesture.progress * 100}%` }} />
             </div>
-            <label className="gesture-mode-label" htmlFor="gesture-mode">
-              Use gestures for
-            </label>
-            <select
-              id="gesture-mode"
-              value={gestureMode}
-              onChange={(e) => {
-                setGestureMode(e.target.value);
-                setFeedback(
-                  e.target.value === "scroll"
-                    ? "Gestures now scroll the page. Step buttons still work."
-                    : "Gestures now change steps.",
-                );
-              }}
-            >
-              <option value="steps">Step navigation</option>
-              <option value="scroll">Page scrolling</option>
-            </select>
             <div className="gesture-guide">
+              <div>
+                <MousePointer2 size={22} />
+                <span>
+                  Point with 1 finger
+                  <small>Move hand up or down to scroll</small>
+                </span>
+                <kbd>↕</kbd>
+              </div>
               <div>
                 <Hand size={22} />
                 <span>
                   Open palm
-                  <small>
-                    {gestureMode === "scroll" ? "Scroll down" : "Next step"}
-                  </small>
+                  <small>Next step</small>
                 </span>
-                <kbd>{gestureMode === "scroll" ? "↓" : "→"}</kbd>
+                <kbd>→</kbd>
               </div>
               <div>
                 <span className="fist-icon">✊</span>
                 <span>
                   Closed fist
-                  <small>
-                    {gestureMode === "scroll" ? "Scroll up" : "Previous step"}
-                  </small>
+                  <small>Previous step</small>
                 </span>
-                <kbd>{gestureMode === "scroll" ? "↑" : "←"}</kbd>
+                <kbd>←</kbd>
               </div>
               <div>
                 <ThumbsUp size={22} />
@@ -776,9 +747,10 @@ export default function Cooking({
               </div>
             </div>
             <p className="gesture-note">
-              {gestureMode === "scroll"
-                ? `Hold for ${(settings.dwell / 1000).toFixed(1)}s to start scrolling. Keep holding to continue. Lower your hand to stop. Switching direction needs a new hold.`
-                : `Hold for ${(settings.dwell / 1000).toFixed(1)}s, then lower your hand before the next gesture.`}
+              Hold for {(settings.dwell / 1000).toFixed(1)}s. Keep 1 finger
+              extended and move your hand vertically to scroll. Return to its
+              starting height or lower your hand to stop. Release between step
+              changes and timer gestures.
             </p>
             <div className="voice-panel">
               <button
@@ -814,7 +786,7 @@ export default function Cooking({
                   </li>
                   <li>Set a timer for 20 minutes / set a timer for 1 hour</li>
                   <li>Pause timer / resume timer / cancel timer</li>
-                  <li>Scrolling mode / step mode / read the step</li>
+                  <li>Read the step</li>
                   <li>Finish cooking / confirm finish / keep cooking</li>
                 </ul>
               </details>

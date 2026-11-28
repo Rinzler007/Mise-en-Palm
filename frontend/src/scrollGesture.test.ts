@@ -1,44 +1,40 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { ContinuousScroll } from "./scrollGesture";
-function hold(
-  scroll: ContinuousScroll,
-  pose: "Open_Palm" | "Closed_Fist",
-  from: number,
-) {
-  for (let time = from; time <= from + 900; time += 100)
-    scroll.sample(pose, time, 900);
+function hold(scroll: ContinuousScroll) {
+  for (let now = 0; now <= 900; now += 100) scroll.sample(0.5, now, 900);
 }
-test("scrolling starts after deliberate hold and continues without release", () => {
+test("pointing establishes a neutral height before hand movement scrolls", () => {
   const scroll = new ContinuousScroll();
-  scroll.sample("Open_Palm", 0, 900);
-  assert.equal(scroll.delta(100), 0);
-  hold(scroll, "Open_Palm", 100);
-  assert.equal(scroll.direction, 1);
-  assert.ok(scroll.delta(1016) > 0);
-  assert.ok(scroll.delta(1032) > 0);
-  scroll.sample("Open_Palm", 1100, 900);
-  assert.equal(scroll.direction, 1);
-});
-test("release, stale camera frames and reset stop scrolling", () => {
-  const scroll = new ContinuousScroll();
-  hold(scroll, "Open_Palm", 0);
-  scroll.sample(null, 920, 900);
-  assert.equal(scroll.delta(930), 0);
-  hold(scroll, "Open_Palm", 1000);
-  assert.equal(scroll.delta(2121), 0);
-  hold(scroll, "Closed_Fist", 2200);
-  assert.ok(scroll.delta(3116) < 0);
+  scroll.sample(0.5, 0, 900);
+  scroll.sample(0.7, 100, 900);
+  assert.equal(scroll.delta(116), 0);
   scroll.reset();
-  assert.equal(scroll.delta(3132), 0);
+  hold(scroll);
+  assert.equal(scroll.delta(916), 0);
+  scroll.sample(0.7, 950, 900);
+  assert.ok(scroll.delta(966) > 0);
+  assert.ok(scroll.delta(982) > 0);
+  scroll.sample(0.3, 1000, 900);
+  assert.ok(scroll.delta(1016) < 0);
 });
-test("reversing direction requires a new hold and thumbs up never scrolls", () => {
+test("returning to the resting height or losing the pointing pose stops movement", () => {
   const scroll = new ContinuousScroll();
-  hold(scroll, "Open_Palm", 0);
-  scroll.sample("Closed_Fist", 1000, 900);
+  hold(scroll);
+  scroll.sample(0.7, 950, 900);
+  assert.ok(scroll.delta(966) > 0);
+  scroll.sample(0.52, 1000, 900);
   assert.equal(scroll.delta(1016), 0);
-  hold(scroll, "Closed_Fist", 1000);
-  assert.ok(scroll.delta(1916) < 0);
-  scroll.sample("Thumb_Up", 1950, 900);
-  assert.equal(scroll.delta(1966), 0);
+  scroll.sample(null, 1050, 900);
+  assert.equal(scroll.delta(1066), 0);
+});
+test("stale observations and invalid hand positions cannot keep scrolling", () => {
+  const scroll = new ContinuousScroll();
+  hold(scroll);
+  scroll.sample(0.8, 950, 900);
+  assert.equal(scroll.delta(1171), 0);
+  for (const value of [NaN, -0.2, 1.2]) {
+    scroll.sample(value, 1200, 900);
+    assert.equal(scroll.delta(1216), 0);
+  }
 });

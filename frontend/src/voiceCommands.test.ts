@@ -29,8 +29,6 @@ test("voice distinguishes scrolling from steps and supports timer lifecycle", ()
     ["pause timer", "pause_timer"],
     ["resume timer", "resume_timer"],
     ["cancel timer", "cancel_timer"],
-    ["step mode", "step_mode"],
-    ["scrolling mode", "scroll_mode"],
     ["finish cooking", "finish"],
     ["confirm finish", "confirm_finish"],
   ])
