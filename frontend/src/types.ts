@@ -26,7 +26,24 @@ export type Recipe = {
   favorite: boolean;
 };
 export type InputSource = "touch" | "keyboard" | "voice" | "gesture";
-export type Action = "next" | "previous" | "timer" | "repeat";
+export type Action =
+  | "next"
+  | "previous"
+  | "timer"
+  | "repeat"
+  | "scroll_down"
+  | "scroll_up"
+  | "scroll_top"
+  | "scroll_bottom"
+  | "pause_timer"
+  | "resume_timer"
+  | "cancel_timer"
+  | "scroll_mode"
+  | "step_mode"
+  | "go_step"
+  | "finish"
+  | "confirm_finish"
+  | "keep_cooking";
 export type ResearchEvent = {
   id: string;
   time: string;

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import type { Action } from "../types";
+import { parseVoiceCommand } from "../voiceCommands";
+import type { VoiceCommand } from "../voiceCommands";
 type Recognition = {
   continuous: boolean;
   interimResults: boolean;
@@ -33,7 +34,7 @@ export function speak(text: string) {
 // Listen only after the user enables voice. The browser supplies recognition
 // and may process audio remotely. Only final, explicitly supported phrases act.
 export function useVoice(
-  onAction: (action: Action) => void,
+  onAction: (command: VoiceCommand) => void,
   onError: (error: string) => void,
 ) {
   const [enabled, setEnabled] = useState(false);
@@ -64,16 +65,8 @@ export function useVoice(
         // Ignore results during our own speech to reduce self-triggering. Delayed
         // echoes after playback ends remain a real-device evaluation concern.
         if (window.speechSynthesis?.speaking) continue;
-        const action = /^(next( step)?|go forward)$/.test(text)
-          ? "next"
-          : /^(previous( step)?|go back|back)$/.test(text)
-            ? "previous"
-            : /^(start( the)? timer|timer)$/.test(text)
-              ? "timer"
-              : /^(repeat( step)?|read( the)? step)$/.test(text)
-                ? "repeat"
-                : null;
-        if (action) latest.current.onAction(action);
+        const command = parseVoiceCommand(text);
+        if (command) latest.current.onAction(command);
       }
     };
     recognition.onerror = (e) => {

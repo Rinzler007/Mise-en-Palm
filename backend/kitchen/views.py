@@ -3,7 +3,7 @@ from django.contrib.auth import authenticate, login, logout, get_user_model
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from django.core.cache import cache
-from django.db import transaction, IntegrityError
+from django.db import transaction, connection, DatabaseError, IntegrityError
 from django.db.models import F
 from django.http import JsonResponse
 from django.middleware.csrf import get_token
@@ -392,3 +392,13 @@ def my_publication(request):
     return Response(
         {"publication": shared_recipe_data(item, request.user) if item else None}
     )
+
+
+@require_GET
+def health_view(request):
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT 1")
+    except DatabaseError:
+        return JsonResponse({"status": "unavailable"}, status=503)
+    return JsonResponse({"status": "ok"})

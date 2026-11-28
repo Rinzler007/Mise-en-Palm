@@ -8,21 +8,21 @@ The friendly recipe language is intentional. Controls still need clear names and
 
 ## Follow one cooking task
 
-Consider a person cooking lemon and spinach pasta. They open the recipe, choose four servings and start cooking. The app displays one instruction at a time. Ingredient quantities stay nearby. The person can use a visible button, a keyboard shortcut, an open palm or the supported spoken command to advance.
+Consider a person cooking lemon and spinach pasta. They open the recipe, choose 4 servings and start cooking. The app displays 1 instruction at a time. Ingredient quantities stay nearby. The person can use a visible button, a keyboard shortcut, an open palm or the supported spoken command to advance.
 
 The cook sees the gesture hold progress before the command is accepted. Afterward, the step text changes and the system asks for release before another gesture. A timer can remain visible while the person moves to the next instruction. If saving fails, a persistent message explains the recovery choices without hiding the cooking controls.
 
 ## Show the current state
 
-The library reports whether account changes are saving, saved or unsaved. Cooking shows the current step, timer state, camera state and gesture hold progress. Errors use text and available actions. Decorative dots are not used to imply a connection or successful save.
+Ordinary autosaves happen quietly. A persistent recovery message appears if changes cannot be saved. Routine saving and successful-save labels were removed to reduce header clutter. Cooking shows the current step, timer state, camera state and gesture hold progress. Errors use text and available actions. Decorative dots are not used to imply a connection or successful save.
 
-These choices support visibility of system status. The successful-save label is based on the server response. A local recipe edit enters the interface before that response, so its immediate feedback says saving is underway.
+These choices support visibility of system status. The save hook still tracks the server response internally. Immediate recipe updates do not by themselves prove a successful save. Revision checks, leave warnings and sign-out flushing protect against silently leaving unsaved work.
 
 ## Keep commands visible
 
-The cooking panel lists all three gestures beside their meanings. Voice examples and keyboard alternatives are also visible. The person can recognize an available action without memorizing the whole command set.
+The cooking panel lists all 3 gestures beside their meanings. Voice examples and keyboard alternatives are also visible. The person can recognize an available action without memorizing the whole command set.
 
-Limiting gestures to three commands reduces the number of gesture choices. This is consistent with the concern behind Hick's Law: choosing among more alternatives can take longer. The project has not measured decision time or fitted a choice-time model. Gesture vocabulary size alone does not prove that the interface is easier to use.
+Limiting gestures to 3 commands reduces the number of gesture choices. This is consistent with the concern behind Hick's Law: choosing among more alternatives can take longer. The project has not measured decision time or fitted a choice-time model. Gesture vocabulary size alone does not prove that the interface is easier to use.
 
 ## Make controls easier to reach
 
@@ -54,9 +54,9 @@ The cook can return to the previous step, select a visible step, pause a timer o
 
 Save failures remain visible in both main views. A connection failure offers retry. A conflict or rejected session explains the need to export unsaved work and reload. Retry is disabled when replaying the same request cannot fix the problem.
 
-The editor returns keyboard focus to a nearby row after a row is removed. Dialogs have accessible names and return focus when closed. The mobile menu stays outside the keyboard order while hidden, contains focus while open and supports Escape and an explicit close button.
+The editor returns keyboard focus to a nearby row after a row is removed. Dialogs have accessible names and return focus when closed. The kitchen menu stays outside the keyboard order while hidden, contains focus while open and supports Escape, outside tap and an X with an accessible Close navigation label. The X retains a 44-pixel touch target while taking less visual space than the former full-width close button.
 
-These are implemented keyboard behaviours. They still require verification in browsers and assistive software.
+Menu opening and dismissal were checked live. Screen-reader operation and a complete keyboard-only audit remain to be evaluated.
 
 ## Make text readable
 
@@ -74,8 +74,20 @@ The next evaluation should follow the same pasta task through recipe entry, serv
 
 For gesture evaluation, record the intended gesture, observed response, lighting, camera distance, sleeves, hand condition and noise. Measure response time separately from the gate's recorded hold duration. Include periods of ordinary cooking movement to observe unintended activations.
 
-Daily cooking notes should record breakdowns and workarounds. The current plan is a small study with up to 10 participants comparing three hold times, followed by the researcher’s own two-week cooking diary. No user-study results or real-world recognition accuracy are claimed here.
+Daily cooking notes should record breakdowns and workarounds. The proposed evaluation includes up to 10 participants comparing 3 hold times and a possible 2-week cooking diary. This is a proposal rather than a completed or finalised study. No user-study results or real-world recognition accuracy are claimed here.
 
 ## Profiles and shared recipes
 
-Publishing and making a profile public are separate explicit actions. Private favorites remain separate from public likes. Profile forms explain which details become visible, and removing a publication explains that previously saved private copies remain. Written loading, saving and error feedback is used without blinking status indicators. Community dialogs reuse the existing focus-contained modal. These choices still require hands-on evaluation.
+Publishing and making a profile public are separate explicit actions. Private favorites remain separate from public likes. Profile forms explain which details become visible, and removing a publication explains that previously saved private copies remain. Written loading and error feedback is used without blinking status indicators. Profiles open as dedicated pages, while recipe editing and photo adjustment still use named dialogs. The profile separates public recipes from Following and offers Edit profile only for the owner.
+
+## Responsive discovery and profile pages
+
+At phone and tablet widths up to 1100 CSS pixels, navigation collapses behind a hamburger icon. The logo remains visible and the menu exposes the same destinations and search when opened. This reduces competing controls in a narrow header without removing functions. The kitchen sidebar uses the same breakpoint, avoiding the narrow content column observed during the tablet review.
+
+User search stays in navigation instead of occupying a mostly empty page. Results show the display name, username and available avatar. Choosing a result opens a dedicated profile URL that can be revisited or shared. Search is limited to public, active profiles. The dropdown remains open through Safari's blur-before-click sequence, and supports Escape and outside-pointer dismissal.
+
+The featured recipe is an account choice rather than an automatically selected dish. None removes the banner. On phones, the image and text stack vertically. Each time or hands-free icon stays with its own label, allowing groups to wrap without splitting their meaning. Related controls wrap rather than overlap.
+
+The Following count and displayed accounts use matching visibility rules. A missing response field is reported as an unavailable list rather than incorrectly claiming that nobody is followed. These changes address consistent feedback and trust in displayed information.
+
+Live inspections covered selected widths from 320 to 1440 pixels. These observations support the specific layouts checked, not every device, orientation, text size or assistive technology. The user reported checking camera gestures and microphone controls; no measured recognition result or formal study outcome is inferred from that report.

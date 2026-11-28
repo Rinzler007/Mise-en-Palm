@@ -4168,3 +4168,197 @@ td:nth-child(2) {
   width: 1em;
   height: 1em;
 }
+
+/* Keep the current step timer beside its navigation controls. */
+.cook-nav {
+  display: grid;
+  grid-template-columns: auto minmax(160px, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+.cook-nav > .btn {
+  padding: 12px;
+}
+.cook-timer-control {
+  min-width: 0;
+}
+.cook-timer-control .timer-start {
+  margin: 0;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+.timer-start label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+.timer-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.timer-input-row input {
+  width: 76px;
+  min-height: 44px;
+}
+.timer-input-row .btn {
+  flex: 1;
+  padding: 8px;
+  min-height: 44px;
+}
+.cook-timer-control small {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.cook-timer-control .active-timers {
+  display: block;
+}
+.cook-timer-control .active-timer {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.active-timer .icon-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+.background-timer-note {
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 12px;
+  color: var(--secondary-ink);
+}
+.gesture-mode-label {
+  display: block;
+  margin: 16px 0 8px;
+  font-size: 13px;
+}
+#gesture-mode {
+  width: 100%;
+  min-height: 44px;
+}
+@media (max-width: 1200px) {
+  .cook-nav {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cook-timer-control {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .cook-nav > .btn {
+    width: 100%;
+  }
+  .timer-input-row {
+    justify-content: center;
+  }
+  .timer-input-row .btn {
+    flex: 0 1 auto;
+  }
+}
+
+.step-progress {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.step-progress button {
+  flex: 1 0 24px;
+  min-width: 24px;
+  padding: 0;
+}
+/* Compact timer shares one row with navigation without becoming a large panel. */
+.cook-timer-control {
+  justify-self: center;
+  width: min(100%, 320px);
+}
+.cook-timer-control .timer-start {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: transparent;
+  border: 0;
+}
+.cook-timer-control .timer-start label {
+  flex: 0 0 auto;
+  margin: 0;
+}
+.cook-timer-control .timer-input-row {
+  flex: 1;
+  min-width: 0;
+}
+.cook-timer-control .timer-input-row input {
+  width: 66px;
+}
+.cook-timer-control .timer-input-row .btn {
+  flex: 0 0 auto;
+  font-size: 12px;
+}
+.cook-timer-control .active-timers {
+  margin: 0;
+}
+.cook-timer-control .active-timer {
+  padding: 4px 8px;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+.cook-timer-control .active-timer > span {
+  font-size: 10px;
+}
+.cook-timer-control .active-timer strong {
+  font-size: 19px;
+  margin: 0;
+}
+.voice-help {
+  margin: 12px 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.voice-help summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  text-decoration: underline;
+}
+.voice-help ul {
+  padding-left: 18px;
+}
+.voice-help li {
+  margin-bottom: 8px;
+}
+.finish-confirmation {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.finish-confirmation p {
+  width: 100%;
+}
+@media (min-width: 1201px) {
+  .cook-nav {
+    grid-template-columns: auto minmax(220px, 1fr) auto;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.timer-start .timer-unit {
+  margin: 0;
+  font-size: 12px;
+}

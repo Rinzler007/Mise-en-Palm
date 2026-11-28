@@ -18,5 +18,5 @@ RUN DJANGO_DEBUG=1 python backend/manage.py collectstatic --noinput
 RUN useradd --create-home mise && chown -R mise:mise /app
 USER mise
 WORKDIR /app/backend
-EXPOSE 8000
-CMD ["sh", "-c", "python manage.py migrate --noinput && exec gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 2 --access-logfile -"]
+EXPOSE 10000
+CMD ["sh", "-c", "python manage.py migrate --noinput && exec gunicorn config.wsgi:application --bind 0.0.0.0:${PORT:-10000} --workers 1 --threads 2 --timeout 120 --access-logfile -"]

@@ -1,7 +1,7 @@
 from copy import deepcopy
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
-from django.test import TestCase, Client, override_settings
+from django.test import TestCase, SimpleTestCase, Client, override_settings
 from tempfile import TemporaryDirectory
 from rest_framework.test import APIClient
 from .models import Workspace, Recipe, ResearchEvent
@@ -1163,3 +1163,71 @@ class OriginalWordingDocumentTests(TestCase):
             )
             validator = RecipeSerializer(data=original)
             self.assertTrue(validator.is_valid(), validator.errors)
+
+
+class HostingConfigurationTests(SimpleTestCase):
+    def config(self, **env):
+        import os
+        import runpy
+        from pathlib import Path
+        from unittest.mock import patch
+
+        values = {
+            "DJANGO_DEBUG": "0",
+            "DJANGO_SECRET_KEY": "test-only-not-a-real-production-secret-1234567890",
+            **env,
+        }
+        with patch.dict(os.environ, values, clear=True):
+            return runpy.run_path(
+                str(Path(__file__).resolve().parents[1] / "config" / "settings.py")
+            )
+
+    def test_render_requires_a_persistent_database(self):
+        from django.core.exceptions import ImproperlyConfigured
+
+        with self.assertRaises(ImproperlyConfigured):
+            self.config(RENDER="true")
+
+    def test_render_database_url_and_https_proxy(self):
+        result = self.config(
+            RENDER="true",
+            RENDER_EXTERNAL_HOSTNAME="mise-test.onrender.com",
+            DATABASE_URL="postgresql://mise:p%40ss@example.com:5432/mise?sslmode=require",
+        )
+        database = result["DATABASES"]["default"]
+        self.assertEqual(database["ENGINE"], "django.db.backends.postgresql")
+        self.assertEqual(database["PASSWORD"], "p@ss")
+        self.assertEqual(database["OPTIONS"]["sslmode"], "require")
+        self.assertIn("mise-test.onrender.com", result["ALLOWED_HOSTS"])
+        self.assertIn("https://mise-test.onrender.com", result["CSRF_TRUSTED_ORIGINS"])
+        self.assertEqual(
+            result["SECURE_PROXY_SSL_HEADER"], ("HTTP_X_FORWARDED_PROTO", "https")
+        )
+
+    def test_production_url_rejects_non_postgres_and_disabled_tls(self):
+        from django.core.exceptions import ImproperlyConfigured
+
+        for url in ("sqlite:///local.db", "postgresql://host/mise?sslmode=disable"):
+            with self.assertRaises(ImproperlyConfigured):
+                self.config(DATABASE_URL=url)
+
+    def test_trusted_proxy_is_not_enabled_for_other_hosts(self):
+        self.assertNotIn("SECURE_PROXY_SSL_HEADER", self.config())
+
+
+class HostingHealthTests(TestCase):
+    def test_health_is_read_only_and_does_not_require_signin(self):
+        self.assertEqual(self.client.get("/health/").json(), {"status": "ok"})
+        self.assertEqual(self.client.post("/health/").status_code, 405)
+
+    def test_health_reports_database_failure_without_details(self):
+        from django.db import DatabaseError
+        from unittest.mock import patch
+
+        with patch(
+            "kitchen.views.connection.cursor",
+            side_effect=DatabaseError("private database details"),
+        ):
+            response = self.client.get("/health/")
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(response.json(), {"status": "unavailable"})

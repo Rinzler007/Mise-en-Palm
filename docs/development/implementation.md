@@ -4,7 +4,7 @@
 
 The example below follows lemon and spinach pasta. Its quantities and times are recipe data. They are not measurements from a cooking study.
 
-The browser first requests `/api/auth/session/`. Django returns the signed-in account and a token used to protect later requests. If there is no signed-in account, the browser displays the account form. After sign-in, it requests `/api/workspace/` and opens the account's recipes.
+The browser first requests `/api/auth/session/`. Django returns the signed-in account and a token used to protect later requests. Public visitors see Home, Recipes or About, with sign-in available in navigation. After sign-in, the browser loads `/api/workspace/`. Public routes remain public-facing views while My kitchen opens the private recipe library.
 
 When a new account has no initialized workspace, `AuthGate.tsx` sends the starter recipes to Django. The account's first workspace revision is then returned. Later visits load the database records.
 
@@ -14,11 +14,11 @@ When a new account has no initialized workspace, `AuthGate.tsx` sends the starte
 
 When you save, the form collects those fields into a `Recipe` object. It checks required names and finite quantities. Browser field constraints also check input ranges. The editor keeps at least one ingredient and one step. A field-specific label is available to assistive software for each row.
 
-The object enters the recipe state in `App.tsx`. The recipe box updates immediately and the account-saving status shows that the change still needs to reach the server. Closing an edited form asks before discarding unsaved input.
+The object enters the recipe state in `App.tsx`. The recipe box updates immediately. Saving runs in the background, with a persistent recovery message if it fails. Routine successful-save text is not displayed. Closing an edited form asks before discarding unsaved input.
 
 ## Save account data
 
-`useWorkspaceSync.ts` receives the recipe state together with the meal plan, settings, shopping checks and research events. It waits for a 700 ms pause before requesting a save. Waiting briefly avoids starting a request for every small change. This delay is a chosen setting called a debounce delay. It is not a measured best value.
+`useWorkspaceSync.ts` receives the recipe state together with the meal plan, settings, shopping checks and research events. For ordinary edits it waits for a 700 ms pause before requesting a save. Changes to `settings.featuredRecipeId` use a zero-delay timer and verify the server returned the selected value. Waiting briefly avoids starting a request for every small change. This delay is a chosen setting called a debounce delay. It is not a measured best value.
 
 Only one save request runs at a time. If the user changes another field during a request, the hook sends the newer state after the first request finishes.
 
@@ -32,13 +32,45 @@ The hook returns its saving state and error to the interface. `SaveFeedback.tsx`
 
 `workspace_view` then starts one database transaction. A transaction groups changes so they are all committed together or all rolled back on failure. The view advances the revision only if the submitted revision matches the stored one. It updates the owner's recipes, preferences, plan and retained research records before returning the new revision.
 
-`Recipe` stores basic fields in database columns. Its ordered ingredients and instructions are stored as JSON values. `Workspace` stores settings and meal-plan references. `ResearchEvent` stores timestamped observations. Every model has an owner relationship. Owner filtering is applied by the server using the authenticated request.
+`Recipe` stores basic fields in database columns. Its ordered ingredients and instructions are stored as JSON values. `Workspace` stores settings and meal-plan references. `ResearchEvent` stores timestamped observations. Account-owned records have owner relationships. `ImageAsset` holds database-backed starter and archived image bytes separately from the owner-linked `Photo` records. Owner filtering is applied by the server using the authenticated request.
 
 The separate `/api/recipes/` endpoints also support recipe creation, reading, editing and deletion. Those operations advance the workspace revision so an older open page cannot silently overwrite them. Deleting a recipe also removes its meal-plan references.
 
+## Featured recipe and meal plans
+
+`settings.featuredRecipeId` is optional. An absent or empty choice renders the library without a featured banner; no recipe is selected automatically. Deleting or losing access to the referenced private recipe also hides the banner. A profile's public featured link is resolved only from that owner's existing SharedRecipe publication.
+
+`Workspace.plan` maps a YYYY-MM-DD date to an ordered list of recipe IDs. The frontend converts older single-ID values to lists on load. The API still accepts a legacy single-ID value. Each list must contain 1-50 entries, and each ID must refer to a recipe in the submitted workspace. Remove the date key when its last entry is removed. Deleting a recipe through the recipe API removes its occurrences without removing other meals on those dates.
+
+The shopping list visits every planned entry in the selected week. Repeating a recipe therefore contributes its ingredients more than once. Numeric amounts with matching names and units are combined. Text quantities remain separate where needed to retain the supplied wording.
+
+## Profiles, search and navigation
+
+`PublicHome.tsx` owns the public header and routes Home, Recipes, About and profile views. `/?view=profile&cook={user_id}` opens a dedicated profile page. `Profile.tsx` contains the profile header, shared-recipe grid, Following section, page-based editor and navigation search. The old popup profile path and separate search-page layout were removed.
+
+Search cooks is a navigation input with a 250 ms debounce. Results come from `/api/profiles/?q=...&page=...`, matching active public profiles by username or display name. Result pages contain up to 24 entries. Selecting a result follows its profile URL. Outside pointer presses and Escape close the search dropdown. A null blur target does not remove results before Safari can dispatch the clicked link's navigation.
+
+Profile visibility is independent of recipe publication. Public profile data excludes private workspace contents. The Following count and list both filter to public, active accounts. The embedded list shows at most 100 cooks and indicates when additional records exist. Private profile details are hidden from other accounts. Mock accounts are named Monika Das, Sunil Das and Shubhankar Das while their bios retain the demo explanation.
+
+Both the public navigation and kitchen sidebar collapse at widths up to 1100 CSS pixels. `useMobileNavigation.ts` keeps the closed kitchen sidebar inert, contains focus while open and restores focus when it closes. The sidebar has an icon-only X with an accessible Close navigation label. Outside tap and Escape also dismiss it. The public menu is an inline disclosure rather than a modal focus trap.
+
+At widths up to 700 pixels, the featured card uses a single column with the photo above its copy. Metadata labels are inline-flex groups with no internal wrapping. The footer heart is a Lucide SVG that inherits the text colour and size; its Harsh link opens the supplied LinkedIn URL in a new tab.
+
+## Photo preview and database storage
+
+`PhotoEditor.tsx` decodes the original in the browser and displays a canvas-backed preview. It supports 90-degree rotation in either direction, original/square/landscape/portrait crops, zoom, horizontal/vertical positioning, Reset, Apply and Cancel. The original limit is 20 MB, 8192 pixels per side and 32 million pixels. Output is a JPEG at quality 0.85 with a maximum side of 2048 for recipes or 512 for profile previews. The server independently validates the upload and normalises recipe photos to 2048 pixels or avatars to 256 pixels.
+
+`store_photo()` writes validated JPEG bytes into `Photo.data` with its owner, kind and content type. Django uses an in-memory upload handler without a temporary-file handler. `/media/photos/{uuid}/` serves database bytes after checking ownership, public publication references, saved-copy references or public-avatar visibility. URL paths do not represent filesystem media files.
+
+`ImageAsset` holds starter photos and archived original copies as database bytes. Only allowlisted sample names can be requested through `/media/samples/{name}` and the legacy asset routes. Archived originals are not exposed through those sample routes. Attribution remains in recipe photo credits and `backend/recipe_samples/credits.json`.
+
+Migration 0006 copies old media files into database records before dropping Photo.file. The `remove_migrated_image_files` command first verifies the complete batch against database bytes. Its default is read-only; `--remove-verified` removes matched loose files. Missing or mismatched bytes stop the batch before deletion. Back up the migrated database before cleanup.
+
+A fresh clone has no accounts or image records because the local database is excluded from Git and loose image assets are no longer packaged. Restore the migrated database or transfer its records before expecting starter or existing image URLs to resolve. The app does not recreate those images from source files.
+
 ## Scale ingredients
 
-The detail and cooking views display scaled ingredient amounts. For each ingredient, the implementation uses:
+Numeric ingredient quantities can scale in the detail and cooking views. An ingredient with `quantityText` displays that exact text instead and does not scale. Original ingredient names and instruction text are retained, including optional step section headings. For each ingredient, the implementation uses:
 
 `q = a × t / s`
 
@@ -86,24 +118,39 @@ Timers can continue across steps within the open cooking view. Leaving cooking o
 
 `npm --prefix frontend run format:check` checks frontend source, launch scripts and development Markdown with Prettier. `npm --prefix frontend run format:python:check` checks Python with Black. These commands report differences without rewriting source.
 
-`npm --prefix frontend run format` rewrites the same frontend and documentation files. `npm --prefix frontend run format:python` rewrites Python formatting. Review changes before committing. Python formatting and explanatory comments in the current pass were checked by comparing parsed syntax trees to confirm that the Python instructions were preserved.
+`npm --prefix frontend run format` rewrites the same frontend and documentation files. `npm --prefix frontend run format:python` rewrites Python formatting. Review changes before committing. Formatting checks do not change records. They also do not prove runtime correctness.
 
 ## API locations
 
-| Path                        | Methods                    | Use                                |
-| --------------------------- | -------------------------- | ---------------------------------- |
-| `/api/auth/session/`        | GET                        | Current account and request token  |
-| `/api/auth/register/`       | POST                       | Create an account                  |
-| `/api/auth/login/`          | POST                       | Start a session                    |
-| `/api/auth/logout/`         | POST                       | End a session                      |
-| `/api/workspace/`           | GET and PUT                | Read or save the account workspace |
-| `/api/recipes/`             | GET and POST               | List or create the owner's recipes |
-| `/api/recipes/{client_id}/` | GET, PUT, PATCH and DELETE | Work with one owner-scoped recipe  |
-| `/admin/`                   | Django administration      | Authorized staff operations        |
+| Path                                   | Methods                    | Use                                               |
+| -------------------------------------- | -------------------------- | ------------------------------------------------- |
+| `/api/auth/session/`                   | GET                        | Current account and request token                 |
+| `/api/auth/register/`                  | POST                       | Create an account                                 |
+| `/api/auth/login/`                     | POST                       | Start a session                                   |
+| `/api/auth/logout/`                    | POST                       | End a session                                     |
+| `/api/workspace/`                      | GET and PUT                | Read or save the account workspace                |
+| `/api/recipes/`                        | GET and POST               | List or create the owner's recipes                |
+| `/api/recipes/{client_id}/`            | GET, PUT, PATCH and DELETE | Work with one owner-scoped recipe                 |
+| `/api/profile/`                        | GET and PUT                | Read or update the signed-in profile              |
+| `/api/profiles/`                       | GET                        | Search public profiles                            |
+| `/api/profiles/{user_id}/`             | GET                        | Read a profile under visibility rules             |
+| `/api/profiles/{user_id}/follow/`      | PUT                        | Follow or unfollow a public cook                  |
+| `/api/photos/`                         | POST                       | Upload validated image bytes                      |
+| `/media/photos/{uuid}/`                | GET                        | Read an authorised database photo                 |
+| `/media/samples/{name}`                | GET                        | Read an allowlisted database sample               |
+| `/api/shared-recipes/`                 | GET and POST               | Browse publications or publish a snapshot         |
+| `/api/shared-recipes/{uuid}/`          | GET and DELETE             | Read or remove a publication                      |
+| `/api/shared-recipes/{uuid}/like/`     | PUT                        | Set the account's like choice                     |
+| `/api/shared-recipes/{uuid}/comments/` | GET and POST               | Read or add public comments                       |
+| `/api/comments/{id}/`                  | DELETE                     | Remove an authorised comment                      |
+| `/api/my-publication/`                 | GET                        | Find the owner's publication for a private recipe |
+| `/api/recipe-documents/import/`        | POST                       | Preview a readable Word recipe import             |
+| `/api/recipe-documents/export/`        | POST                       | Download readable Word or PDF recipes             |
+| `/admin/`                              | Django administration      | Authorised staff operations                       |
 
 ## Assets and output families
 
-`frontend/public/assets/` contains the recipe photos. Their Unsplash identifiers are `photo-1473093295043-cdd812d0e601`, `photo-1525351484163-7529414344d8`, `photo-1512621776951-a57141f2eefd`, `photo-1528207776546-365bb710ee93`, `photo-1546069901-ba9599a7e63c` and `photo-1547592180-85f173990554`.
+Recipe and profile images live in the configured database. The old starter Unsplash identifiers are retained as attribution history: `photo-1473093295043-cdd812d0e601`, `photo-1525351484163-7529414344d8`, `photo-1512621776951-a57141f2eefd`, `photo-1528207776546-365bb710ee93`, `photo-1546069901-ba9599a7e63c` and `photo-1547592180-85f173990554`. There is no recipe-photo folder under frontend/public.
 
 `frontend/public/models/` contains the official gesture model. `frontend/public/mediapipe/` contains the matching runtime files copied from the installed MediaPipe package. If that package is upgraded, review and replace those copied runtime files together. The model must remain compatible with the runtime.
 

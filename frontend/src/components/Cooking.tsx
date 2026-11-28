@@ -64,13 +64,30 @@ export default function Cooking({
   }, [recipe.id]);
   const [step, setStep] = useState(0);
   const [complete, setComplete] = useState(false);
+  const [confirmFinish, setConfirmFinish] = useState(false);
+  const finishRequestedAt = useRef(0);
+  useEffect(() => {
+    if (!confirmFinish) return;
+    const timeout = setTimeout(() => {
+      setConfirmFinish(false);
+      finishRequestedAt.current = 0;
+      setFeedback("Finish confirmation expired. Cooking continues.");
+    }, 20000);
+    return () => clearTimeout(timeout);
+  }, [confirmFinish]);
   const [camera, setCamera] = useState(false);
   const [timers, setTimers] = useState<Timer[]>([]);
   const timersRef = useRef(timers);
   timersRef.current = timers;
   const firedTimers = useRef(new Set<string>());
   const [checked, setChecked] = useState<string[]>([]);
-  const [customMinutes, setCustomMinutes] = useState(5);
+  const [customMinutes, setCustomMinutes] = useState(
+    String(recipe.steps[0]?.minutes ?? 5),
+  );
+  const [gestureMode, setGestureMode] = useState("steps");
+  useEffect(() => {
+    setCustomMinutes(String(recipe.steps[step]?.minutes ?? 5));
+  }, [step, recipe.id]);
   const [feedback, setFeedback] = useState(
     "You’re in control. Take it one step at a time.",
   );
@@ -124,7 +141,16 @@ export default function Cooking({
   }, [step, settings.readSteps, complete, current.text]);
   const startTimer = useCallback(
     (source: InputSource, minutes?: number) => {
-      const duration = (minutes ?? current.minutes ?? customMinutes) * 60;
+      const selectedMinutes = minutes ?? Number(customMinutes);
+      if (
+        !Number.isFinite(selectedMinutes) ||
+        selectedMinutes < 1 ||
+        selectedMinutes > 1440
+      ) {
+        setFeedback("Choose a timer from 1 to 1440 minutes.");
+        return;
+      }
+      const duration = Math.round(selectedMinutes * 60);
       if (timersRef.current.some((t) => t.step === step && !t.done)) {
         setFeedback("A timer is already running for this step.");
         return;
@@ -138,7 +164,7 @@ export default function Cooking({
         running: true,
         done: false,
       };
-      setTimers((t) => [...t, timer]);
+      setTimers((t) => [...t.filter((old) => old.step !== step), timer]);
       log("timer_started", {
         recipeId: recipe.id,
         step,
@@ -161,6 +187,10 @@ export default function Cooking({
         source,
         details: { action, ...details },
       });
+      if (["next", "previous", "go_step"].includes(action)) {
+        setConfirmFinish(false);
+        finishRequestedAt.current = 0;
+      }
       if (action === "next") {
         if (step < recipe.steps.length - 1) {
           setStep((s) => s + 1);
@@ -174,23 +204,138 @@ export default function Cooking({
         setStep((s) => Math.max(0, s - 1));
         setFeedback(step > 0 ? "Back one step." : "You’re on the first step.");
       }
-      if (action === "timer") startTimer(source);
+      if (action === "timer")
+        startTimer(
+          source,
+          typeof details.minutes === "number" ? details.minutes : undefined,
+        );
+      if (action.startsWith("scroll_")) {
+        if (action === "scroll_mode") {
+          setGestureMode("scroll");
+          setFeedback("Gestures now scroll. Say step mode to switch back.");
+        } else if (action === "scroll_top" || action === "scroll_bottom") {
+          window.scrollTo({
+            top:
+              action === "scroll_top"
+                ? 0
+                : document.documentElement.scrollHeight,
+            behavior: "smooth",
+          });
+        } else
+          window.scrollBy({
+            top:
+              (action === "scroll_down" ? 1 : -1) * window.innerHeight * 0.65,
+            behavior: "smooth",
+          });
+      }
+      if (action === "step_mode") {
+        setGestureMode("steps");
+        setFeedback("Gestures now change steps.");
+      }
+      if (action === "go_step" && typeof details.step === "number") {
+        if (details.step <= recipe.steps.length) {
+          setStep(details.step - 1);
+          setFeedback(`Step ${details.step}.`);
+        } else setFeedback(`This recipe has ${recipe.steps.length} steps.`);
+      }
+      if (["pause_timer", "resume_timer", "cancel_timer"].includes(action)) {
+        const timer = timersRef.current.find((t) => t.step === step && !t.done);
+        if (!timer) setFeedback("No active timer on this step.");
+        else {
+          const remaining = timer.running
+            ? Math.max(0, Math.ceil((timer.deadline - Date.now()) / 1000))
+            : timer.remaining;
+          setTimers((ts) =>
+            action === "cancel_timer"
+              ? ts.filter((t) => t.id !== timer.id)
+              : ts.map((t) =>
+                  t.id === timer.id
+                    ? {
+                        ...t,
+                        remaining,
+                        running: action === "resume_timer",
+                        deadline: Date.now() + remaining * 1000,
+                      }
+                    : t,
+                ),
+          );
+          setFeedback(
+            action === "cancel_timer"
+              ? "Timer cancelled."
+              : action === "pause_timer"
+                ? "Timer paused."
+                : "Timer resumed.",
+          );
+        }
+      }
+      if (action === "finish") {
+        finishRequestedAt.current = Date.now();
+        setConfirmFinish(true);
+        setFeedback(
+          "Say “confirm finish” to finish cooking and stop timers, or “keep cooking” to continue.",
+        );
+        speak(
+          "Confirm finish to finish cooking and stop timers, or keep cooking to continue.",
+        );
+      }
+      if (action === "keep_cooking") {
+        setConfirmFinish(false);
+        finishRequestedAt.current = 0;
+        setFeedback("Keep cooking. Timers are unchanged.");
+      }
+      if (
+        action === "confirm_finish" &&
+        finishRequestedAt.current &&
+        Date.now() - finishRequestedAt.current < 20000
+      ) {
+        setTimers([]);
+        setCamera(false);
+        setComplete(true);
+        log("cooking_completed", { recipeId: recipe.id, step, source });
+        setConfirmFinish(false);
+        finishRequestedAt.current = 0;
+      }
       if (action === "repeat") speak(`Step ${step + 1}. ${current.text}`);
     },
     [step, recipe, log, startTimer, current],
   );
   const voice = useVoice(
-    (a) => act(a, "voice"),
+    (command) =>
+      act(command.action, "voice", {
+        minutes: command.minutes,
+        step: command.step,
+      }),
     (error) => {
       onNotice(error);
       log("voice_error", { recipeId: recipe.id, details: { error } });
     },
   );
+  useEffect(() => {
+    if (complete) voice.setEnabled(false);
+  }, [complete]);
   const gesture = useGestures(
     camera && !complete,
     settings,
-    (a, latency, confidence) =>
-      act(a, "gesture", { latencyMs: Math.round(latency), confidence }),
+    (a, latency, confidence) => {
+      if (gestureMode === "scroll" && (a === "next" || a === "previous")) {
+        const direction = a === "next" ? "down" : "up";
+        window.scrollBy({
+          top: (a === "next" ? 1 : -1) * window.innerHeight * 0.65,
+          behavior: "smooth",
+        });
+        setFeedback(`Scrolled ${direction}.`);
+        log("command", {
+          recipeId: recipe.id,
+          step,
+          source: "gesture",
+          details: {
+            action: `scroll_${direction}`,
+            latencyMs: Math.round(latency),
+            confidence,
+          },
+        });
+      } else act(a, "gesture", { latencyMs: Math.round(latency), confidence });
+    },
     (error) => {
       setCamera(false);
       onNotice(error);
@@ -374,41 +519,6 @@ export default function Cooking({
               >
                 <Volume2 size={19} /> Read this step
               </button>
-              <div className="timer-start">
-                <Clock size={21} />
-                <div>
-                  <strong>
-                    {current.minutes
-                      ? `${current.minutes}-minute timer`
-                      : "Need a moment?"}
-                  </strong>
-                  <span>
-                    {current.minutes
-                      ? "Give it time to come together."
-                      : "Set a timer for this step."}
-                  </span>
-                </div>
-                {!current.minutes && (
-                  <input
-                    aria-label="Timer minutes"
-                    type="number"
-                    min="1"
-                    max="180"
-                    value={customMinutes}
-                    onChange={(e) =>
-                      setCustomMinutes(
-                        Math.max(1, Math.min(180, Number(e.target.value) || 1)),
-                      )
-                    }
-                  />
-                )}
-                <button
-                  className="btn secondary"
-                  onClick={() => startTimer("touch")}
-                >
-                  <Play size={16} /> Start timer
-                </button>
-              </div>
             </div>
             <div className="cook-nav">
               <button
@@ -418,6 +528,94 @@ export default function Cooking({
               >
                 <ArrowLeft size={18} /> Previous
               </button>
+              <div className="cook-timer-control">
+                {!timers.some((t) => t.step === step) && (
+                  <div className="timer-start">
+                    <label htmlFor="cooking-timer-minutes">
+                      <Clock size={18} />
+                      <span className="sr-only">Timer minutes</span>
+                    </label>
+                    <div className="timer-input-row">
+                      <input
+                        id="cooking-timer-minutes"
+                        aria-label="Timer minutes"
+                        type="number"
+                        min="1"
+                        max="1440"
+                        step="1"
+                        value={customMinutes}
+                        onChange={(e) => setCustomMinutes(e.target.value)}
+                      />
+                      <span className="timer-unit">min</span>
+                      <button
+                        className="btn secondary"
+                        disabled={timers.some(
+                          (t) => t.step === step && !t.done,
+                        )}
+                        onClick={() => startTimer("touch")}
+                      >
+                        <Play size={16} /> Start timer
+                      </button>
+                    </div>
+                  </div>
+                )}
+                {timers.some((t) => t.step === step) && (
+                  <section
+                    className="active-timers"
+                    aria-label="Cooking timers"
+                  >
+                    {timers
+                      .filter((t) => t.step === step)
+                      .map((t) => (
+                        <div
+                          className={`active-timer ${t.done ? "timer-done" : ""}`}
+                          key={t.id}
+                        >
+                          <Clock size={19} />
+                          <span>
+                            Step {t.step + 1}
+                            <strong
+                              role="timer"
+                              aria-label={`Step ${t.step + 1} timer`}
+                            >
+                              {t.done ? "Ready!" : formatTime(t.remaining)}
+                            </strong>
+                          </span>
+                          {!t.done && (
+                            <button
+                              className="icon-btn"
+                              aria-label={
+                                t.running ? "Pause timer" : "Resume timer"
+                              }
+                              onClick={() => toggleTimer(t)}
+                            >
+                              {t.running ? (
+                                <Pause size={17} />
+                              ) : (
+                                <Play size={17} />
+                              )}
+                            </button>
+                          )}
+                          <button
+                            className="icon-btn"
+                            aria-label="Dismiss timer"
+                            onClick={() => {
+                              setTimers((ts) =>
+                                ts.filter((x) => x.id !== t.id),
+                              );
+                              log("timer_dismissed", {
+                                recipeId: recipe.id,
+                                step: t.step,
+                              });
+                            }}
+                          >
+                            <X size={17} />
+                          </button>
+                        </div>
+                      ))}
+                  </section>
+                )}
+              </div>
               {step === recipe.steps.length - 1 ? (
                 <button
                   className="btn primary"
@@ -451,52 +649,32 @@ export default function Cooking({
                 </button>
               )}
             </div>
+            {timers.some((t) => t.step !== step && !t.done) && (
+              <p className="background-timer-note">
+                An earlier step has an active timer. It will alert you when
+                finished. Return to that step to pause or cancel it.
+              </p>
+            )}
+            {confirmFinish && (
+              <div className="finish-confirmation">
+                <p>Finish cooking and stop timers?</p>
+                <button
+                  className="btn secondary"
+                  onClick={() => act("keep_cooking", "touch")}
+                >
+                  Keep cooking
+                </button>
+                <button
+                  className="btn primary"
+                  onClick={() => act("confirm_finish", "touch")}
+                >
+                  Confirm finish
+                </button>
+              </div>
+            )}
             <p className="cook-feedback" role="status">
               {feedback}
             </p>
-            {timers.length > 0 && (
-              <section className="active-timers" aria-label="Cooking timers">
-                {timers.map((t) => (
-                  <div
-                    className={`active-timer ${t.done ? "timer-done" : ""}`}
-                    key={t.id}
-                  >
-                    <Clock size={19} />
-                    <span>
-                      Step {t.step + 1}
-                      <strong
-                        role="timer"
-                        aria-label={`Step ${t.step + 1} timer`}
-                      >
-                        {t.done ? "Ready!" : formatTime(t.remaining)}
-                      </strong>
-                    </span>
-                    {!t.done && (
-                      <button
-                        className="icon-btn"
-                        aria-label={t.running ? "Pause timer" : "Resume timer"}
-                        onClick={() => toggleTimer(t)}
-                      >
-                        {t.running ? <Pause size={17} /> : <Play size={17} />}
-                      </button>
-                    )}
-                    <button
-                      className="icon-btn"
-                      aria-label="Dismiss timer"
-                      onClick={() => {
-                        setTimers((ts) => ts.filter((x) => x.id !== t.id));
-                        log("timer_dismissed", {
-                          recipeId: recipe.id,
-                          step: t.step,
-                        });
-                      }}
-                    >
-                      <X size={17} />
-                    </button>
-                  </div>
-                ))}
-              </section>
-            )}
           </main>
           <aside className="hands-free">
             <div className="panel-label">
@@ -553,20 +731,44 @@ export default function Cooking({
             >
               <span style={{ width: `${gesture.progress * 100}%` }} />
             </div>
+            <label className="gesture-mode-label" htmlFor="gesture-mode">
+              Use gestures for
+            </label>
+            <select
+              id="gesture-mode"
+              value={gestureMode}
+              onChange={(e) => {
+                setGestureMode(e.target.value);
+                setFeedback(
+                  e.target.value === "scroll"
+                    ? "Gestures now scroll the page. Step buttons still work."
+                    : "Gestures now change steps.",
+                );
+              }}
+            >
+              <option value="steps">Step navigation</option>
+              <option value="scroll">Page scrolling</option>
+            </select>
             <div className="gesture-guide">
               <div>
                 <Hand size={22} />
                 <span>
-                  Open palm<small>Next step</small>
+                  Open palm
+                  <small>
+                    {gestureMode === "scroll" ? "Scroll down" : "Next step"}
+                  </small>
                 </span>
-                <kbd>→</kbd>
+                <kbd>{gestureMode === "scroll" ? "↓" : "→"}</kbd>
               </div>
               <div>
                 <span className="fist-icon">✊</span>
                 <span>
-                  Closed fist<small>Previous step</small>
+                  Closed fist
+                  <small>
+                    {gestureMode === "scroll" ? "Scroll up" : "Previous step"}
+                  </small>
                 </span>
-                <kbd>←</kbd>
+                <kbd>{gestureMode === "scroll" ? "↑" : "←"}</kbd>
               </div>
               <div>
                 <ThumbsUp size={22} />
@@ -603,8 +805,21 @@ export default function Cooking({
                   ? voice.heard
                     ? `Heard: “${voice.heard}”`
                     : "Listening for a command…"
-                  : "Say “next step”, “go back”, “start timer” or “repeat”."}
+                  : "Say “next step”, “scroll down” or “set a timer for 20 minutes”."}
               </p>
+              <details className="voice-help">
+                <summary>Voice commands</summary>
+                <ul>
+                  <li>Next step / previous step / go to step 4</li>
+                  <li>
+                    Scroll up / scroll down / scroll to top / scroll to bottom
+                  </li>
+                  <li>Set a timer for 20 minutes / set a timer for 1 hour</li>
+                  <li>Pause timer / resume timer / cancel timer</li>
+                  <li>Scrolling mode / step mode / read the step</li>
+                  <li>Finish cooking / confirm finish / keep cooking</li>
+                </ul>
+              </details>
               <small>
                 Voice recognition may use your browser’s speech service.
               </small>

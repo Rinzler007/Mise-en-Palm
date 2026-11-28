@@ -7,6 +7,7 @@ from kitchen import views, community, recipe_documents, photos
 router = DefaultRouter()
 router.register("recipes", views.RecipeViewSet, basename="recipe")
 urlpatterns = [
+    path("health/", views.health_view),
     path("admin/", admin.site.urls),
     path("api/photos/", photos.upload_photo),
     path("media/photos/<uuid:photo_id>/", photos.photo_file),

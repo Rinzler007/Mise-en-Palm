@@ -1,112 +1,122 @@
 # Validation record
 
-## Scope
-
-This record describes checks on the current implementation. Automated checks use simulated inputs and a temporary SQLite test database. They provide evidence for the cases they exercise. They do not establish usability or physical recognition accuracy.
+Updated November 27, 2026. This record separates automated checks, observed browser behaviour and checks reported by the user. Passing these checks does not establish that every feature is bug-free or that the app meets a complete accessibility standard.
 
 ## Automated checks
 
-The frontend suite covers gesture hold timing, cooldown, release, gesture changes, recipe import validation, duplicate identifiers, timer display, request protection and API error reporting. It also checks three selected solid colour pairs against a contrast ratio of 4.5:1.
+| Check                           | Latest result       | Scope                                                                                                                           |
+| ------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Frontend tests                  | 12 passed           | Gesture timing, API protection, imports, text quantities, timer display, selected contrast pairs and crop geometry              |
+| Backend tests                   | 52 passed           | SQLite persistence, validation, ownership, authentication, sharing, profiles, search, meal plans, documents and database images |
+| TypeScript and production build | Passed              | Compiles the interface and creates frontend/dist                                                                                |
+| Django configuration check      | Passed              | Checks the local configuration                                                                                                  |
+| Migration consistency           | No changes detected | Models match the saved migrations                                                                                               |
 
-The colour calculation reads tokens from `src/styles.css`. It converts each red, green and blue component from its CSS byte value to a normalized value between 0 and 1. It then converts the component to linear light and combines the components into relative luminance. This luminance is a dimensionless value. The contrast ratio is the lighter luminance plus 0.05 divided by the darker luminance plus 0.05. The threshold comes from the W3C guidance linked in the HCI notes. It is not a measured device-light value.
+The backend tests use a temporary SQLite database. They do not modify the owner's real recipes. A later hosting-preparation pass ran 58 backend tests against an isolated local PostgreSQL 14 database. This is not verification of a Render-hosted instance. The 3 demo-related backend tests were also rerun successfully after renaming the mock accounts.
 
-The backend suite covers password validation and hashing, session creation and logout, request-token checks, login throttling, owner-scoped access, identifier collisions across accounts, persistence, invalid input and stale-revision rejection. It uses Django's temporary test database. No real account records are used by that suite.
+Run the checks from the project root:
 
-`npm run build` checks TypeScript before bundling the production interface. Django's configuration check reports settings errors. The migration dry run reports model changes without creating migration files. Prettier and Black check consistent formatting. They do not prove that code is correct.
+```sh
+npm --prefix frontend test
+npm --prefix frontend run test:backend
+npm --prefix frontend run build
+backend/.venv/bin/python backend/manage.py check
+backend/.venv/bin/python backend/manage.py makemigrations --check --dry-run
+npm --prefix frontend run format:check
+npm --prefix frontend run format:python:check
+```
 
-Python comments and formatting in the current documentation pass were checked by comparing parsed syntax trees before and after editing. The trees matched. This establishes that the Python instructions were preserved through that pass.
+The frontend suite checks selected solid colour pairs against a contrast ratio of at least 4.5:1. It calculates relative luminance from the configured CSS colours. It does not inspect every rendered combination, text over imagery or screen brightness. Formatting checks establish consistent source formatting rather than runtime correctness.
 
-## Current check results
+## Live browser checks
 
-The following checks completed on November 9, 2026:
+Earlier browser inspections were blocked by a saved permission. The user later changed the site permission and access to the local app succeeded. Those earlier blocked attempts are not the current validation status.
 
-| Check                                     | Result                            |
-| ----------------------------------------- | --------------------------------- |
-| Frontend logic and selected colour checks | 8 tests passed                    |
-| Django backend checks                     | 14 tests passed                   |
-| Production build and TypeScript           | Passed                            |
-| Prettier source/documentation check       | Passed                            |
-| Black Python check                        | Passed for 13 files               |
-| Django configuration check                | No issues reported                |
-| Database migration dry run                | No missing migrations reported    |
-| Python instruction preservation           | All compared syntax trees matched |
+The following interactions were observed in the local in-app browser:
 
-The two test suites contain 22 tests in total. These results describe the checked code paths. The browser and physical-device limits below still apply.
+| Area               | Observed result                                                                    | Limits                                                                                                                  |
+| ------------------ | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Sign-in            | The owner's supplied account signed in and opened My kitchen                       | Passwords were not copied into documentation                                                                            |
+| Library            | Saved recipes and the selected Butter chicken banner loaded                        | Not every recipe was opened                                                                                             |
+| Featured choice    | The existing selection remained selected across navigation and refresh             | No live test changed the owner's choice                                                                                 |
+| Profile navigation | Own profile, avatar navigation and a searched user's dedicated page opened         | Not every account or visibility combination was exercised live                                                          |
+| Profile editing    | The page-based editor and its saved fields loaded; closing returned to the profile | No saved identity or visibility values were changed                                                                     |
+| User search        | Public search matches appeared and a result opened its profile                     | Automated tests cover pagination, inactive users and private-profile exclusion                                          |
+| Following          | The count of 1 matched the displayed followed cook                                 | The mock account was later renamed Monika Das without changing its ID                                                   |
+| Meal planner       | Week view and recipe picker loaded                                                 | Adding multiple real account meals was not exercised live; automated tests cover multi-entry persistence and validation |
+| Shopping list      | The empty week displayed its planning prompt                                       | Aggregation is implemented; a populated real-account shopping list was not checked in this pass                         |
+| Recipe details     | Chicken biryani opened with its ingredients and source instructions                | No recipe wording was changed during checking                                                                           |
+| Cooking            | Entry started at the top; Next and Previous changed the instruction correctly      | No measured cooking trial or timing study was performed                                                                 |
+| Images             | Existing recipe and profile images loaded in the inspected views                   | No complete inventory-wide visual comparison was made                                                                   |
 
-## Live integration check
+The temporary test recipe was discarded rather than saved. No real recipe was added or replaced during the upload check.
 
-A live check in this development session created a temporary account through the frontend's API proxy. It saved a recipe, checked the database record, signed out, signed back in and checked that the recipe persisted. The temporary account was removed afterward. The check exercised HTTP requests. It did not interact with the rendered account form.
+## Photo adjustment and upload
 
-## Untested behaviour
+A user-supplied paratha photo was opened through the browser's file chooser in an unsaved recipe. The preview showed the selected image. The following were exercised:
 
-Browser automation was blocked in the authoring session. Rendered desktop/mobile layouts, keyboard focus movement, screen-reader announcements, zoom and touch behaviour remain unverified. The updated ingredient/step form needs hands-on entry, row-removal and discard-recovery checks.
+- Rotate right changed the preview orientation.
+- Square crop and zoom changed the framing.
+- Horizontal position accepted keyboard adjustment.
+- Reset returned the shape and zoom to their original values.
+- Apply photo uploaded the adjusted image and returned to the recipe editor.
+- The uploaded square JPEG loaded at 1242 by 1242 pixels.
+- Cancel discarded the unsaved recipe after confirmation.
 
-Camera recognition has not been tested under real kitchen lighting, distance, sleeves or hand coating. Voice input has not been tested against fan noise, speech playback or delayed echoes. Wake lock support and sustained recognition performance need checks on the intended phone and laptop.
+The uploaded test image contained 275508 bytes in Photo.data, with image/jpeg as its content type. A filesystem check found 0 loose media files. This checks the actual upload and storage path, not only the crop geometry functions.
 
-The selected colour test does not inspect the complete rendered style cascade, gradients or text over photos. No full accessibility conformance claim is made. PostgreSQL and the Docker deployment path have not been tested in this environment. No production service has been deployed.
+Recipe and profile photos share the adjustment component. The live upload test used a recipe draft; saving a replacement profile photo was not performed. Multi-photo uploads, every crop proportion, every error case and every device have not all been exercised live.
 
-## Research interpretation
+## Responsive and visual checks
 
-The default 900 ms gesture hold, 1200 ms cooldown, 300 ms release interval and 0.75 confidence threshold are assigned starting values. They are not optimized study findings. The gate's recorded duration measures the accepted hold interval. Total recognition response time requires an observation that includes the physical gesture start.
+The public homepage was inspected at 320, 390, 768, 1024 and 1440 CSS pixels. The public hamburger menu was present through the tablet widths and expanded navigation returned on desktop. The homepage had no horizontal page overflow at those checked widths. Selecting Recipes in the phone menu opened the recipe collection with the menu collapsed. Escape closed the menu.
 
-Manual trial records and accidental-activation labels depend on the researcher's observations. Event counts alone do not measure accuracy. Computing an unintended-activation rate also needs a defined observation duration. Repeated correct arithmetic or simulated timings establish computational consistency for those cases. Physical accuracy and repeatability require relevant repeated observations on the actual device.
+An authenticated tablet check found that the visible sidebar constrained the content and caused recipe search/filter overlap. The kitchen sidebar breakpoint was extended to 1100 pixels and filter controls were allowed to wrap. A repeat check at 768 pixels showed no filter overlap and no horizontal page overflow. The tablet menu opened after refresh.
 
-## Shared-library update, November 26, 2026
+The large Close navigation control was replaced by an X beside the logo. Live checks confirmed that X, outside tap and Escape set the menu's expanded state to false. The close control retains an accessible label and a 44-pixel touch target.
 
-The production build, eight frontend tests and twenty backend tests passed after adding shared recipes. Six new backend tests cover private-by-default behavior, anonymous publication rejection, public response fields, owner-only removal, validated snapshot updates and copying a shared recipe into a different account. These checks use a temporary database. The shared-library dialog still needs hands-on desktop and mobile browser verification. No remote service has been published.
+The phone featured card now places its photo above the text. At 320 and 390 pixels, each metadata label stayed on a single line and page width matched the viewport. A later phone screenshot showed the full Butter chicken card with its 60 min and Hands-free friendly labels aligned below the action.
 
-## Profiles and community update, November 26, 2026
+The routine All changes saved label is absent. Save-error recovery remains implemented. The footer displays Made with an outlined heart by Harsh. The heart's computed stroke matched the footer text colour, its fill was none and Harsh pointed to the supplied LinkedIn URL. No external LinkedIn navigation was needed to verify the target.
 
-The backend suite now contains 28 tests. Eight additional tests exercise private profile visibility, owner-only profile editing, link validation, photo decoding/resizing/removal, follow and like idempotency, private-profile following restrictions, the Following feed, comment validation/deletion/rate limits and CSRF enforcement. These are automated API checks with temporary records. Browser layout, keyboard/focus behavior in the new dialogs, photo selection and end-to-end link opening still need hands-on browser verification.
+These checks cover selected pages and widths. They do not cover every orientation, browser engine, zoom setting, screen-reader configuration or long-content state.
 
-## Frontend folder and readable recipe documents
+## Database image migration
 
-The frontend now lives in frontend/, including dependencies, public assets and build configuration. Root npm commands delegate to it. Django and Docker use frontend/dist. The production build, eight frontend tests, 34 backend tests and Django system checks passed after the move. Document tests cover Word round trips, edited content, invalid uploads, authentication, CSRF and PDF output. A sample exported PDF was rendered and visually inspected. Word/PDF download controls, Word review dialogs and the sidebar still need a hands-on browser check after restarting the application.
+Migration 0006 copied existing uploaded photos, starter images and archived copies into database fields. Existing image URLs and access checks were retained. The migrated database backup passed SQLite integrity_check before cleanup.
 
-## Backend photos and guest browsing
+The cleanup command verified all 46 source files against database bytes and removed their loose copies. Original files outside the project were not modified. Empty media directories were subsequently removed. The credits JSON remains in source control because it is attribution metadata rather than an image file.
 
-The frontend package, lock file, scripts and installed dependencies are now all inside frontend/. Run npm commands using --prefix frontend from the root. The previous root launcher package was removed. This supersedes the earlier root-command note.
+Automated tests cover uploads creating no files, serving image bytes from the database, owner/public/saved-copy access, database sample routes and cleanup refusing to remove a batch when any file differs. Fresh database migrations also pass after loose image files have been removed. A fresh database still needs the migrated image records restored before starter image URLs can resolve.
 
-The application supports five recipe photos with an editable cover and gallery. Photo bytes are stored directly in owner-linked database records. Profile uploads now save a media reference instead of base64 image data. Starter photos are served by Django, with compatibility routes for existing recipes. Guests can browse shared recipes and comments from the account screen. Signing in is required to like, comment, follow or save a private copy. Private recipe photos are guarded by owner and saved-copy/publication references. A saved copy keeps access if the original publication is removed.
+## Recipe wording and local accounts
 
-The production build, eight frontend tests and 39 backend tests passed. New backend tests verify private image access, publication and unpublication, saved-copy retention, avatar visibility, invalid uploads, the five-photo limit, anonymous discussion permissions and sample compatibility routes. Browser camera, upload selection, guest navigation and layout still require a real browser check after restarting the server.
+The owner's supplied ingredient names, text quantities and method wording are retained. The 16 supplied recipe fixtures have a document round-trip test that checks instruction text, sections, ingredient names and counts. Rajma is stored as an additional supplied recipe with its original 13 ingredients and 23 steps. Text quantities remain as written instead of being scaled or replaced by invented measurements.
 
-## Final local integration checks
+The local database has 5 accounts: the owner, administrator and 3 mock users. The mock display names are Monika Das, Sunil Das and Shubhankar Das, with usernames monika_das, sunil_das and shubhankar_das. Their bios explain that they are demonstration accounts. Renaming preserved account IDs, passwords, recipes and follow relationships. Credentials remain outside the repository and these documents.
 
-The final scope adds a public landing page, search and guest recipe viewing, full-page recipe details with direct discussion access, recipe-specific sharing confirmation, text quantities, source photo credits and an idempotent local demo seed. The seed creates three labelled demo accounts and distributes sixteen recipes four per account including the owner. Two examples per account are shared. Existing owner/admin recipes and passwords remain untouched. A private SQLite backup was taken before applying the seed. A test confirms repeatability, owner password retention and existing-recipe retention.
+## User-reported device checks
 
-The backend suite now has 42 tests and the frontend suite has 10. Additional checks cover owner-scoped publication lookup, text quantity scaling rules, unsafe photo credits and Word round trips for text quantities and credits. All passed. The sixteen sourced dish photos were inspected together for matching, and a sample PDF was rendered and inspected. No real cooking trials or performance evaluation results were added.
+The user reported checking camera gestures and microphone controls. This is a user confirmation rather than an assistant-observed hardware test. The assistant did not enable the camera or microphone during the later photo and visual checks.
 
-Photo credit records are in backend/recipe_samples/credits.json. Representative images are identified as such in the recipe view. Source image bytes are retained in the database and are cropped only for display. The source recipe revisions for raw poultry follow https://ask.fsis.usda.gov/article/Should-I-wash-chicken-or-other-poultry-before-cooking and https://ask.fsis.usda.gov/article/What-is-a-safe-internal-temperature-for-cooking-meat-and-poultry .
+No participant dataset, gesture recognition accuracy, false-activation rate, response-time result or formal study conclusion is established by these checks. Research records are not substitutes for labelled trials. Camera frames and audio recordings are not saved in those records.
 
-Live Safari screen observations confirmed the original generic share picker and hidden-below-the-fold discussion issue. The recipe-specific confirmation was visible after hot reload. Full guest, photo selection and discussion interactions still require hands-on browser testing; automated API checks and builds do not establish real camera recognition performance.
+## Remaining verification and deployment
 
-## Personal photos, photo adjustment and public navigation
+- Run a full keyboard-only and screen-reader audit, including dialogs and nested photo adjustment.
+- Check a populated shopping list and multiple planned meals through the live UI in a disposable test workspace.
+- Exercise multi-photo queues, profile-photo replacement and upload error recovery on additional browsers.
+- Check long bios, large Following lists, enlarged text, rotation and additional device sizes.
+- Test PostgreSQL with the current binary image fields and prepare a verified database transfer.
+- Configure and verify hosting, HTTPS, a shared production rate-limit cache and database backup/restore.
+- Evaluate hands-free use during real cooking with documented participants, conditions and labelled intended actions.
 
-User-supplied dish photos replace the matching representative images in recipe records and existing publications. Rajma now has its supplied recipe and photo. Original image bytes are retained in database ImageAsset records; normalised display images are owned by the supplying account through Photo records. Wikimedia attribution was removed from replaced photos. Unsupplied dishes retain their credited images. Backing up the database preserves these images without a separate media folder.
+The source was pushed to origin/main as badd58e (Files added). This documentation update and any later working-tree edits are not automatically committed or deployed. Public hosting, hosted PostgreSQL and production restore checks are still outstanding.
 
-The upload workflow now provides local preview, 90-degree left/right rotation, original/square/landscape/portrait crop proportions, zoom, horizontal and vertical positioning, reset, Apply and Cancel. Both recipe and profile uploads use it. Original source files are not modified. Edits are exported to bounded JPEG files before the server validates them. Two new geometry tests cover rotation, crop boundaries, zoom and positioning. All 12 frontend tests and the production build pass. Browser selection, canvas preview and pointer/keyboard interaction remain to be verified hands-on.
+## Hosting preparation
 
-Logged-out navigation now separates Home, Recipes and About into distinct URL views. Home has an introduction and a small selection of featured recipe links; the full searchable catalogue lives on Recipes. The previous full catalogue embedded on Home was removed. Visible interface copy and saved recipe ranges use regular hyphens, numeric quantities and no em dashes, en dashes or Oxford commas.
+The prepared Render Blueprint defines a free Docker web service and free PostgreSQL trial, with automatic deployment disabled. No Render resource has been created or charged. The free PostgreSQL trial expires after 30 days and is not a permanent production database.
 
-## Original wording and public-layout revision
+All 58 backend tests passed against an isolated local PostgreSQL 14 instance, including 6 new hosting configuration and health checks. The 6 hosting checks also passed on SQLite. A transfer rehearsal copied local records into that isolated database and compared account IDs, password hashes, recipe count, follow relationships, plans, settings and every photo/asset hash. The values matched. The isolated PostgreSQL process was stopped afterward; no data was sent to a hosted database.
 
-The owner’s later instruction to preserve recipe wording supersedes the earlier editorial rewrites. All 16 supplied ingredient lists and method lists were restored in seed data, local recipes and their existing publications. Images and account allocation were preserved. Method counts are 36, 20, 8, 7, 12, 4, 13, 8, 15, 9, 20, 13, 15, 13, 21 and 11. The blender sub-list remains inside its original instruction. Chole and Bhature section names are stored separately from unchanged method text. An additional integration test exports and reimports all 16 recipes and verifies instruction text, section names, ingredient names and counts.
-
-The public styles now have an owning frontend/src/public.css file. Superseded public rules were removed from the general stylesheet. Home uses a recipe-discovery introduction, search, recipe shortcuts and selected food cards. Butter Chicken is included; the 3 named excluded dishes remain available outside the featured homepage collection. About, Recipes and sign-in share consistent widths, spacing, links and footer alignment. Logged-in public-page routing no longer sends About URLs to the account dashboard. Saving a public recipe from a signed-in public page awaits a successful owner-scoped workspace update before confirming.
-
-The duplicate back button inside shared recipe content was removed. Recipe pages keep a single header back link and hide browsing controls while a recipe is open. Dialog focus restoration uses preventScroll; cooking resets the viewport in a layout effect at entry rather than inheriting library scroll. The visible wake-lock status label is removed while the wake-lock lifecycle remains. Browser interactions and visual balance still need hands-on review.
-
-## Button and text alignment audit
-
-A live browser review was attempted, but a saved browser permission denied access to the local app. No alternate browser or automation route was used to bypass that restriction. This pass is a source-level layout audit, not a completed visual inspection.
-
-Corrections made: explicit wrapping action rows for recipe discussion, profile saves and recipe actions; consistent card action alignment when titles or authors wrap; shared-author text and links aligned within a flex row; header navigation wrapping between 701 and 950 pixels; a selector correction so My kitchen retains button padding; footer links and buttons with matching line-height and target height; narrow search forms stacked below 440 pixels; mobile long-label buttons allowed to wrap; recipe metadata wrapped consistently; long ingredient quantities constrained to their column. The negative footer offset was removed.
-
-The production build and all 12 frontend tests passed. These verify compilation and existing logic, not rendered alignment. Desktop and mobile screenshots, authenticated views and focus behavior still require browser access for final visual confirmation.
-
-## Database image storage correction
-
-Migration 0006 copies photo, starter and archived image bytes into database fields. Existing URLs and private/public access rules are preserved. Cleanup compares every file's bytes with the database before removing loose copies. The local migration verified and removed 46 files after a migrated-database backup passed SQLite integrity checks. Source files in the user's Downloads folder were not modified. Fresh databases need the migrated image records restored because starter image files are no longer packaged.
-
-Tests cover database upload bytes, no filesystem output, existing photo access rules, database sample responses and cleanup refusing to delete any files when a batch contains a mismatch. Browser upload interaction remains unverified because local browser access is blocked.
+Docker is installed but its engine was not running during preparation, so the updated container has not been built locally. Render workspace selection, Blueprint review/approval, the remote build, real data transfer and HTTPS browser checks remain pending. Native Sites hosting was not used because its Workers runtime does not run this Django server.

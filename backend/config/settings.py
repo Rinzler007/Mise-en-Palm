@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+from urllib.parse import urlsplit, unquote, parse_qs
 from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -15,6 +16,14 @@ ALLOWED_HOSTS = os.getenv(
 CSRF_TRUSTED_ORIGINS = os.getenv(
     "DJANGO_CSRF_TRUSTED_ORIGINS", "http://127.0.0.1:5173,http://localhost:5173"
 ).split(",")
+# Render terminates HTTPS at its trusted reverse proxy.
+if os.getenv("RENDER") == "true":
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    render_host = os.getenv("RENDER_EXTERNAL_HOSTNAME", "").strip()
+    if render_host:
+        ALLOWED_HOSTS.append(render_host)
+        CSRF_TRUSTED_ORIGINS.append(f"https://{render_host}")
+
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -51,7 +60,33 @@ TEMPLATES = [
     }
 ]
 WSGI_APPLICATION = "config.wsgi.application"
-if os.getenv("POSTGRES_DB"):
+database_url = os.getenv("DATABASE_URL", "")
+if database_url:
+    parsed = urlsplit(database_url)
+    if (
+        parsed.scheme not in {"postgres", "postgresql"}
+        or not parsed.hostname
+        or not parsed.path.strip("/")
+    ):
+        raise ImproperlyConfigured("DATABASE_URL must identify a PostgreSQL database.")
+    query = parse_qs(parsed.query)
+    sslmode = query.get("sslmode", [os.getenv("POSTGRES_SSLMODE", "require")])[-1]
+    if not DEBUG and sslmode not in {"require", "verify-ca", "verify-full"}:
+        raise ImproperlyConfigured("Hosted database connections must require TLS.")
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": unquote(parsed.path.lstrip("/")),
+            "USER": unquote(parsed.username or ""),
+            "PASSWORD": unquote(parsed.password or ""),
+            "HOST": parsed.hostname,
+            "PORT": str(parsed.port or 5432),
+            "CONN_MAX_AGE": 60,
+            "CONN_HEALTH_CHECKS": True,
+            "OPTIONS": {"sslmode": sslmode, "connect_timeout": 10},
+        }
+    }
+elif os.getenv("POSTGRES_DB"):
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.postgresql",
@@ -60,9 +95,17 @@ if os.getenv("POSTGRES_DB"):
             "PASSWORD": os.environ["POSTGRES_PASSWORD"],
             "HOST": os.getenv("POSTGRES_HOST", "localhost"),
             "PORT": os.getenv("POSTGRES_PORT", "5432"),
+            "OPTIONS": {
+                "sslmode": os.getenv("POSTGRES_SSLMODE", "prefer"),
+                "connect_timeout": 10,
+            },
         }
     }
 else:
+    if os.getenv("RENDER") == "true":
+        raise ImproperlyConfigured(
+            "Render needs DATABASE_URL or POSTGRES_DB. SQLite is not persistent on this host."
+        )
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
@@ -127,3 +170,6 @@ FILE_UPLOAD_MAX_MEMORY_SIZE = 3 * 1024 * 1024
 
 MEDIA_ROOT = Path(os.getenv("DJANGO_MEDIA_ROOT", BASE_DIR / "media"))
 MEDIA_URL = "/media/"
+
+# Render probes this read-only endpoint over its internal health-check connection.
+SECURE_REDIRECT_EXEMPT = [r"^health/$"]
