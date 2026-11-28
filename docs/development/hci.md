@@ -2,92 +2,68 @@
 
 ## Purpose
 
-The app supports cooking when a person's hands are wet, occupied or covered in food. Human-computer interaction, shortened to HCI, helps us reason about how the person sees feedback, chooses an action and recovers when something goes wrong.
+Mise en Palm supports cooking while a person's hands are wet, occupied or covered in food. The main interaction is touchless control through deliberate hand gestures and voice commands. Touch and keyboard controls provide additional ways to complete the same cooking task.
 
-The friendly recipe language is intentional. Controls still need clear names and useful feedback. A friendly appearance alone does not establish usability. The statements below describe implemented choices and the reasons for them. Their effects during cooking remain to be evaluated.
+Human-computer interaction, shortened to HCI, concerns how people understand and use the interface. These notes connect the implemented controls to that purpose.
 
 ## Follow one cooking task
 
-Consider a person cooking lemon and spinach pasta. They open the recipe, choose 4 servings and start cooking. The app displays 1 instruction at a time. Ingredient quantities stay nearby. The person can use a visible button, a keyboard shortcut, an open palm or the supported spoken command to advance.
+Consider a person making lemon and spinach pasta. They open the recipe, choose 4 servings and select Let’s cook. The screen presents 1 instruction at a time with ingredients nearby. After enabling the camera or microphone, they can advance through the instructions without touching the screen.
 
-The cook sees the gesture hold progress before the command is accepted. Afterward, the step text changes and the system asks for release before another gesture. A timer can remain visible while the person moves to the next instruction. If saving fails, a persistent message explains the recovery choices without hiding the cooking controls.
+For example, the cook says “set a timer for 20 minutes”. The countdown appears beside the step navigation. They can pause it with “pause timer” and continue with “resume timer”. Moving to the next step hides that countdown from the current controls. The earlier timer continues within the open cooking view and announces its step number when it finishes.
 
-## Show the current state
+## Keep gestures predictable
 
-Ordinary autosaves happen quietly. A persistent recovery message appears if changes cannot be saved. Routine saving and successful-save labels were removed to reduce header clutter. Cooking shows the current step, timer state, camera state and gesture hold progress. Errors use text and available actions. Decorative dots are not used to imply a connection or successful save.
+An open palm and a closed fist have a meaning determined by the selected mode. Step navigation uses them for next and previous. Page scrolling uses them for down and up. Thumbs up starts the current step's timer in either mode. The guide displays the selected meanings beside the gestures.
 
-These choices support visibility of system status. The save hook still tracks the server response internally. Immediate recipe updates do not by themselves prove a successful save. Revision checks, leave warnings and sign-out flushing protect against silently leaving unsaved work.
+Keeping step changes and scrolling in separate modes gives each pose 1 navigation action at a time. The person can say “scrolling mode” or “step mode” to switch. Ordinary step buttons continue to work in either mode.
 
-## Keep commands visible
+The camera panel displays recognition state and hold progress. A confidence threshold, deliberate hold, cooldown and release requirement control activation. A held pose can produce 1 accepted command before release. These settings are intended to reduce accidental commands during cooking movements.
 
-The cooking panel lists all 3 gestures beside their meanings. Voice examples and keyboard alternatives are also visible. The person can recognize an available action without memorizing the whole command set.
+## Make voice commands discoverable
 
-Limiting gestures to 3 commands reduces the number of gesture choices. This is consistent with the concern behind Hick's Law: choosing among more alternatives can take longer. The project has not measured decision time or fitted a choice-time model. Gesture vocabulary size alone does not prove that the interface is easier to use.
+The voice panel shows example phrases and an expandable command list. Commands cover navigation, reading the current instruction, scrolling, timer duration, timer controls, gesture mode and finishing cooking. For example, “go to step 4” moves directly to that instruction.
 
-## Make controls easier to reach
+Finishing cooking uses a 2-stage spoken interaction. “Finish cooking” opens a confirmation. “Confirm finish” completes it within 20 seconds and stops timers. “Keep cooking”, a step change or expiry cancels the pending request. This gives the person an opportunity to recover from an unintended request without reaching for a button.
 
-Common icon buttons, favorite buttons, serving controls and several other frequent controls have a minimum target size of 44 CSS pixels in each direction. Previous and next cooking controls have a minimum height of 52 CSS pixels. The clickable step indicators have a 24-pixel minimum height while keeping their thin visual progress marks.
+Camera and microphone access begin after the person enables them and grants browser permission. Camera frames stay on the device. The browser's speech service may process audio remotely. The interface explains that difference near the controls.
 
-Larger targets address the motor-control concern described by Fitts' Law. The project has not measured movement time, distance or pointing error. These sizes are design choices for evaluation.
+## Group related controls
 
-[W3C target-size guidance](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum) explains why size and spacing matter. Some controls still need a complete rendered-page inspection. These rules do not establish full accessibility conformance.
+The compact timer sits between Previous and Next on larger screens. On narrow screens, it occupies a row above those buttons. The active countdown replaces the duration-entry controls for that step. This keeps timer operation close to navigation without adding a large panel.
 
-## Group related information
+The ingredient editor groups quantity, unit and ingredient name. The step editor keeps instruction text beside its optional timer value. Separate section labels show how fields belong together. Proximity helps people locate related controls through their position.
 
-The ingredient editor groups quantity, unit and ingredient name in each row. The step editor groups the instruction with its optional timer. Separate section labels distinguish ingredients from instructions. Cooking groups navigation, timers and hands-free controls by task.
+## Show useful feedback
 
-Grouping uses proximity and visible structure to show relationships. This follows Gestalt principles of perceptual organization. The intended result is that the person can find related information without interpreting a special text format. The effect still needs observation during actual recipe entry.
+Cooking displays the current step, timer state, camera state and gesture hold progress. Text explains rejected actions and errors. An earlier-step timer notice makes background activity visible while leaving the current countdown area clear.
 
-## Prevent accidental actions
+Ordinary saves happen quietly. A persistent recovery message appears when account changes cannot be saved. The interface offers retry for connection failures and export followed by reload for conflicts or an expired session. Workspace revisions protect against replacing newer records with an older browser snapshot.
 
-Gesture recognition uses a confidence threshold, a hold requirement, a cooldown and a release requirement. A held pose can fire once. It cannot keep advancing the recipe while the hand stays in that pose.
+## Support access and recovery
 
-The recipe editor requires named ingredients and instructions. It offers labelled numeric fields for quantities and times. Removing the last ingredient or step is disabled so that the form always shows an entry field. Closing an edited form asks before discarding input.
+Frequently used controls have labelled actions and room around their targets. Common icon controls have a 44 CSS pixel target. Cooking navigation has a 52-pixel minimum height. Step indicators wrap within the available width and retain a 24-pixel target.
 
-Database validation and revision checks protect account records from invalid input and stale-window replacement. A conflict does not automatically overwrite newer account data.
+The editor returns focus to a nearby field after a row is removed. Dialogs have accessible names and restore focus when closed. The kitchen sidebar remains outside the keyboard order while hidden and contains focus when open. Escape, outside taps and a labelled X close it.
 
-These mechanisms address error prevention. They can also increase effort or delay. In particular, the default 900 ms hold may feel slow for some users. The current defaults have not been optimized through a cooking study.
+Cooking instructions use a polite live region to announce a changed step to assistive software. Current timers have a timer role and step-specific labels. Colour is accompanied by text for errors, camera state and timer completion.
 
-## Support correction and recovery
+[W3C target-size guidance](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum) and [contrast guidance](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum) explain the accessibility concerns behind target spacing and readable text. The interface uses DM Sans and Manrope with a shared text and button palette.
 
-The cook can return to the previous step, select a visible step, pause a timer or dismiss it. Touch and keyboard input remain available if recognition fails. Finishing cooking requires an explicit interface action on the final step.
+## Keep navigation consistent
 
-Save failures remain visible in both main views. A connection failure offers retry. A conflict or rejected session explains the need to export unsaved work and reload. Retry is disabled when replaying the same request cannot fix the problem.
+Home, Recipes and About are separate public views. Public and kitchen navigation collapse behind a hamburger icon at widths up to 1100 CSS pixels. The menu keeps the same destinations and user search available on smaller screens.
 
-The editor returns keyboard focus to a nearby row after a row is removed. Dialogs have accessible names and return focus when closed. The kitchen menu stays outside the keyboard order while hidden, contains focus while open and supports Escape, outside tap and an X with an accessible Close navigation label. The X retains a 44-pixel touch target while taking less visual space than the former full-width close button.
+Search cooks stays in navigation. Each result shows a display name, username and available avatar. Selecting a result opens a dedicated profile page. Search includes public profiles belonging to active accounts.
 
-Menu opening and dismissal were checked live. Screen-reader operation and a complete keyboard-only audit remain to be evaluated.
+The featured recipe belongs to the account's preferences. Selecting None hides its banner. On phones, its photo sits above the text. Each metadata icon stays beside its label while separate groups can wrap.
 
-## Make text readable
+## Explain visibility
 
-The app retains DM Sans and Manrope. Important descriptions and form labels use larger text than the earlier interface. Secondary text is darker and common controls have more room around their labels. Colour is accompanied by wording for saving, camera errors and timers.
+Publishing a recipe and making a profile public are separate actions. Public profile recipes contain deliberately shared publications. Private recipes, meal plans and research records remain in the account workspace.
 
-The selected solid text/button palette pairs are checked against a contrast ratio of at least 4.5:1. This follows [W3C contrast guidance](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum). The calculation checks configured colours only. It does not inspect every rendered combination, text over imagery, device brightness or a user's visual abilities.
+Private favorites and public likes have separate labels and purposes. A published recipe explains that previously saved private copies remain after sharing stops. The Following count and displayed accounts use the same visibility rules.
 
-The recipe editor uses the browser's required-field and range checks. Custom form errors are announced and receive focus. Current cooking instructions have a polite live region so assistive software can announce a changed step without relying on a colour change.
+## Relate design to its purpose
 
-## Evaluate the design
-
-The [usability heuristics described by Nielsen Norman Group](https://www.nngroup.com/articles/ten-usability-heuristics/) support the concerns above: visible feedback, consistent controls, prevention, recovery and clear help. They provide a review framework. They do not substitute for evaluating this implementation.
-
-The next evaluation should follow the same pasta task through recipe entry, serving adjustment, cooking and error recovery. Check keyboard-only use, narrow screens, zoom, screen-reader announcements and whether saved state is understood correctly. Include camera denial, unsupported voice input and a disconnected server.
-
-For gesture evaluation, record the intended gesture, observed response, lighting, camera distance, sleeves, hand condition and noise. Measure response time separately from the gate's recorded hold duration. Include periods of ordinary cooking movement to observe unintended activations.
-
-Daily cooking notes should record breakdowns and workarounds. The proposed evaluation includes up to 10 participants comparing 3 hold times and a possible 2-week cooking diary. This is a proposal rather than a completed or finalised study. No user-study results or real-world recognition accuracy are claimed here.
-
-## Profiles and shared recipes
-
-Publishing and making a profile public are separate explicit actions. Private favorites remain separate from public likes. Profile forms explain which details become visible, and removing a publication explains that previously saved private copies remain. Written loading and error feedback is used without blinking status indicators. Profiles open as dedicated pages, while recipe editing and photo adjustment still use named dialogs. The profile separates public recipes from Following and offers Edit profile only for the owner.
-
-## Responsive discovery and profile pages
-
-At phone and tablet widths up to 1100 CSS pixels, navigation collapses behind a hamburger icon. The logo remains visible and the menu exposes the same destinations and search when opened. This reduces competing controls in a narrow header without removing functions. The kitchen sidebar uses the same breakpoint, avoiding the narrow content column observed during the tablet review.
-
-User search stays in navigation instead of occupying a mostly empty page. Results show the display name, username and available avatar. Choosing a result opens a dedicated profile URL that can be revisited or shared. Search is limited to public, active profiles. The dropdown remains open through Safari's blur-before-click sequence, and supports Escape and outside-pointer dismissal.
-
-The featured recipe is an account choice rather than an automatically selected dish. None removes the banner. On phones, the image and text stack vertically. Each time or hands-free icon stays with its own label, allowing groups to wrap without splitting their meaning. Related controls wrap rather than overlap.
-
-The Following count and displayed accounts use matching visibility rules. A missing response field is reported as an unavailable list rather than incorrectly claiming that nobody is followed. These changes address consistent feedback and trust in displayed information.
-
-Live inspections covered selected widths from 320 to 1440 pixels. These observations support the specific layouts checked, not every device, orientation, text size or assistive technology. The user reported checking camera gestures and microphone controls; no measured recognition result or formal study outcome is inferred from that report.
+The [usability heuristics described by Nielsen Norman Group](https://www.nngroup.com/articles/ten-usability-heuristics/) provide a framework for visible feedback, consistency, error prevention and recovery. The project applies those concerns through the controls described above. The design objective is for a cook to follow instructions, manage time and move around the cooking screen with minimal physical contact.

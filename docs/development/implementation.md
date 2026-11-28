@@ -40,11 +40,11 @@ The separate `/api/recipes/` endpoints also support recipe creation, reading, ed
 
 `settings.featuredRecipeId` is optional. An absent or empty choice renders the library without a featured banner; no recipe is selected automatically. Deleting or losing access to the referenced private recipe also hides the banner. A profile's public featured link is resolved only from that owner's existing SharedRecipe publication.
 
-`Workspace.plan` maps a YYYY-MM-DD date to an ordered list of recipe IDs. The frontend converts older single-ID values to lists on load. The API still accepts a legacy single-ID value. Each list must contain 1-50 entries, and each ID must refer to a recipe in the submitted workspace. Remove the date key when its last entry is removed. Deleting a recipe through the recipe API removes its occurrences without removing other meals on those dates.
+`Workspace.plan` maps a YYYY-MM-DD date to an ordered list of recipe IDs. The frontend converts older single-ID values to lists on load. The API still accepts a legacy single-ID value. Each list must contain 1-50 entries and each ID must refer to a recipe in the submitted workspace. Remove the date key when its last entry is removed. Deleting a recipe through the recipe API removes its occurrences without removing other meals on those dates.
 
 The shopping list visits every planned entry in the selected week. Repeating a recipe therefore contributes its ingredients more than once. Numeric amounts with matching names and units are combined. Text quantities remain separate where needed to retain the supplied wording.
 
-## Profiles, search and navigation
+## Profiles and navigation
 
 `PublicHome.tsx` owns the public header and routes Home, Recipes, About and profile views. `/?view=profile&cook={user_id}` opens a dedicated profile page. `Profile.tsx` contains the profile header, shared-recipe grid, Following section, page-based editor and navigation search. The old popup profile path and separate search-page layout were removed.
 
@@ -52,7 +52,7 @@ Search cooks is a navigation input with a 250 ms debounce. Results come from `/a
 
 Profile visibility is independent of recipe publication. Public profile data excludes private workspace contents. The Following count and list both filter to public, active accounts. The embedded list shows at most 100 cooks and indicates when additional records exist. Private profile details are hidden from other accounts. Mock accounts are named Monika Das, Sunil Das and Shubhankar Das while their bios retain the demo explanation.
 
-Both the public navigation and kitchen sidebar collapse at widths up to 1100 CSS pixels. `useMobileNavigation.ts` keeps the closed kitchen sidebar inert, contains focus while open and restores focus when it closes. The sidebar has an icon-only X with an accessible Close navigation label. Outside tap and Escape also dismiss it. The public menu is an inline disclosure rather than a modal focus trap.
+Both the public navigation and kitchen sidebar collapse at widths up to 1100 CSS pixels. `useMobileNavigation.ts` keeps the closed kitchen sidebar inert, contains focus while open and restores focus when it closes. The sidebar has an icon-only X with an accessible Close navigation label. Outside tap and Escape also dismiss it. The public menu is an inline disclosure that expands within the header.
 
 At widths up to 700 pixels, the featured card uses a single column with the photo above its copy. Metadata labels are inline-flex groups with no internal wrapping. The footer heart is a Lucide SVG that inherits the text colour and size; its Harsh link opens the supplied LinkedIn URL in a new tab.
 
@@ -70,7 +70,7 @@ A fresh clone has no accounts or image records because the local database is exc
 
 ## Scale ingredients
 
-Numeric ingredient quantities can scale in the detail and cooking views. An ingredient with `quantityText` displays that exact text instead and does not scale. Original ingredient names and instruction text are retained, including optional step section headings. For each ingredient, the implementation uses:
+Numeric ingredient quantities can scale in the detail and cooking views. An ingredient with `quantityText` displays that exact text and keeps it unchanged. Original ingredient names and instruction text are retained, including optional step section headings. For each ingredient, the implementation uses:
 
 `q = a × t / s`
 
@@ -98,21 +98,25 @@ For an illustrative open-palm hold, `t0 = 12000 ms`, `t = 12900 ms` and `d = 900
 
 After firing, the gate blocks another activation until the cooldown has elapsed and no accepted command pose has been present for 300 ms. The default cooldown is 1200 ms. An unrecognized pose can count as release; the gate does not verify that the hand has physically been lowered.
 
-The command goes to the cooking view. That view changes the step, returns to the previous step or starts a timer. It also creates a research record with the command source, model score and accepted hold duration. Camera frames are not included in that record.
+The command goes to the cooking view. In Step navigation mode, an open palm advances and a closed fist goes back. In Page scrolling mode, the same poses scroll down and up. Thumbs up starts the current step's timer in either mode. The selected mode changes the command mapping while the timing gate remains active. It also creates a research record with the command source, model score and accepted hold duration. Camera frames are not included in that record.
 
 ## Handle alternative inputs
 
 Touch buttons and keyboard shortcuts remain available when camera input is disabled or fails. The shortcuts are right/left arrows for steps, T for a timer and R for reading the current step.
 
-`useVoice.ts` listens only after the user enables it. Final recognized phrases are matched against the supported commands. Recognition results received while the app is speaking are ignored to reduce self-triggering. Delayed echoes after playback remain a testing concern.
+`useVoice.ts` listens only after the user enables it. Final recognized phrases are passed to `parseVoiceCommand()` in `voiceCommands.ts`. The parser returns an action with an optional duration or step number. For example, “set a timer for 20 minutes” produces a timer action with `minutes: 20`. `Cooking.tsx` receives that value and starts a 1200-second timer. The parser accepts explicit commands for step navigation, scrolling, changing gesture mode, reading a step, timer controls and finishing cooking. Unknown phrases produce no action. Recognition results received while the app is speaking are ignored to reduce self-triggering. Delayed echoes after playback remain a testing concern.
 
 The browser supplies speech recognition and may use a remote service. Its errors are shown to the user. Text instructions and touch controls remain available.
 
 ## Track timers
 
-A recipe step can carry a duration in minutes. The cooking view multiplies it by 60 to create a duration in seconds. It sets a deadline using the device clock and refreshes the displayed remaining time every 250 ms. The display rounds remaining time upward to a whole second and clamps it at zero.
+The timer field starts with the step's suggested duration or 5 minutes when no suggestion exists. The cook can enter 1-1440 minutes or supply a duration through voice. `startTimer()` validates that value and multiplies it by 60 to obtain seconds. For example, 20 minutes becomes 1200 seconds.
 
-Timers can continue across steps within the open cooking view. Leaving cooking or closing the tab stops them. Browser scheduling and changes to the device clock can affect timing. Spoken completion alerts depend on browser audio behaviour. No alarm timing accuracy has been measured.
+The cooking view stores a deadline using the device clock. Every 250 ms it calculates the seconds remaining until that deadline. The display rounds upward to a whole second and stops at zero. Pausing retains the remaining seconds. Resuming creates a new deadline from those retained seconds.
+
+Each timer belongs to a step. The compact navigation area displays the current step's timer. Earlier timers continue within the open cooking view. Returning to a step reveals its timer again. A notice explains background timers and completion uses the step number in its announcement. Closing the tab or leaving cooking stops timers.
+
+The voice command “finish cooking” opens a confirmation and records its request time. “Confirm finish” is accepted for 20 seconds. Confirmation stops timers and ends cooking. “Keep cooking”, a step change or expiry cancels the pending confirmation. Browser scheduling, device-clock changes and speech support affect this workflow.
 
 ## Check or format source files
 
@@ -155,3 +159,11 @@ Recipe and profile images live in the configured database. The old starter Unspl
 `frontend/public/models/` contains the official gesture model. `frontend/public/mediapipe/` contains the matching runtime files copied from the installed MediaPipe package. If that package is upgraded, review and replace those copied runtime files together. The model must remain compatible with the runtime.
 
 `frontend/dist/` and `backend/staticfiles/` are regenerated build outputs. Account data lives in the configured database. Recipe exports, journal exports and unsaved-workspace backups are downloaded to the browser's chosen location. Those files are not automatically added to the repository.
+
+## Hosted application
+
+Render builds the Dockerfile from `main`. Its first build stage creates the React output. The Python stage installs backend packages, copies that output and collects static files. At startup, Django applies saved migrations and Gunicorn listens on the host's assigned port.
+
+`DATABASE_URL` selects PostgreSQL. Render's hostname is added to allowed hosts and trusted HTTPS origins when `RENDER=true`. The server refuses to use a temporary SQLite fallback on Render. The hosted database stores account records and image bytes. External database access is blocked after the initial transfer.
+
+Source changes are committed under Harsh Das on `main`. Automatic deployment is disabled. A Git push updates source on GitHub and a separate Render deployment publishes it. The local SQLite database and hosted PostgreSQL database contain separate records after the initial transfer.
