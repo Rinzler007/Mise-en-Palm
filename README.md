@@ -181,7 +181,7 @@ Migration `0006_database_images` imports existing loose images before removing t
 
 ## Assets and credits
 
-The visual reference is [Crouton](https://crouton.app/). Public page layout references include [Love and Lemons](https://www.loveandlemons.com/), [Pinch of Yum](https://pinchofyum.com/) and [Budget Bytes](https://www.budgetbytes.com/). Icons come from Lucide. The interface uses DM Sans and Manrope.
+Public page layout references include [Love and Lemons](https://www.loveandlemons.com/), [Pinch of Yum](https://pinchofyum.com/) and [Budget Bytes](https://www.budgetbytes.com/). Icons come from Lucide. The interface uses DM Sans and Manrope.
 
 Starter photographs originated from Unsplash. Representative Wikimedia Commons photographs are used for dishes without a supplied replacement. Source and licence links appear with recipe photographs. Full credits are retained in `backend/recipe_samples/credits.json`.
 
