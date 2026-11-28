@@ -27,7 +27,7 @@ Django uses the database selected by the environment. Keep hosted credentials ou
 
 ## Follow the cooking workflow
 
-Use the same recipe throughout a browser review so changes in navigation, servings and timers remain easy to follow. For example, open lemon and spinach pasta, select 4 servings and enter cooking mode.
+The recipe overview pairs its photo with the summary. Cooking places ingredients behind a disclosure and keeps detailed gesture help expandable. Voice accepts “show ingredients” and “hide ingredients”. Use the same recipe throughout a browser review so changes in navigation, servings and timers remain easy to follow. For example, open lemon and spinach pasta, select 4 servings and enter cooking mode.
 
 An open palm advances and a closed fist returns. Thumbs up opens a timer control. Point vertically to adjust its minutes and give another thumbs up to start. A running timer responds to thumbs up with pause or resume. Completion offers Dismiss, Restart and Add time through pointing selection followed by thumbs-up confirmation. Point with 1 finger and hold to establish its resting height, then move the hand vertically to scroll. Returning to that height or lowering the hand stops movement. These gestures are available together. Release between step and timer commands.
 

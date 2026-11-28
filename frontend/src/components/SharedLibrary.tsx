@@ -338,67 +338,79 @@ export default function SharedLibrary({
           <p role="status">Loading shared recipes…</p>
         ) : selected ? (
           <section className="shared-detail">
-            <p className="recipe-category">{selected.recipe.category}</p>
-            <h1>{selected.recipe.title}</h1>
-            <p>
-              Shared by{" "}
-              <button
-                className="author-link"
-                onClick={() => {
-                  window.location.href = `/?view=profile&cook=${selected.authorId}`;
-                }}
-              >
-                {selected.author}
-              </button>
-            </p>
-            <RecipePhotos key={selected.id} recipe={selected.recipe} />
-            <p>{selected.recipe.description}</p>
-            <a className="discussion-jump" href="#shared-recipe-discussion">
-              See likes and comments ({selected.commentCount})
-            </a>
-            <p>
-              {selected.recipe.servings} servings · {selected.recipe.minutes}{" "}
-              minutes
-            </p>
-            <h4>Ingredients</h4>
-            <ul>
-              {selected.recipe.ingredients.map((i, n) => (
-                <li key={n}>
-                  {ingredientQuantity(i)} {i.name}
-                </li>
-              ))}
-            </ul>
-            <h4>Instructions</h4>
-            <ol>
-              {selected.recipe.steps.map((step, n) => (
-                <li key={n}>
-                  {step.section && (
-                    <span className="recipe-section-label">{step.section}</span>
+            <div className="recipe-overview-hero">
+              <RecipePhotos key={selected.id} recipe={selected.recipe} />
+              <div className="detail-intro">
+                <p className="recipe-category">{selected.recipe.category}</p>
+                <h1>{selected.recipe.title}</h1>
+                <p>
+                  Shared by{" "}
+                  <button
+                    className="author-link"
+                    onClick={() => {
+                      window.location.href = `/?view=profile&cook=${selected.authorId}`;
+                    }}
+                  >
+                    {selected.author}
+                  </button>
+                </p>
+                <p>{selected.recipe.description}</p>
+                <a className="discussion-jump" href="#shared-recipe-discussion">
+                  See likes and comments ({selected.commentCount})
+                </a>
+                <p>
+                  {selected.recipe.servings} servings ·{" "}
+                  {selected.recipe.minutes} minutes
+                </p>
+                <div className="button-row shared-detail-actions">
+                  <button
+                    className="btn primary"
+                    disabled={busy || added.includes(selected.id)}
+                    onClick={() => (guest ? signIn() : add(selected))}
+                  >
+                    {added.includes(selected.id)
+                      ? "Added to My recipes"
+                      : "Save a copy to My recipes"}
+                  </button>
+                  {selected.isOwner && (
+                    <button
+                      className="btn secondary"
+                      disabled={busy}
+                      onClick={() => void remove(selected)}
+                    >
+                      Stop sharing
+                    </button>
                   )}
-                  {step.text}
-                  {step.minutes ? ` (${step.minutes} min)` : ""}
-                </li>
-              ))}
-            </ol>
-            <div className="button-row shared-detail-actions">
-              <button
-                className="btn primary"
-                disabled={busy || added.includes(selected.id)}
-                onClick={() => (guest ? signIn() : add(selected))}
-              >
-                {added.includes(selected.id)
-                  ? "Added to My recipes"
-                  : "Save a copy to My recipes"}
-              </button>
-              {selected.isOwner && (
-                <button
-                  className="btn secondary"
-                  disabled={busy}
-                  onClick={() => void remove(selected)}
-                >
-                  Stop sharing
-                </button>
-              )}
+                </div>
+              </div>
+            </div>
+            <div className="detail-columns">
+              <section>
+                <h4>Ingredients</h4>
+                <ul>
+                  {selected.recipe.ingredients.map((i, n) => (
+                    <li key={n}>
+                      {ingredientQuantity(i)} {i.name}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+              <section>
+                <h4>Instructions</h4>
+                <ol>
+                  {selected.recipe.steps.map((step, n) => (
+                    <li key={n}>
+                      {step.section && (
+                        <span className="recipe-section-label">
+                          {step.section}
+                        </span>
+                      )}
+                      {step.text}
+                      {step.minutes ? ` (${step.minutes} min)` : ""}
+                    </li>
+                  ))}
+                </ol>
+              </section>
             </div>
             <div id="shared-recipe-discussion">
               <RecipeDiscussion

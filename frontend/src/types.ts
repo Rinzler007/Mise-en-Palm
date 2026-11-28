@@ -31,6 +31,8 @@ export type Action =
   | "previous"
   | "timer"
   | "repeat"
+  | "show_ingredients"
+  | "hide_ingredients"
   | "scroll_down"
   | "scroll_up"
   | "scroll_top"

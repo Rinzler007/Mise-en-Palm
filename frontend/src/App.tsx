@@ -1189,71 +1189,75 @@ export default function App({
           page
         >
           <div className="recipe-detail">
-            <RecipePhotos key={selected.id} recipe={selected} />
-            <div className="detail-intro">
-              <span className="recipe-category">{selected.category}</span>
-              <h1>{selected.title}</h1>
-              <p>{selected.description}</p>
-              <div className="detail-meta">
-                <span>
-                  <Clock size={17} />
-                  {selected.minutes} minutes
-                </span>
-                <span>
-                  <Users size={17} />
-                  {servings} servings
-                </span>
-                <span>
-                  <Hand size={17} />
-                  Hands-free ready
-                </span>
-              </div>
-              <a className="discussion-jump" href="#recipe-discussion">
-                See likes and comments
-              </a>
-              <div className="detail-actions">
-                <button
-                  className="btn secondary"
-                  onClick={() => {
-                    setShareSource(selected.id);
-                    setSelected(null);
-                    setShowShared(true);
-                  }}
-                >
-                  Share recipe
-                </button>
-                <button
-                  className="btn primary"
-                  onClick={() => {
-                    setCooking(selected);
-                    setSelected(null);
-                  }}
-                >
-                  <ChefHat size={19} /> Let’s cook <ArrowRight size={17} />
-                </button>
-                <button
-                  className="btn secondary"
-                  onClick={() => {
-                    setEditor(selected);
-                    setSelected(null);
-                  }}
-                >
-                  <Pencil size={16} /> Edit
-                </button>
-                <button
-                  className="btn secondary"
-                  disabled={documentBusy}
-                  onClick={() => void exportDocument([selected], "docx")}
-                >
-                  <Download size={16} /> Download Word
-                </button>
-                <button
-                  className="btn secondary"
-                  disabled={documentBusy}
-                  onClick={() => void exportDocument([selected], "pdf")}
-                >
-                  <Download size={16} /> Download PDF
-                </button>
+            <div className="recipe-overview-hero">
+              <RecipePhotos key={selected.id} recipe={selected} />
+              <div className="detail-intro">
+                <span className="recipe-category">{selected.category}</span>
+                <h1>{selected.title}</h1>
+                <p>{selected.description}</p>
+                <div className="detail-meta">
+                  <span>
+                    <Clock size={17} />
+                    {selected.minutes} minutes
+                  </span>
+                  <span>
+                    <Users size={17} />
+                    {servings} servings
+                  </span>
+                  <span>
+                    <Hand size={17} />
+                    Hands-free ready
+                  </span>
+                </div>
+                <a className="discussion-jump" href="#recipe-discussion">
+                  See likes and comments
+                </a>
+                <div className="detail-actions">
+                  <button
+                    className="btn secondary"
+                    onClick={() => {
+                      setShareSource(selected.id);
+                      setSelected(null);
+                      setShowShared(true);
+                    }}
+                  >
+                    Share recipe
+                  </button>
+                  <button
+                    className="btn primary"
+                    onClick={() => {
+                      setCooking(selected);
+                      setSelected(null);
+                    }}
+                  >
+                    <ChefHat size={19} /> Let’s cook <ArrowRight size={17} />
+                  </button>
+                  <button
+                    className="btn secondary"
+                    onClick={() => {
+                      setEditor(selected);
+                      setSelected(null);
+                    }}
+                  >
+                    <Pencil size={16} /> Edit
+                  </button>
+                  <div className="recipe-downloads">
+                    <button
+                      className="btn secondary recipe-download"
+                      disabled={documentBusy}
+                      onClick={() => void exportDocument([selected], "docx")}
+                    >
+                      <Download size={16} /> Download Word
+                    </button>
+                    <button
+                      className="btn secondary recipe-download"
+                      disabled={documentBusy}
+                      onClick={() => void exportDocument([selected], "pdf")}
+                    >
+                      <Download size={16} /> Download PDF
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
             <div className="detail-columns">

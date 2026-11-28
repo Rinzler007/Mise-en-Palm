@@ -52,6 +52,8 @@ export function parseVoiceCommand(transcript: string): VoiceCommand | null {
     "start timer": "timer",
     "start the timer": "timer",
     timer: "timer",
+    "show ingredients": "show_ingredients",
+    "hide ingredients": "hide_ingredients",
     repeat: "repeat",
     "repeat step": "repeat",
     "read step": "repeat",

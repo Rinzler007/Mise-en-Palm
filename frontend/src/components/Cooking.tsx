@@ -81,6 +81,7 @@ export default function Cooking({
   const timersRef = useRef(timers);
   timersRef.current = timers;
   const firedTimers = useRef(new Set<string>());
+  const [ingredientsOpen, setIngredientsOpen] = useState(false);
   const [checked, setChecked] = useState<string[]>([]);
   const stepMinutes = useRef<Record<number, string>>({});
   const [timerEditor, setTimerEditor] = useState(false);
@@ -411,6 +412,8 @@ export default function Cooking({
         setConfirmFinish(false);
         finishRequestedAt.current = 0;
       }
+      if (action === "show_ingredients") setIngredientsOpen(true);
+      if (action === "hide_ingredients") setIngredientsOpen(false);
       if (action === "repeat") speak(`Step ${step + 1}. ${current.text}`);
     },
     [
@@ -590,69 +593,100 @@ export default function Cooking({
         </div>
       ) : (
         <div className="cook-layout">
-          <aside className="cook-ingredients">
-            <p className="eyebrow">ON THE MENU</p>
-            <h2>{recipe.title}</h2>
-            <p className="muted-text">
-              {servings} servings · {recipe.minutes} minutes
-            </p>
-            <img src={recipe.image} alt={recipe.title} />
-            <h3>Everything you need</h3>
-            <p className="muted-text small">Tap an ingredient as you go.</p>
-            <ul>
-              {recipe.ingredients.map((i, n) => (
-                <li key={n}>
-                  <label className={checked.includes(i.name) ? "checked" : ""}>
-                    <input
-                      type="checkbox"
-                      checked={checked.includes(i.name)}
-                      onChange={() =>
-                        setChecked((c) =>
-                          c.includes(i.name)
-                            ? c.filter((x) => x !== i.name)
-                            : [...c, i.name],
-                        )
-                      }
-                    />
-                    <span>
-                      <strong>
-                        {ingredientQuantity(i, servings / recipe.servings)}
-                      </strong>{" "}
-                      {i.name}
-                    </span>
-                  </label>
-                </li>
-              ))}
-            </ul>
-          </aside>
           <main className="cook-main">
+            <div className="cook-recipe-summary">
+              <img src={recipe.image} alt="" />
+              <div>
+                <h2>{recipe.title}</h2>
+                <p>
+                  {servings} servings · {recipe.minutes} minutes
+                </p>
+              </div>
+            </div>
+            <details
+              className="cook-ingredients"
+              open={ingredientsOpen}
+              onToggle={(event) => setIngredientsOpen(event.currentTarget.open)}
+            >
+              <summary>
+                Ingredients{" "}
+                <span>
+                  {checked.length} of {recipe.ingredients.length} checked
+                </span>
+              </summary>
+              <ul>
+                {recipe.ingredients.map((i, n) => (
+                  <li key={n}>
+                    <label
+                      className={checked.includes(i.name) ? "checked" : ""}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={checked.includes(i.name)}
+                        onChange={() =>
+                          setChecked((c) =>
+                            c.includes(i.name)
+                              ? c.filter((x) => x !== i.name)
+                              : [...c, i.name],
+                          )
+                        }
+                      />
+                      <span>
+                        <strong>
+                          {ingredientQuantity(i, servings / recipe.servings)}
+                        </strong>{" "}
+                        {i.name}
+                      </span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            </details>
             <div className="step-top">
               <span className="eyebrow">LET’S MAKE SOMETHING GOOD</span>
               <span>
                 Step {step + 1} of {recipe.steps.length}
               </span>
             </div>
-            <div className="step-progress">
-              {recipe.steps.map((_, n) => (
-                <button
-                  key={n}
-                  aria-label={`Go to step ${n + 1}`}
-                  className={n <= step ? "done" : ""}
-                  onClick={() => {
-                    log("step_selected", {
-                      recipeId: recipe.id,
-                      step: n,
-                      source: "touch",
-                    });
-                    setStep(n);
-                  }}
-                />
-              ))}
+            <div
+              className="cook-progress"
+              role="progressbar"
+              aria-label="Recipe progress"
+              aria-valuemin={0}
+              aria-valuemax={recipe.steps.length}
+              aria-valuenow={step + 1}
+            >
+              <span
+                style={{
+                  width: `${((step + 1) / recipe.steps.length) * 100}%`,
+                }}
+              />
             </div>
+            <details className="cook-step-picker">
+              <summary>Choose a step</summary>
+              <label className="sr-only" htmlFor="cooking-step-picker">
+                Go to step
+              </label>
+              <select
+                id="cooking-step-picker"
+                value={step}
+                onChange={(e) => {
+                  setStep(Number(e.target.value));
+                  log("step_selected", {
+                    recipeId: recipe.id,
+                    step: Number(e.target.value),
+                    source: "touch",
+                  });
+                }}
+              >
+                {recipe.steps.map((instruction, index) => (
+                  <option value={index} key={index}>
+                    {index + 1}. {instruction.text}
+                  </option>
+                ))}
+              </select>
+            </details>
             <div className="step-content">
-              <div className="step-number">
-                {String(step + 1).padStart(2, "0")}
-              </div>
               {current.section && (
                 <p className="recipe-section-label">{current.section}</p>
               )}
@@ -954,61 +988,64 @@ export default function Cooking({
             >
               <span style={{ width: `${gesture.progress * 100}%` }} />
             </div>
-            <div className="gesture-guide">
-              <div>
-                <MousePointer2 size={22} />
-                <span>
-                  Point with 1 finger
-                  <small>
-                    {timerEditor
-                      ? "Move hand to adjust minutes"
-                      : timers.some((t) => t.step === step && t.done)
-                        ? "Move hand to choose timer action"
-                        : "Move hand up or down to scroll"}
-                  </small>
-                </span>
-                <kbd>↕</kbd>
+            <details className="cook-gesture-help">
+              <summary>Gesture guide</summary>
+              <div className="gesture-guide">
+                <div>
+                  <MousePointer2 size={22} />
+                  <span>
+                    Point with 1 finger
+                    <small>
+                      {timerEditor
+                        ? "Move hand to adjust minutes"
+                        : timers.some((t) => t.step === step && t.done)
+                          ? "Move hand to choose timer action"
+                          : "Move hand up or down to scroll"}
+                    </small>
+                  </span>
+                  <kbd>↕</kbd>
+                </div>
+                <div>
+                  <Hand size={22} />
+                  <span>
+                    Open palm
+                    <small>Next step</small>
+                  </span>
+                  <kbd>→</kbd>
+                </div>
+                <div>
+                  <span className="fist-icon">✊</span>
+                  <span>
+                    Closed fist
+                    <small>Previous step</small>
+                  </span>
+                  <kbd>←</kbd>
+                </div>
+                <div>
+                  <ThumbsUp size={22} />
+                  <span>
+                    Thumbs up
+                    <small>
+                      {timerEditor
+                        ? "Confirm timer"
+                        : timers.some((t) => t.step === step && t.done)
+                          ? "Confirm timer action"
+                          : timers.some((t) => t.step === step)
+                            ? "Pause or resume timer"
+                            : "Set timer"}
+                    </small>
+                  </span>
+                  <kbd>T</kbd>
+                </div>
               </div>
-              <div>
-                <Hand size={22} />
-                <span>
-                  Open palm
-                  <small>Next step</small>
-                </span>
-                <kbd>→</kbd>
-              </div>
-              <div>
-                <span className="fist-icon">✊</span>
-                <span>
-                  Closed fist
-                  <small>Previous step</small>
-                </span>
-                <kbd>←</kbd>
-              </div>
-              <div>
-                <ThumbsUp size={22} />
-                <span>
-                  Thumbs up
-                  <small>
-                    {timerEditor
-                      ? "Confirm timer"
-                      : timers.some((t) => t.step === step && t.done)
-                        ? "Confirm timer action"
-                        : timers.some((t) => t.step === step)
-                          ? "Pause or resume timer"
-                          : "Set timer"}
-                  </small>
-                </span>
-                <kbd>T</kbd>
-              </div>
-            </div>
-            <p className="gesture-note">
-              {timerEditor
-                ? "Point and move your hand up to increase minutes or down to decrease. Thumbs up confirms. A closed fist closes the adjustment."
-                : timers.some((t) => t.step === step && t.done)
-                  ? "Point and move your hand up or down to select Dismiss, Restart or Add time. Thumbs up confirms the highlighted action."
-                  : `Hold for ${(settings.dwell / 1000).toFixed(1)}s. Keep 1 finger extended and move your hand vertically to scroll. Return to its starting height or lower your hand to stop. Release between step changes and timer gestures.`}
-            </p>
+              <p className="gesture-note">
+                {timerEditor
+                  ? "Point and move your hand up to increase minutes or down to decrease. Thumbs up confirms. A closed fist closes the adjustment."
+                  : timers.some((t) => t.step === step && t.done)
+                    ? "Point and move your hand up or down to select Dismiss, Restart or Add time. Thumbs up confirms the highlighted action."
+                    : `Hold for ${(settings.dwell / 1000).toFixed(1)}s. Keep 1 finger extended and move your hand vertically to scroll. Return to its starting height or lower your hand to stop. Release between step changes and timer gestures.`}
+              </p>
+            </details>
             <div className="voice-panel">
               <button
                 className={`btn secondary full ${voice.enabled ? "listening" : ""}`}
@@ -1046,7 +1083,7 @@ export default function Cooking({
                     Pause timer / resume timer / dismiss timer / restart timer
                   </li>
                   <li>Add time / add 5 minutes</li>
-                  <li>Read the step</li>
+                  <li>Read the step / show ingredients / hide ingredients</li>
                   <li>Finish cooking / confirm finish / keep cooking</li>
                 </ul>
               </details>

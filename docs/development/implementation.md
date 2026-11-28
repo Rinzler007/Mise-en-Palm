@@ -173,3 +173,9 @@ Render builds the Dockerfile from `main`. Its first build stage creates the Reac
 `DATABASE_URL` selects PostgreSQL. Render's hostname is added to allowed hosts and trusted HTTPS origins when `RENDER=true`. The server refuses to use a temporary SQLite fallback on Render. The hosted database stores account records and image bytes. External database access is blocked after the initial transfer.
 
 Source changes are committed under Harsh Das on `main`. Automatic deployment is disabled. A Git push updates source on GitHub and a separate Render deployment publishes it. The local SQLite database and hosted PostgreSQL database contain separate records after the initial transfer.
+
+## Recipe and cooking layout
+
+`App.tsx` and `SharedLibrary.tsx` wrap the photograph and summary in `recipe-overview-hero`. A separate grid holds ingredients and the full method. This changes presentation while retaining recipe text. Downloads share a secondary action row.
+
+`Cooking.tsx` displays a compact recipe heading and a controlled ingredients disclosure above the current instruction. Voice commands can open and close that disclosure. A single progress bar reports the current step and a step chooser provides direct navigation. The camera and voice controls stay outside the collapsed gesture guide. The main area grows with longer instructions and navigation uses a sticky bottom position. The long ingredient list contributes page height only while it is open.
