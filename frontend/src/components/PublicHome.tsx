@@ -245,7 +245,8 @@ export default function PublicHome({
                 <h2>Choose your controls</h2>
                 <p>
                   Use hand gestures, voice or touch. An open palm advances the
-                  recipe, a fist goes back and a thumbs up starts a timer.
+                  recipe and a fist goes back. Thumbs up opens the timer
+                  control. Pointing with 1 finger scrolls the cooking page.
                 </p>
               </article>
             </div>

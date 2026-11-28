@@ -42,7 +42,7 @@ Ordinary saves happen quietly. A persistent recovery message appears when accoun
 
 ## Support access and recovery
 
-Frequently used controls have labelled actions and room around their targets. Common icon controls have a 44 CSS pixel target. Cooking navigation has a 52-pixel minimum height. Step indicators wrap within the available width and retain a 24-pixel target.
+Frequently used controls have labelled actions and room around their targets. Shared action rows use a 12-pixel gap and a 46-pixel minimum button height. Library heading actions share their height and baseline. Text buttons use the same minimum height. On narrow screens, action rows wrap with consistent spacing. Common icon controls have a 44 CSS pixel target. Cooking navigation has a 52-pixel minimum height. Step indicators wrap within the available width and retain a 24-pixel target.
 
 The editor returns focus to a nearby field after a row is removed. Dialogs have accessible names and restore focus when closed. The kitchen sidebar remains outside the keyboard order while hidden and contains focus when open. Escape, outside taps and a labelled X close it.
 
