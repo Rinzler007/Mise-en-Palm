@@ -319,11 +319,7 @@ export default function Cooking({
     (a, latency, confidence) => {
       if (gestureMode === "scroll" && (a === "next" || a === "previous")) {
         const direction = a === "next" ? "down" : "up";
-        window.scrollBy({
-          top: (a === "next" ? 1 : -1) * window.innerHeight * 0.65,
-          behavior: "smooth",
-        });
-        setFeedback(`Scrolled ${direction}.`);
+        setFeedback(`Scrolling ${direction}. Lower your hand to stop.`);
         log("command", {
           recipeId: recipe.id,
           step,
@@ -341,6 +337,7 @@ export default function Cooking({
       onNotice(error);
       log("camera_error", { recipeId: recipe.id, details: { error } });
     },
+    gestureMode === "scroll",
   );
   useEffect(() => {
     const listener = (e: KeyboardEvent) => {
@@ -779,8 +776,9 @@ export default function Cooking({
               </div>
             </div>
             <p className="gesture-note">
-              Hold for {(settings.dwell / 1000).toFixed(1)}s, then lower your
-              hand before the next gesture.
+              {gestureMode === "scroll"
+                ? `Hold for ${(settings.dwell / 1000).toFixed(1)}s to start scrolling. Keep holding to continue. Lower your hand to stop. Switching direction needs a new hold.`
+                : `Hold for ${(settings.dwell / 1000).toFixed(1)}s, then lower your hand before the next gesture.`}
             </p>
             <div className="voice-panel">
               <button

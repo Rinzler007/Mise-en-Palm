@@ -159,7 +159,7 @@ Cooking timers run while the cooking view is open. Leaving that view or closing 
 
 Open a recipe and choose **Let’s cook**. Enable the camera or microphone through the cooking panel and grant the browser permission. Camera frames are processed on the device. Browser speech recognition may use its provider's remote service.
 
-Choose **Step navigation** for an open palm to advance and a closed fist to go back. Choose **Page scrolling** for an open palm to scroll down and a closed fist to scroll up. Thumbs up starts the current step's timer in either mode. Each gesture needs a deliberate hold followed by release.
+Choose **Step navigation** for an open palm to advance and a closed fist to go back. Choose **Page scrolling** for an open palm to scroll down and a closed fist to scroll up. Thumbs up starts the current step's timer in either mode. Step changes and timer gestures need a deliberate hold followed by release. In Page scrolling mode, hold an open palm or closed fist until scrolling begins and keep holding to continue. Lowering the hand stops movement. Changing direction starts a new hold.
 
 For example, say “set a timer for 20 minutes” while following a cooking step. The app starts that duration and shows the countdown beside the navigation buttons. Say “pause timer”, “resume timer” or “cancel timer” to control the current step's timer. Voice also accepts “next step”, “previous step”, “go to step 4”, “read the step”, “scroll down”, “scroll up”, “scroll to top” and “scroll to bottom”. Say “scrolling mode” or “step mode” to change what gestures do. The expandable **Voice commands** list contains examples.
 

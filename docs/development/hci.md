@@ -18,7 +18,7 @@ An open palm and a closed fist have a meaning determined by the selected mode. S
 
 Keeping step changes and scrolling in separate modes gives each pose 1 navigation action at a time. The person can say “scrolling mode” or “step mode” to switch. Ordinary step buttons continue to work in either mode.
 
-The camera panel displays recognition state and hold progress. A confidence threshold, deliberate hold, cooldown and release requirement control activation. A held pose can produce 1 accepted command before release. These settings are intended to reduce accidental commands during cooking movements.
+The camera panel displays recognition state and hold progress. A confidence threshold, deliberate hold, cooldown and release requirement control activation. A held step-navigation pose can produce 1 accepted command before release. Scrolling continues while a scroll pose remains visible after its initial hold. Lowering the hand, losing recognition, hiding the tab or turning off the camera stops movement. A change in direction starts a new hold. These settings are intended to reduce accidental commands during cooking movements.
 
 ## Make voice commands discoverable
 

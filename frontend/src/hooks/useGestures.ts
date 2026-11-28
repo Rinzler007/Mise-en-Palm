@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Action, Settings } from "../types";
 import { asset, GestureGate } from "../lib";
+import { ContinuousScroll } from "../scrollGesture";
 import type { GestureName } from "../lib";
 const actions: Record<GestureName, Action> = {
   Open_Palm: "next",
@@ -20,10 +21,11 @@ export function useGestures(
   settings: Settings,
   onAction: (a: Action, latency: number, confidence: number) => void,
   onError: (message: string) => void,
+  continuousScrolling = false,
 ) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const latest = useRef({ settings, onAction, onError });
-  latest.current = { settings, onAction, onError };
+  const latest = useRef({ settings, onAction, onError, continuousScrolling });
+  latest.current = { settings, onAction, onError, continuousScrolling };
   const [status, setStatus] = useState("Camera off");
   const [progress, setProgress] = useState(0);
   useEffect(() => {
@@ -37,7 +39,9 @@ export function useGestures(
     let recognizer:
       import("@mediapipe/tasks-vision").GestureRecognizer | undefined;
     let raf = 0;
-    const gate = new GestureGate();
+    let gate = new GestureGate();
+    const scroll = new ContinuousScroll();
+    let lastMode = latest.current.continuousScrolling;
     async function start() {
       try {
         setStatus("Starting camera…");
@@ -89,6 +93,18 @@ export function useGestures(
           if (disposed || !recognizer) return;
           try {
             if (
+              lastMode !== latest.current.continuousScrolling ||
+              document.visibilityState !== "visible"
+            ) {
+              scroll.reset();
+              gate = new GestureGate();
+              lastMode = latest.current.continuousScrolling;
+            }
+            if (document.visibilityState !== "visible") {
+              raf = requestAnimationFrame(tick);
+              return;
+            }
+            if (
               video &&
               video.readyState >= 2 &&
               video.currentTime !== lastFrame &&
@@ -106,19 +122,41 @@ export function useGestures(
                 top.categoryName in actions
                   ? (top.categoryName as GestureName)
                   : null;
+              if (latest.current.continuousScrolling) {
+                const started = scroll.sample(
+                  name,
+                  now,
+                  latest.current.settings.dwell,
+                );
+                if (started)
+                  latest.current.onAction(
+                    name === "Open_Palm" ? "next" : "previous",
+                    scroll.holdMilliseconds,
+                    top.score,
+                  );
+              } else scroll.reset();
               const outcome = gate.update(
-                name,
+                latest.current.continuousScrolling && name !== "Thumb_Up"
+                  ? null
+                  : name,
                 now,
                 latest.current.settings.dwell,
                 latest.current.settings.cooldown,
               );
-              setProgress(outcome.progress);
+              const isScrollPose =
+                latest.current.continuousScrolling &&
+                (name === "Open_Palm" || name === "Closed_Fist");
+              setProgress(isScrollPose ? scroll.progress : outcome.progress);
               setStatus(
-                gate.locked
-                  ? "Lower your hand to reset"
-                  : name
-                    ? `Hold ${labels[name].toLowerCase()}…`
-                    : "Ready · show a gesture",
+                isScrollPose
+                  ? scroll.direction
+                    ? `Scrolling ${scroll.direction > 0 ? "down" : "up"} · lower hand to stop`
+                    : `Hold to scroll ${name === "Open_Palm" ? "down" : "up"}…`
+                  : gate.locked
+                    ? "Lower your hand to reset"
+                    : name
+                      ? `Hold ${labels[name].toLowerCase()}…`
+                      : "Ready · show a gesture",
               );
               if (outcome.fired)
                 latest.current.onAction(
@@ -126,6 +164,16 @@ export function useGestures(
                   outcome.latency,
                   top.score,
                 );
+            }
+            if (latest.current.continuousScrolling) {
+              const wasScrolling = scroll.direction !== 0;
+              const distance = scroll.delta(now);
+              if (wasScrolling && !scroll.direction) {
+                setStatus("Scrolling stopped · show a gesture");
+                setProgress(0);
+              }
+              if (distance)
+                window.scrollBy({ top: distance, behavior: "instant" });
             }
             raf = requestAnimationFrame(tick);
           } catch (error) {
@@ -138,6 +186,7 @@ export function useGestures(
       }
     }
     function fail(error: unknown) {
+      scroll.reset();
       stream?.getTracks().forEach((t) => t.stop());
       setStatus("Camera unavailable");
       latest.current.onError(
