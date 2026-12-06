@@ -14,7 +14,7 @@ backend/media/
 
 /Report.docx
 
-# Keep videos and editable reports and slides local
+# Keep videos, editable reports and other slide drafts local
 *.[mM][oO][vV]
 *.[mM][pP]4
 *.[mM]4[vV]
@@ -25,3 +25,6 @@ backend/media/
 *.[pP][pP][tT]
 *.[dD][oO][cC][xX]
 *.[dD][oO][cC]
+
+# Include the revised presentation submitted with the project
+!/Mise-en-Palm.pptx

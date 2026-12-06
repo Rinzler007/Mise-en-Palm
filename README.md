@@ -31,7 +31,7 @@ Read these files in order:
 3. [HCI design notes](docs/development/hci.md) explain the interface choices.
 4. [Development checks](docs/development/validation.md) explains the available commands and their effects.
 
-Development guides are in `docs/development/` and the research report is `Report.pdf` in the project root. Videos, PowerPoint files and Word files remain local and are excluded from Git.
+Development guides are in `docs/development/` and the research report is `Report.pdf` in the project root. The revised presentation is `Mise-en-Palm.pptx` in the project root. Videos, Word files and other slide drafts remain local and are excluded from Git.
 
 ## Code structure
 
