@@ -13,3 +13,15 @@ __pycache__/
 backend/media/
 
 /Report.docx
+
+# Keep videos and editable reports and slides local
+*.[mM][oO][vV]
+*.[mM][pP]4
+*.[mM]4[vV]
+*.[aA][vV][iI]
+*.[wW][eE][bB][mM]
+*.[mM][kK][vV]
+*.[pP][pP][tT][xX]
+*.[pP][pP][tT]
+*.[dD][oO][cC][xX]
+*.[dD][oO][cC]
