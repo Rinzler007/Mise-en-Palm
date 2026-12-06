@@ -31,23 +31,72 @@ Read these files in order:
 3. [HCI design notes](docs/development/hci.md) explain the interface choices.
 4. [Development checks](docs/development/validation.md) explains the available commands and their effects.
 
-The supplied project documents remain in `docs/`. Development notes are kept separately in `docs/development/`. The Word, PDF and PowerPoint files are supplied project artifacts. The README and development guides describe the current application. The supplied artifacts retain their original contents.
+Development guides are in `docs/development/` and the research report is `Report.pdf` in the project root. Videos, PowerPoint files and Word files remain local and are excluded from Git.
 
-## Main folders
+## Code structure
 
-| Location                                   | Purpose                                                         |
-| ------------------------------------------ | --------------------------------------------------------------- |
-| `frontend/src/main.tsx`                    | Opens the account screen and application                        |
-| `frontend/src/components/AuthGate.tsx`     | Loads the session and account data                              |
-| `frontend/src/App.tsx`                     | Connects the recipe library, planner, shopping list and journal |
-| `frontend/src/components/RecipeEditor.tsx` | Collects labelled ingredient and step fields                    |
-| `frontend/src/components/Cooking.tsx`      | Displays cooking steps and manages timers                       |
-| `frontend/src/hooks/`                      | Handles saving, camera input, voice input and mobile navigation |
-| `backend/config/`                          | Defines Django settings, routes and server entry point          |
-| `backend/kitchen/`                         | Defines database models, validation, access checks and tests    |
-| `backend/kitchen/migrations/`              | Contains versioned database structure changes                   |
-| `frontend/public/`                         | Holds the camera model and its runtime                          |
-| `frontend/scripts/`                        | Contains local setup and launch helpers                         |
+The code has two main parts. `frontend/` contains the React interface that runs in the browser. `backend/` contains the Django server that validates requests and stores account data. The browser communicates with the server through `/api/` requests.
+
+### Browser interface
+
+Paths in this table are relative to `frontend/`.
+
+| File or folder                                                      | Responsibility                                                                                            |
+| ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `src/main.tsx`                                                      | Starts React and loads the shared styles and account entry component                                      |
+| `src/components/AuthGate.tsx`                                       | Checks the signed-in session, loads the workspace and opens the public or private interface               |
+| `src/App.tsx`                                                       | Holds workspace state and connects the recipe library, meal planner, shopping list and Kitchen Journal    |
+| `src/components/PublicHome.tsx`                                     | Displays the public Home, Recipes and About views and public navigation                                   |
+| `src/components/RecipeEditor.tsx`                                   | Provides the recipe form with ingredient fields and ordered cooking steps                                 |
+| `src/components/Cooking.tsx`                                        | Displays the current step and handles navigation, timers and actions from each input method               |
+| `src/hooks/useGestures.ts`                                          | Reads camera frames, runs MediaPipe and sends accepted gestures to the cooking view                       |
+| `src/lib.ts`                                                        | Contains the gesture hold and release rules in `GestureGate`, plus quantity formatting and shared helpers |
+| `src/scrollGesture.ts`                                              | Converts pointing-hand movement into continuous scrolling or timer adjustment                             |
+| `src/hooks/useVoice.ts`                                             | Receives speech recognition results and manages spoken output                                             |
+| `src/voiceCommands.ts`                                              | Converts supported phrases into actions with optional step numbers or timer durations                     |
+| `src/hooks/useWorkspaceSync.ts`                                     | Saves workspace changes and handles revision conflicts and save failures                                  |
+| `src/api.ts`                                                        | Sends server requests with session cookies and the token needed for protected writes                      |
+| `src/components/Profile.tsx` and `src/components/SharedLibrary.tsx` | Display profiles and shared recipes                                                                       |
+| `src/components/PhotoEditor.tsx` and `src/photoCrop.ts`             | Provide photo adjustment and calculate the crop before upload                                             |
+| `src/components/ResearchTrial.tsx`                                  | Collects structured recognition-trial observations for the journal                                        |
+| `src/hooks/useMobileNavigation.ts`                                  | Manages the mobile menu, keyboard focus and dismissal                                                     |
+| `src/types.ts` and `src/data.ts`                                    | Define shared data types, default settings and starter recipe data                                        |
+| `src/styles.css` and `src/public.css`                               | Define the kitchen and public-page layouts, including narrow-screen styles                                |
+| `src/*.test.ts`                                                     | Check gesture rules, scrolling, voice parsing and other frontend logic                                    |
+| `public/models/` and `public/mediapipe/`                            | Supply the gesture model and its browser runtime                                                          |
+| `scripts/`                                                          | Provide backend setup and local development launch commands                                               |
+
+### Server and database
+
+Paths in this table are relative to `backend/`.
+
+| File or folder                 | Responsibility                                                                                        |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| `manage.py`                    | Runs Django commands such as migrations and local server startup                                      |
+| `config/settings.py`           | Configures the database, sessions, security and application services                                  |
+| `config/urls.py`               | Maps request URLs to their server handlers                                                            |
+| `config/wsgi.py`               | Provides the server entry point for production hosting                                                |
+| `kitchen/models.py`            | Defines recipes, workspaces, journal events, profiles, shared publications and database image records |
+| `kitchen/serializers.py`       | Validates incoming fields and converts stored records into API responses                              |
+| `kitchen/views.py`             | Handles authentication, private recipes, workspace saving and shared publications                     |
+| `kitchen/community.py`         | Handles public profiles, cook search, follows, likes and comments                                     |
+| `kitchen/photos.py`            | Validates photo uploads and serves image bytes with access checks                                     |
+| `kitchen/recipe_documents.py`  | Imports Word recipes and generates Word and PDF downloads                                             |
+| `kitchen/migrations/`          | Records versioned database structure changes                                                          |
+| `kitchen/management/commands/` | Provides account seeding and migrated-image cleanup commands                                          |
+| `kitchen/tests.py`             | Checks backend behaviour, validation and account access rules                                         |
+
+### How the parts work together
+
+1. **Opening the app:** `main.tsx` loads `AuthGate.tsx`. It requests the session and workspace through `api.ts`. Django routes those requests through `config/urls.py` to the handlers in `kitchen/views.py`.
+2. **Saving a recipe:** `RecipeEditor.tsx` returns the edited recipe to `App.tsx`. `useWorkspaceSync.ts` sends the updated workspace. The backend checks it with `serializers.py` and stores the records defined in `models.py`.
+3. **Cooking with gestures:** `useGestures.ts` recognizes a pose from camera frames. `GestureGate` in `lib.ts` checks the hold and release rules before sending a step or timer action to `Cooking.tsx`. Pointing movement uses `ContinuousScroll` in `scrollGesture.ts` for continuous control.
+4. **Cooking with voice:** `useVoice.ts` receives a recognized phrase. `voiceCommands.ts` converts it into an action and `Cooking.tsx` applies it to the same step and timer state used by gesture and visible controls.
+5. **Recording interaction:** `App.tsx` collects journal events and includes them in workspace saves. The server stores them as `ResearchEvent` records. Camera frames and audio recordings are excluded from the journal.
+
+### Deployment and supporting files
+
+`frontend/package.json` defines the frontend dependencies and development commands. `backend/requirements.txt` lists the server dependencies. `Dockerfile` builds the frontend and prepares Django for hosting. `render.yaml` describes the Render services. `.github/workflows/` contains the automated project checks. The guides in `docs/development/` explain the implementation and HCI decisions in more detail.
 
 ## Data and accounts
 
